@@ -5,7 +5,7 @@ To reconstruct the world at the close of a turn, the datastore takes the latest 
 The engine receives one `model.State` and does not need to know when each value last changed.
 
 The current schema versions records by turn.
-The [planned extension for corrections](#effective-sequences-version-one-record-within-a-turn) adds a second version number only to tables that support gamemaster corrections.
+An [effective sequence](#effective-sequences-version-one-record-within-a-turn) adds a second version number only to tables that support gamemaster corrections.
 
 ## A logical key identifies what can change independently
 
@@ -73,19 +73,25 @@ The database permits at most one turn with `released_at IS NULL`.
 | Turn status | `run_at` | `released_at` | Available results |
 | --- | --- | --- | --- |
 | Open, unrun or discarded | `NULL` | `NULL` | None for this turn |
-| Open, run | Set | `NULL` | Provisional results that can be replaced or released |
+| Open, run | Set | `NULL` | Provisional results that can be released only while `stale = 0` |
 | Released | Set | Set | Fixed results used to start the next turn |
 
 The [turn runner](../tnyc/datastore/turns.go) starts turn T from the close of T−1, even on a rerun.
-It reads order files and character designs for T and saves the resulting world, account assignments, report facts, and engine log in one transaction.
+It reads order files and character designs for T, simulates the turn, and applies active corrections before final observations.
+It saves the resulting world, account assignments, report facts, engine log, and audit records in one transaction.
 A failed rerun leaves the previous successful results intact.
+Changing orders, designs, or corrections marks existing results stale and blocks release through both the web and console until a successful rerun.
 
 Discard removes the open turn's results, including entity identities created by that run, and clears `run_at`.
-Order files and character designs survive so the gamemaster can run the turn again.
+Order files, character designs, correction instructions, and audit records survive a discard.
 An ID allocated only in discarded results can be reused on a later run.
 Released turns remain unchanged.
 
 ## Player knowledge has its own history
+
+For each released turn, the latest `player_accounts` assignment at or before that turn determines who can read a character's report and map.
+A null assignment revokes access from that turn onward until another assignment takes effect.
+The map follows the character's knowledge, including observations made before a change of ownership.
 
 The [report reader](../tnyc/datastore/reports.go) reconstructs a report from facts recorded for one player and one exact turn.
 It never fills gaps with current world data that the player may not have seen.
@@ -97,9 +103,9 @@ This ordering is independent of corrections to world records.
 
 ## Effective sequences version one record within a turn
 
-This extension is planned and is not in the current schema.
-As each correction form becomes available, its temporal table gains `effective_seq` as the last primary-key column, with a default of zero.
-For example, the key for `unit_skills` becomes `(entity_id, skill_id, turn_no, effective_seq)`.
+The [corrections migration](../database/migrations/corrections.sql) adds `effective_seq` as the last primary-key column of `unit_states`, `unit_skills`, `place_states`, and `entity_attitudes`.
+Existing versions receive the default value of zero.
+For example, the key for `unit_skills` is `(entity_id, skill_id, turn_no, effective_seq)`.
 
 Each logical record starts each turn at sequence zero, representing the simulation result.
 Only a correction to that record increments its sequence.

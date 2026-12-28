@@ -1,9 +1,12 @@
 import {
     ArrowRightStartOnRectangleIcon,
+    BookOpenIcon,
     ChevronUpIcon,
+    ClipboardDocumentListIcon,
     CommandLineIcon,
     EnvelopeIcon,
     HomeIcon,
+    PencilSquareIcon,
     Squares2X2Icon,
     UserIcon,
     UsersIcon,
@@ -121,21 +124,38 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                             </SidebarItem>
                         </SidebarSection>
 
-                        {(auth.can.playGames || auth.can.manageGames) && (
+                        {auth.can.playGames && (
                             <SidebarSection>
-                                <SidebarHeading>Game</SidebarHeading>
-                                {auth.can.playGames && (
-                                    <SidebarItem href="/player" current={pathname === '/player'}>
-                                        <UserIcon />
-                                        <SidebarLabel>Player</SidebarLabel>
-                                    </SidebarItem>
-                                )}
-                                {auth.can.manageGames && (
-                                    <SidebarItem href="/gamemaster" current={pathname === '/gamemaster'}>
-                                        <CommandLineIcon />
-                                        <SidebarLabel>Gamemaster</SidebarLabel>
-                                    </SidebarItem>
-                                )}
+                                <SidebarHeading>Player</SidebarHeading>
+                                <SidebarItem href="/player" current={pathname === '/player'}>
+                                    <UserIcon />
+                                    <SidebarLabel>Player dashboard</SidebarLabel>
+                                </SidebarItem>
+                                <SidebarItem href="/player/submissions" current={pathname === '/player/submissions'}>
+                                    <ClipboardDocumentListIcon />
+                                    <SidebarLabel>Orders and designs</SidebarLabel>
+                                </SidebarItem>
+                                <SidebarItem href="/player/reports" current={pathname === '/player/reports'}>
+                                    <BookOpenIcon />
+                                    <SidebarLabel>Reports and maps</SidebarLabel>
+                                </SidebarItem>
+                            </SidebarSection>
+                        )}
+
+                        {auth.can.manageGames && (
+                            <SidebarSection>
+                                <SidebarHeading>Gamemaster</SidebarHeading>
+                                <SidebarItem href="/gamemaster" current={pathname === '/gamemaster'}>
+                                    <CommandLineIcon />
+                                    <SidebarLabel>Turn management</SidebarLabel>
+                                </SidebarItem>
+                                <SidebarItem
+                                    href="/gamemaster/corrections"
+                                    current={pathname === '/gamemaster/corrections'}
+                                >
+                                    <PencilSquareIcon />
+                                    <SidebarLabel>Corrections</SidebarLabel>
+                                </SidebarItem>
                             </SidebarSection>
                         )}
 

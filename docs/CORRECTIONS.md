@@ -1,7 +1,14 @@
 # Gamemaster corrections
 
-This is the Phase 4.5 design baseline for T'Nyk, before the Phase 5 web interface.
-It describes proposed behavior, not an implemented feature.
+Gamemasters use **Corrections** to change the closing world of the open turn.
+The forms target entities from the last release because IDs assigned during a provisional run can change on replay.
+
+| Form | Operations | Allowed result |
+| --- | --- | --- |
+| Unit silver | Update or adjust | Nonnegative balance |
+| Place population | Update or adjust | Nonnegative population |
+| Unit skill | Insert, update, adjust, or delete | Level 1–10 or absent |
+| Entity attitude | Insert, update, or delete | Friendly, neutral, hostile, or absent |
 
 A correction is an instruction for the open turn, just like an order or a character design.
 Every run starts from the last released world and replays the active corrections for the open turn.
@@ -61,7 +68,7 @@ Account assignments, orders, character designs, reports, sightings, and audit re
 | `delete` | Require an existing row and remove it from the logical world. |
 
 Check each instruction against the result of the preceding instructions.
-Validate the whole world after applying all corrections so several instructions can create a unit, its state, and its skills together.
+Validate the whole world after applying all corrections.
 On failure, identify the offending correction or violated invariant and roll back the run.
 
 ## Each record starts at sequence zero each turn
@@ -97,10 +104,10 @@ For open turn T, run the following steps in one transaction:
 1. Load the released world as of T−1.
 2. Ingest character designs and orders for T.
 3. Simulate days 0 through 28 and complete the end-of-Lune rules.
-4. Save the simulation's changes at sequence zero on tables that support corrections.
-5. Apply active corrections to the simulated world, append each affected record's next version, and validate the world.
-6. Take final observations and capture report sections from the corrected world.
-7. Save the remaining state changes, report facts, engine log, run record, and correction applications together.
+4. Apply active corrections in memory and retain each record's before and after values.
+5. Take final observations and capture report sections from the corrected world.
+6. Validate the world and save the simulation's changes at sequence zero using the first before value for each corrected record.
+7. Save the correction versions, report facts, engine log, run record, and correction applications together.
 
 The corrected closing world becomes the next turn's starting world on release.
 Earlier sightings and events remain as the characters experienced them.
@@ -138,9 +145,9 @@ Creating or voiding a correction makes any existing results ineligible for relea
 The same rule applies when an order file or character design changes.
 Release requires a successful run against the current inputs and freezes the instructions, results, and audit trail for that turn.
 
-The Phase 5 gamemaster page should show instructions in replay order with their target, status, and resulting record version, and flag when a rerun is required.
-Use typed key and value fields based on the selected table, with a review of the before and after values.
-Provide a dedicated form for each supported correction and enforce the same restrictions on the server.
+The gamemaster page shows instructions in replay order within each turn, their target, status, and resulting record version, and flags when a rerun is required.
+The preview uses the last run or release, so pending changes and a new simulation can alter the result.
+The server enforces each form's allowed fields and operations.
 The gamemaster cannot submit arbitrary table edits or raw JSON through the interface.
 
 ## Relative adjustments preserve the intended amount

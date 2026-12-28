@@ -1,6 +1,9 @@
 package model
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 
 // EntityID uniquely identifies any entity in the world (Place, Unit, Vehicle, Thing, Event).
 type EntityID int
@@ -237,6 +240,12 @@ var skillNames = map[SkillID]string{
 	SkillPottery:            "Pottery",
 	SkillHerbalist:          "Herbalist",
 	SkillSwimming:           "Swimming",
+}
+
+func SkillNames() map[SkillID]string {
+	names := maps.Clone(skillNames)
+	delete(names, SkillNone)
+	return names
 }
 
 func (s SkillID) String() string {

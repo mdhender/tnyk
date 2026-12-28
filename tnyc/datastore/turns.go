@@ -73,20 +73,27 @@ type TurnStatus struct {
 	Open     *int
 	Released *int
 	Ran      bool
+	Stale    bool
 }
 
 func LoadTurnStatus(ctx context.Context) (TurnStatus, error) {
 	return db.SelectOne[TurnStatus](ctx, `SELECT
 		(SELECT turn_no FROM turns WHERE released_at IS NULL) AS open,
 		(SELECT MAX(turn_no) FROM turns WHERE released_at IS NOT NULL) AS released,
-		EXISTS(SELECT 1 FROM turns WHERE released_at IS NULL AND run_at IS NOT NULL) AS ran`)
+		EXISTS(SELECT 1 FROM turns WHERE released_at IS NULL AND run_at IS NOT NULL) AS ran,
+		EXISTS(SELECT 1 FROM turns WHERE released_at IS NULL AND stale) AS stale`)
 }
 
 // RunTurn runs inside the command's transaction so inputs and results share one snapshot.
 func RunTurn(ctx context.Context, turn int) error {
+	return RunTurnAs(ctx, turn, 0)
+}
+
+func RunTurnAs(ctx context.Context, turn int, userID int64) error {
 	if !db.InTransaction(ctx) {
 		return fmt.Errorf("running a turn requires a transaction")
 	}
+	started := date.Now(ctx)
 	world, err := loadState(ctx, turn-1)
 	if err != nil {
 		return err
@@ -126,11 +133,23 @@ func RunTurn(ctx context.Context, turn int) error {
 		}
 	}
 
-	result, err := engine.RunTurnFacts(world, designs, parsed)
+	corrections, err := activeCorrections(ctx, turn)
+	if err != nil {
+		return err
+	}
+	var applications []application
+	result, err := engine.RunTurnFacts(world, designs, parsed, func(s *model.State) error {
+		var err error
+		applications, err = replay(ctx, s, corrections)
+		return err
+	})
 	if err != nil {
 		return fmt.Errorf("run turn %d: %w", turn, err)
 	}
-	if err := SaveTurn(ctx, turn, result.State); err != nil {
+	if err := retireRun(ctx, turn, userID); err != nil {
+		return err
+	}
+	if err := saveTurn(ctx, turn, result.State, applications); err != nil {
 		return err
 	}
 	for player, report := range result.Reports {
@@ -151,14 +170,38 @@ func RunTurn(ctx context.Context, turn int) error {
 			return err
 		}
 	}
-	return nil
+	run, err := db.SelectOne[int64](ctx, `INSERT INTO turn_runs(turn_no,started_by,started_at,completed_at)
+		VALUES (?,nullif(?,0),?,?) RETURNING id`, turn, userID, started, date.Now(ctx))
+	if err != nil {
+		return err
+	}
+	for _, a := range applications {
+		if err := a.save(ctx, turn, run); err != nil {
+			return err
+		}
+	}
+	_, err = db.Exec(ctx, `UPDATE turns SET current_run_id=?, stale=0 WHERE turn_no=?`, run, turn)
+	return err
+}
+
+func retireRun(ctx context.Context, turn int, userID int64) error {
+	_, err := db.Exec(ctx, `UPDATE turn_runs SET discarded_at=?, discarded_by=nullif(?,0)
+		WHERE id=(SELECT current_run_id FROM turns WHERE turn_no=? AND released_at IS NULL)`, date.Now(ctx), userID, turn)
+	return err
 }
 
 func DiscardTurn(ctx context.Context, turn int) error {
+	return DiscardTurnAs(ctx, turn, 0)
+}
+
+func DiscardTurnAs(ctx context.Context, turn int, userID int64) error {
 	if !db.InTransaction(ctx) {
 		return fmt.Errorf("discarding a turn requires a transaction")
 	}
-	if err := finishRun(ctx, turn, `UPDATE turns SET run_at = NULL`); err != nil {
+	if err := retireRun(ctx, turn, userID); err != nil {
+		return err
+	}
+	if err := finishRun(ctx, turn, `UPDATE turns SET run_at = NULL, current_run_id=NULL, stale=0`); err != nil {
 		return err
 	}
 	return clearResults(ctx, turn)
@@ -168,10 +211,17 @@ func ReleaseTurn(ctx context.Context, turn int) error {
 	if !db.InTransaction(ctx) {
 		return fmt.Errorf("releasing a turn requires a transaction")
 	}
+	stale, err := db.SelectOne[bool](ctx, `SELECT EXISTS(SELECT 1 FROM turns WHERE turn_no=? AND stale)`, turn)
+	if err != nil {
+		return err
+	}
+	if stale {
+		return fmt.Errorf("turn %d inputs changed; rerun before release", turn)
+	}
 	if err := finishRun(ctx, turn, `UPDATE turns SET released_at = ?`, date.Now(ctx)); err != nil {
 		return err
 	}
-	_, err := db.Exec(ctx, `INSERT INTO turns(turn_no) VALUES(?)`, turn+1)
+	_, err = db.Exec(ctx, `INSERT INTO turns(turn_no) VALUES(?)`, turn+1)
 	return err
 }
 

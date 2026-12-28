@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/web"
 
 	"app/handlers/adminusers"
+	"app/handlers/corrections"
 	"app/handlers/dashboard"
 	"app/handlers/devlogins"
 	"app/handlers/gamemaster"
@@ -16,7 +17,10 @@ import (
 	"app/handlers/invitationacceptances"
 	"app/handlers/invitations"
 	"app/handlers/player"
+	"app/handlers/reports"
 	"app/handlers/sessions"
+	"app/handlers/submissions"
+	"app/handlers/turns"
 	"app/handlers/welcome"
 )
 
@@ -35,7 +39,19 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Post("/logout", sessions.Destroy).Name("logout")
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
 		route.Get("/player", player.Show).Name("player")
+		route.Get("/player/submissions", submissions.Index).Name("submissions.index")
+		route.Post("/player/designs", submissions.Store).Name("designs.store")
+		route.Delete("/player/designs/{design}", submissions.Destroy).Name("designs.destroy")
+		route.Put("/player/orders/{player}", submissions.Update).Name("orders.update")
+		route.Get("/player/reports", reports.Index).Name("reports.index")
+
 		route.Get("/gamemaster", gamemaster.Show).Name("gamemaster")
+		route.Get("/gamemaster/corrections", corrections.Index).Name("corrections.index")
+		route.Post("/gamemaster/corrections", corrections.Store).Name("corrections.store")
+		route.Delete("/gamemaster/corrections/{correction}", corrections.Destroy).Name("corrections.destroy")
+		route.Post("/gamemaster/turns/{turn}/run", turns.Store).Name("turns.store")
+		route.Delete("/gamemaster/turns/{turn}/run", turns.Destroy).Name("turns.destroy")
+		route.Post("/gamemaster/turns/{turn}/release", turns.Update).Name("turns.update")
 
 		route.Delete("/impersonation", impersonations.Destroy).Name("impersonation.destroy")
 

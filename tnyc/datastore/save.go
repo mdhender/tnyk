@@ -38,6 +38,10 @@ func ImportTurn(ctx context.Context, dir string) error {
 
 // SaveTurn replaces only the open turn's results. Orders and designs survive reruns.
 func SaveTurn(ctx context.Context, turn int, s *model.State) error {
+	return saveTurn(ctx, turn, s, nil)
+}
+
+func saveTurn(ctx context.Context, turn int, s *model.State, applications []application) error {
 	if err := store.ValidateState(s); err != nil {
 		return fmt.Errorf("turn %d: %w", turn, err)
 	}
@@ -87,8 +91,18 @@ func SaveTurn(ctx context.Context, turn int, s *model.State) error {
 				return err
 			}
 		}
+		// Final observations use corrected state, but sequence zero belongs to the simulation.
+		baseline := make(map[model.EntityID]map[rowKey]db.Values)
+		for _, a := range applications {
+			if a.seq == 1 {
+				if baseline[a.entity] == nil {
+					baseline[a.entity] = make(map[rowKey]db.Values)
+				}
+				baseline[a.entity][a.key] = a.before
+			}
+		}
 		for id, e := range s.Entities {
-			if err := saveEntity(ctx, turn, prev.Entities[id], e); err != nil {
+			if err := saveEntity(ctx, turn, prev.Entities[id], e, baseline[id]); err != nil {
 				return fmt.Errorf("entity %d: %w", id, err)
 			}
 		}
@@ -127,8 +141,15 @@ type rowKey struct {
 	slot  int
 }
 
-func saveEntity(ctx context.Context, turn int, old, e *model.Entity) error {
+func saveEntity(ctx context.Context, turn int, old, e *model.Entity, baseline map[rowKey]db.Values) error {
 	before, after := rowsFor(old), rowsFor(e)
+	for k, row := range baseline {
+		if row == nil {
+			delete(after, k)
+		} else {
+			after[k] = maps.Clone(row)
+		}
+	}
 	for k, row := range before {
 		if _, ok := after[k]; ok {
 			continue

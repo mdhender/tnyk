@@ -1,16 +1,17 @@
 import { Badge } from '@/components/catalyst/badge';
 import { Subheading } from '@/components/catalyst/heading';
 import { Text } from '@/components/catalyst/text';
+import { TurnControls, type TurnInspection } from '@/components/TurnControls';
 import AppLayout from '@/layouts/AppLayout';
 
-type GameProps = {
+type GameProps = TurnInspection & {
     open: number | null;
     released: number | null;
     lunesPerYear: number;
     ran?: boolean;
 };
 
-export default function Game({ open, released, lunesPerYear, ran }: GameProps) {
+export default function Game({ open, released, lunesPerYear, ran, ...inspection }: GameProps) {
     const gm = ran !== undefined;
 
     function calendar(turn: number) {
@@ -49,6 +50,7 @@ export default function Game({ open, released, lunesPerYear, ran }: GameProps) {
                         </p>
                         <Text className="mt-1">{released ? calendar(released) : 'No turn results released yet.'}</Text>
                     </section>
+                    {gm && <TurnControls key={open} turn={open} ran={ran} {...inspection} />}
                 </div>
             )}
         </AppLayout>

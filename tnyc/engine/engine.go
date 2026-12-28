@@ -37,7 +37,7 @@ type Runner struct {
 
 // RunTurn includes the rendered files for callers using the legacy format.
 func RunTurn(state *model.State, newChars []orders.CharacterDesign, orderFiles []*model.ParsedOrderFile) (*TurnResult, error) {
-	facts, err := RunTurnFacts(state, newChars, orderFiles)
+	facts, err := RunTurnFacts(state, newChars, orderFiles, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -49,7 +49,7 @@ func RunTurn(state *model.State, newChars []orders.CharacterDesign, orderFiles [
 }
 
 // RunTurnFacts simulates days 0..28 and advances the calendar in state.Meta (§9.1).
-func RunTurnFacts(state *model.State, newChars []orders.CharacterDesign, orderFiles []*model.ParsedOrderFile) (*TurnFacts, error) {
+func RunTurnFacts(state *model.State, newChars []orders.CharacterDesign, orderFiles []*model.ParsedOrderFile, correct func(*model.State) error) (*TurnFacts, error) {
 	if state == nil {
 		return nil, fmt.Errorf("state is nil")
 	}
@@ -105,6 +105,11 @@ func RunTurnFacts(state *model.State, newChars []orders.CharacterDesign, orderFi
 	r.runEndOfLunePhase2()
 	r.runEndOfLunePhase3Stub()
 	r.releaseDeadLordSubordinates()
+	if correct != nil {
+		if err := correct(r.state); err != nil {
+			return nil, err
+		}
+	}
 	r.runEndOfLuneObservations()
 
 	r.reports.LogEngine("=== Turn %d (Year %d, Lune %d) COMPLETE ===", state.Meta.Turn, state.Meta.Year, state.Meta.Lune)

@@ -27,6 +27,12 @@ func latest(table string, keys ...string) string {
 	for _, key := range keys {
 		match += " AND h." + key + " = s." + key
 	}
+	switch table {
+	case "unit_states", "place_states", "unit_skills", "entity_attitudes":
+		return ` (SELECT s.* FROM ` + table + ` s WHERE (s.turn_no, s.effective_seq) =
+ (SELECT h.turn_no, h.effective_seq FROM ` + table + ` h WHERE h.turn_no <= ?` + match + `
+ ORDER BY h.turn_no DESC, h.effective_seq DESC LIMIT 1)) `
+	}
 	return ` (SELECT s.* FROM ` + table + ` s WHERE s.turn_no =
  (SELECT MAX(h.turn_no) FROM ` + table + ` h WHERE h.turn_no <= ?` + match + `)) `
 }
