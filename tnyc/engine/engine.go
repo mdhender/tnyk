@@ -11,11 +11,17 @@ import (
 
 const maxZeroDayPasses = 1000
 
-// TurnResult contains generated player reports, engine log, and post-turn state.
+// TurnFacts holds the result before any player requests a text report.
+type TurnFacts struct {
+	Reports     map[model.EntityID]Report
+	EngineLines []string
+	State       *model.State
+}
+
 type TurnResult struct {
+	TurnFacts
 	PlayerReports map[model.EntityID]string
 	EngineLog     string
-	State         *model.State
 }
 
 // Runner executes a single 28-day Lune turn deterministically in memory.
@@ -29,9 +35,21 @@ type Runner struct {
 	spotted      map[spotKey]bool     // weekly spotting results by (observer root, target root, week)
 }
 
-// RunTurn ingests new characters and player orders, simulates days 0..28,
-// generates reports, and advances the calendar in state.Meta (§9.1).
+// RunTurn includes the rendered files for callers using the legacy format.
 func RunTurn(state *model.State, newChars []orders.CharacterDesign, orderFiles []*model.ParsedOrderFile) (*TurnResult, error) {
+	facts, err := RunTurnFacts(state, newChars, orderFiles)
+	if err != nil {
+		return nil, err
+	}
+	texts := make(map[model.EntityID]string, len(facts.Reports))
+	for id, report := range facts.Reports {
+		texts[id] = report.Render()
+	}
+	return &TurnResult{TurnFacts: *facts, PlayerReports: texts, EngineLog: strings.Join(facts.EngineLines, "\n") + "\n"}, nil
+}
+
+// RunTurnFacts simulates days 0..28 and advances the calendar in state.Meta (§9.1).
+func RunTurnFacts(state *model.State, newChars []orders.CharacterDesign, orderFiles []*model.ParsedOrderFile) (*TurnFacts, error) {
 	if state == nil {
 		return nil, fmt.Errorf("state is nil")
 	}
@@ -66,6 +84,7 @@ func RunTurn(state *model.State, newChars []orders.CharacterDesign, orderFiles [
 		advance := nextDay - r.clock
 		r.advanceActiveTimers(advance)
 		r.clock = nextDay
+		r.reports.day = nextDay
 
 		// Step 1: Complete timed orders finishing on day clock (ascending EntityID).
 		r.completeReadyTimedOrders()
@@ -91,15 +110,13 @@ func RunTurn(state *model.State, newChars []orders.CharacterDesign, orderFiles [
 	r.reports.LogEngine("=== Turn %d (Year %d, Lune %d) COMPLETE ===", state.Meta.Turn, state.Meta.Year, state.Meta.Lune)
 
 	// Build reports before advancing calendar so headers show the turn just processed.
-	playerReports := r.reports.BuildPlayerReports(r.state)
-	engineLog := r.reports.EngineLog()
-
+	reports := r.reports.buildReports(r.state)
 	r.state.Meta = r.state.Meta.AdvanceCalendar()
 
-	return &TurnResult{
-		PlayerReports: playerReports,
-		EngineLog:     engineLog,
-		State:         r.state,
+	return &TurnFacts{
+		Reports:     reports,
+		EngineLines: r.reports.engineLines,
+		State:       r.state,
 	}, nil
 }
 

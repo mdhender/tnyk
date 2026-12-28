@@ -1,0 +1,11 @@
+T'Nyc Turn Report — Turn 1, Year 1, Lune 2
+Player: Conan [101]
+
+101: === Conan [101] (unit) ===
+101: Location: Deep Hills [4]
+101: Unit: 0 Human, Armor 3, Silver 0, Morale 75, Attitude Friendly
+101: Loyalty: Player
+101: Day 21: Battle at Deep Hills [4] (Hills): defending against Iron Bandits [301] (1 vs 15 figures)
+101: Day 21: Killed in battle at Deep Hills [4]
+101: Day 21: Battle outcome at Deep Hills [4]: attacker won (attacker lost 0/15 figures, defender lost 1/1 figures)
+101: Day 21: Lost 4022 silver on the field at Deep Hills [4]

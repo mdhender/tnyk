@@ -2,7 +2,7 @@ package engine
 
 import (
 	"fmt"
-	"strings"
+	"slices"
 
 	"app/tnyc/model"
 )
@@ -21,97 +21,45 @@ func (r *Runner) completeExplore(e *model.Entity) {
 	r.observePlace(e, true)
 }
 
-// observePlace emits a §7.2-formatted place description to observer's report (MVP spotting bypass §9.5).
 func (r *Runner) observePlace(observer *model.Entity, showExits bool) {
 	if observer == nil || observer.Kind == model.KindPlace || observer.IsDead() {
 		return
 	}
-	place, ok := r.state.Entities[observer.Location]
-	if !ok || place.Place == nil {
+	place := r.state.Entities[observer.Location]
+	if place == nil || place.Place == nil {
 		return
 	}
-
-	r.reports.LogEntity(observer.ID, "")
-	r.reports.LogEntity(observer.ID, "Sees %s [%d]:", place.Name, place.ID)
-	r.reports.LogEntity(observer.ID, "    Place, %s [%d], population %d", place.Place.Terrain, int(place.Place.Terrain), place.Place.Population)
-	if place.Place.Walls > 0 {
-		r.reports.LogEntity(observer.ID, "    Walls: %d", place.Place.Walls)
-	}
-	if place.Place.Damage > 0 {
-		r.reports.LogEntity(observer.ID, "    Economic damage: %d%%", place.Place.Damage)
-	}
-	if place.Lord != 0 {
-		r.reports.LogEntity(observer.ID, "    wearing the colors of %d", place.Lord)
-	}
-
+	p := place.Place
+	seen := &PlaceSighting{PlaceID: place.ID, Name: place.Name, Terrain: p.Terrain, Population: p.Population,
+		Walls: p.Walls, Damage: p.Damage, Lord: place.Lord, Market: slices.Clone(p.Market)}
 	if showExits {
-		for i := range place.Place.Exits {
-			ex := &place.Place.Exits[i]
-			dirName := ex.Name
-			if dirName == "" {
-				dirName = ex.Direction.String()
+		for _, ex := range p.Exits {
+			x := ExitSighting{Direction: ex.Direction, Name: ex.Name, Terrain: ex.Terrain, DestID: ex.DestID, DestName: fmt.Sprintf("Place %d", ex.DestID)}
+			sub := ex.Direction == model.DirIn || ex.IsSublocation || p.Terrain.IsSublocation()
+			if dest := r.state.Entities[ex.DestID]; dest != nil {
+				x.DestName = dest.Name
+				sub = sub || dest.Place != nil && dest.Place.Terrain.IsSublocation()
 			}
-			r.reports.LogEntity(observer.ID, "    direction %d, %s, is %s", int(ex.Direction), dirName, ex.Terrain)
-			dest := r.state.Entities[ex.DestID]
-			destName := fmt.Sprintf("Place %d", ex.DestID)
-			destIsSub := false
-			if dest != nil {
-				destName = dest.Name
-				if dest.Place != nil && dest.Place.Terrain.IsSublocation() {
-					destIsSub = true
-				}
+			if !sub {
+				x.TravelDays = new(TravelDays(r.state, observer.ID, &ex))
 			}
-			isSub := ex.Direction == model.DirIn || ex.IsSublocation || place.Place.Terrain.IsSublocation() || destIsSub
-			if isSub {
-				r.reports.LogEntity(observer.ID, "        goes to %s [%d]", destName, ex.DestID)
-			} else {
-				days := TravelDays(r.state, observer.ID, ex)
-				r.reports.LogEntity(observer.ID, "        goes to %s [%d], %d days", destName, ex.DestID, days)
-			}
+			seen.Exits = append(seen.Exits, x)
 		}
 	}
-
-	for _, m := range place.Place.Market {
-		prefix := ""
-		if m.StartDay > 0 || m.EndDay > 0 {
-			prefix = fmt.Sprintf("between %d and %d ", m.StartDay, m.EndDay)
-		}
-		r.reports.LogEntity(observer.ID, "      %s%s %s [%d] at %d silver", prefix, m.Side, m.Name, m.CommodityID, m.Price)
-	}
-
-	// Show the other living occupants whose stacks the observer spots (spec/subroutines.md §7.3).
-	for _, occID := range r.state.Occupants(place.ID) {
-		if occID == observer.ID {
+	for _, id := range r.state.Occupants(place.ID) {
+		if id == observer.ID || !r.spots(observer.ID, id) {
 			continue
 		}
-		occ := r.state.Entities[occID]
-		if occ == nil || !r.spots(observer.ID, occID) {
-			continue
+		e := r.state.Entities[id]
+		o := OccupantSighting{EntityID: id, Name: e.Name, Kind: e.Kind, StackParent: e.StackParent,
+			ColorsVisible: e.Kind != model.KindUnit || r.colorsVisible(observer.ID, e)}
+		if u := e.Unit; u != nil {
+			o.Count, o.Species, o.Armor = u.Count, u.Species, u.Armor
 		}
-		showColors := occ.Kind != model.KindUnit || r.colorsVisible(observer.ID, occ)
-		r.reports.LogEntity(observer.ID, "    Sees %s", formatOccupantSummary(occ, showColors))
-	}
-}
-
-func formatOccupantSummary(e *model.Entity, showColors bool) string {
-	var parts []string
-	switch e.Kind {
-	case model.KindUnit:
-		if e.Unit != nil {
-			parts = append(parts, fmt.Sprintf("%d %s, armor %d", e.Unit.Count, e.Unit.Species, e.Unit.Armor))
+		if o.ColorsVisible && e.Lord != 0 {
+			o.Lord = new(e.Lord)
 		}
-	case model.KindVehicle:
-		parts = append(parts, "vehicle")
-	case model.KindThing:
-		parts = append(parts, "thing")
-	default:
-		parts = append(parts, string(e.Kind))
+		seen.Occupants = append(seen.Occupants, o)
 	}
-	if e.Lord != 0 && showColors {
-		parts = append(parts, fmt.Sprintf("wearing the colors of %d", e.Lord))
-	}
-	if e.StackParent != 0 {
-		parts = append(parts, fmt.Sprintf("stacked under %d", e.StackParent))
-	}
-	return fmt.Sprintf("%s [%d] (%s)", e.Name, e.ID, strings.Join(parts, ", "))
+	r.reports.record(observer.ID, Entry{Place: seen})
 }

@@ -111,7 +111,7 @@ func clearResults(ctx context.Context, turn int) error {
 		"game_settings", "entity_states", "entity_attitudes", "unit_states", "unit_skills",
 		"place_states", "place_exits", "market_entries", "vehicle_states", "thing_states",
 		"event_states", "visited_places", "order_queue", "active_orders", "player_accounts",
-		"place_sightings", "exit_sightings", "occupant_sightings", "report_lines", "engine_log_lines",
+		"report_sections", "report_lines", "engine_log_lines",
 	} {
 		if _, err := db.Exec(ctx, "DELETE FROM "+table+" WHERE turn_no = ?", turn); err != nil {
 			return err

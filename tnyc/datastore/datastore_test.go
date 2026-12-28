@@ -3,6 +3,7 @@ package datastore_test
 import (
 	"context"
 	"fmt"
+	"os"
 	"reflect"
 	"testing"
 
@@ -60,6 +61,39 @@ func TestSampleHistory(t *testing.T) {
 		}
 		checkState(t, ctx, want)
 	}
+
+	// tnyh init-sample followed by run --turn 0, 1, 2. Read after later releases.
+	for turn := 1; turn <= 3; turn++ {
+		for _, player := range []model.EntityID{101, 201, 400} {
+			want, err := os.ReadFile(fmt.Sprintf("testdata/reports/%d/p%d.txt", turn, player))
+			if err != nil {
+				t.Fatal(err)
+			}
+			report, err := datastore.LoadReport(ctx, turn, player)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := report.Render(); got != string(want) {
+				t.Errorf("turn %d player %d: got\n%s\nwant\n%s", turn, player, got, want)
+			}
+		}
+	}
+
+	// Conan left before the population changed. Vex stayed but didn't list exits again.
+	conan, err := datastore.LoadMap(ctx, 2, 101)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(conan) != 3 || conan[0].PlaceID != 2 || conan[0].TurnNo != 1 || conan[0].Population != 3500 {
+		t.Fatalf("Conan's remembered places: %+v", conan)
+	}
+	vex, err := datastore.LoadMap(ctx, 2, 201)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(vex) != 1 || vex[0].PlaceID != 2 || vex[0].TurnNo != 2 || vex[0].Population != 3430 || len(vex[0].Exits) != 4 || vex[0].Exits[0].TurnNo != 1 {
+		t.Fatalf("Vex's remembered places: %+v", vex)
+	}
 }
 
 func TestTurnCommands(t *testing.T) {
@@ -82,7 +116,16 @@ func TestTurnCommands(t *testing.T) {
 	checkState(t, ctx, first)
 	client.AssertDatabaseHas("player_accounts", db.Values{"player_id": 400, "turn_no": 1, "user_id": user.ID})
 	client.AssertDatabaseHas("engine_log_lines", db.Values{"turn_no": 1, "seq": 0})
+	client.AssertDatabaseHas("report_lines", db.Values{"turn_no": 1, "player_id": 101, "entity_id": 102, "day": 21, "text": "Day 21: Arrived in Whispering Woods [3]"})
+	client.AssertDatabaseHas("place_sightings", db.Values{"player_id": 101, "place_id": 2, "population": 3500})
+	client.AssertDatabaseHas("place_sightings", db.Values{"player_id": 201, "place_id": 2, "population": 3430})
+	if _, err := datastore.LoadReport(ctx, 1, 102); err == nil {
+		t.Fatal("subordinate received a separate player report")
+	}
 	client.Command("turn:discard").AssertSuccessful()
+	for _, table := range []string{"report_sections", "report_stack_children", "report_lines", "place_sightings", "exit_sightings", "market_sightings", "occupant_sightings"} {
+		client.AssertDatabaseEmpty(table)
+	}
 	client.AssertDatabaseMissing("entities", db.Values{"created_turn": 1})
 	client.AssertDatabaseEmpty("engine_log_lines")
 	client.AssertDatabaseEmpty("player_accounts")

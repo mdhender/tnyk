@@ -92,6 +92,16 @@ func TestSpottingHidesColorsFromWeakerDetection(t *testing.T) {
 	if strings.Contains(weak, "wearing the colors of 20") {
 		t.Errorf("watchman saw hidden colors:\n%s", weak)
 	}
+	for _, entry := range res.Reports[301].Sections[0].Entries {
+		if entry.Place == nil {
+			continue
+		}
+		for _, occ := range entry.Place.Occupants {
+			if strings.HasPrefix(occ.Name, "Agent") && (occ.ColorsVisible || occ.Lord != nil) {
+				t.Errorf("watchman's sighting exposed a hidden lord: %+v", occ)
+			}
+		}
+	}
 	if seen, colors := strings.Count(strong, "Sees Agent"), strings.Count(strong, "wearing the colors of 20"); seen == 0 || colors != seen {
 		t.Errorf("inquisitor saw %d agents but %d colors, want all colors:\n%s", seen, colors, strong)
 	}

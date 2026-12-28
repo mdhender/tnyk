@@ -1,0 +1,7 @@
+T'Nyc Turn Report — Turn 2, Year 1, Lune 3
+Player: Conan [101]
+
+101: === Conan [101] (unit) ===
+101: Location: Deep Hills [4]
+101: Unit: 0 Human, Armor 3, Silver 0, Morale 75, Attitude Friendly
+101: Loyalty: Player

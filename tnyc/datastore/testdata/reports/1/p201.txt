@@ -1,0 +1,37 @@
+T'Nyc Turn Report — Turn 0, Year 1, Lune 1
+Player: Lady Vex [201]
+
+201: === Lady Vex [201] (unit) ===
+201: Location: Golden Plains [2]
+201: Unit: 1 Human, Armor 2, Silver 7436, Morale 75, Attitude Neutral
+201: Loyalty: Player
+201: In progress: STUDY (14 days remaining)
+201: Day 7: Persuaded Village Bailiff [202] (bribe 500 silver, power 20)
+201: Day 7: Village Bailiff [202] switched allegiance to you via persuasion (loyalty Limited)
+201: Day 14: Terrorization of Golden Plains [2] killed/drove off 70 families (population now 3430)
+201: Day 14: Terrorized Golden Plains [2] (loyalty weakened to Indifferent, 40)
+201: Day 14: Began STUDY Oratory (level 8 -> 9, 28 days, cost 12 silver)
+201: End of Lune: Paid 52 silver upkeep
+201:
+201: Sees Golden Plains [2]:
+201:     Place, Steppe [2], population 3430
+201:     Sees Village Bailiff [202] (1 Human, armor 2, wearing the colors of 201)
+
+202: === Village Bailiff [202] (unit) ===
+202: Location: Golden Plains [2]
+202: Unit: 1 Human, Armor 2, Silver 592, Morale 75, Attitude Neutral
+202: Lord: 201, Loyalty: Limited (15)
+202: Day 7: Switched allegiance to Lady Vex [201] via persuasion
+202: End of Lune: Paid 8 silver upkeep
+202:
+202: Sees Golden Plains [2]:
+202:     Place, Steppe [2], population 3430
+202:     direction 9, In, is City
+202:         goes to Golden City [1]
+202:     direction 3, East, is Forest
+202:         goes to Whispering Woods [3], 14 days
+202:     direction 5, South, is Hills
+202:         goes to Deep Hills [4], 14 days
+202:     direction 7, West, is Ocean
+202:         goes to Amber Sea [5], 14 days
+202:     Sees Lady Vex [201] (1 Human, armor 2)

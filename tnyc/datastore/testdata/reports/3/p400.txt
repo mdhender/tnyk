@@ -1,0 +1,14 @@
+T'Nyc Turn Report — Turn 2, Year 1, Lune 3
+Player: Marcus the Trader [400]
+
+400: === Marcus the Trader [400] (unit) ===
+400: Location: Golden City [1]
+400: Unit: 1 Human, Armor 2, Silver 7844, Morale 75, Attitude Neutral
+400: Loyalty: Player
+400: End of Lune: Paid 52 silver upkeep
+400:
+400: Sees Golden City [1]:
+400:     Place, City [9], population 12000
+400:     Walls: 4
+400:       produces Spices [40] at 35 silver
+400:       between 1 and 300 consumes Toads, Black Horn [97] at 24 silver

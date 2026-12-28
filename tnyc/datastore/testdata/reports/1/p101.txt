@@ -1,0 +1,83 @@
+T'Nyc Turn Report — Turn 0, Year 1, Lune 1
+Player: Conan [101]
+
+101: === Conan [101] (unit) ===
+101: Location: Deep Hills [4]
+101: Unit: 1 Human, Armor 3, Silver 4022, Morale 75, Attitude Friendly
+101: Loyalty: Player
+101: Stacked above: [103]
+101: Day 0: Dropped Mylian Guard [102] from stack
+101: Day 0: Began MOVE toward Golden Plains [2] (7 days)
+101: Day 7: Arrived in Golden Plains [2]
+101:
+101: Sees Golden Plains [2]:
+101:     Place, Steppe [2], population 3500
+101:     direction 9, In, is City
+101:         goes to Golden City [1]
+101:     direction 3, East, is Forest
+101:         goes to Whispering Woods [3], 7 days
+101:     direction 5, South, is Hills
+101:         goes to Deep Hills [4], 7 days
+101:     direction 7, West, is Ocean
+101:         goes to Amber Sea [5], 7 days
+101:     Sees Imperial Signet [103] (thing)
+101:     Sees Lady Vex [201] (1 Human, armor 2)
+101:     Sees Village Bailiff [202] (1 Human, armor 2)
+101: Day 14: Picked up Imperial Signet [103]
+101: Day 14: Began MOVE toward Deep Hills [4] (7 days)
+101: Day 21: Arrived in Deep Hills [4]
+101:
+101: Sees Deep Hills [4]:
+101:     Place, Hills [4], population 800
+101:     direction 1, North, is Steppe
+101:         goes to Golden Plains [2], 7 days
+101:       produces Iron Ore [12] at 18 silver
+101:     Sees Imperial Signet [103] (thing, stacked under 101)
+101:     Sees Iron Bandits [301] (15 Human, armor 4)
+101: Day 28: Worked Melee (intensity 5) in Deep Hills [4] and earned 100 silver
+101: End of Lune: Paid 78 silver upkeep
+101:
+101: Sees Deep Hills [4]:
+101:     Place, Hills [4], population 800
+101:       produces Iron Ore [12] at 18 silver
+101:     Sees Imperial Signet [103] (thing, stacked under 101)
+101:     Sees Iron Bandits [301] (15 Human, armor 4)
+
+102: === Mylian Guard [102] (unit) ===
+102: Location: Whispering Woods [3]
+102: Unit: 10 Human, Armor 3, Silver 130, Morale 75, Attitude Neutral
+102: Lord: 101, Loyalty: Loyal (60)
+102: Day 0: Dropped from stack by Conan [101]
+102: Day 0: Began MOVE toward Golden Plains [2] (7 days)
+102: Day 7: Arrived in Golden Plains [2]
+102:
+102: Sees Golden Plains [2]:
+102:     Place, Steppe [2], population 3500
+102:     direction 9, In, is City
+102:         goes to Golden City [1]
+102:     direction 3, East, is Forest
+102:         goes to Whispering Woods [3], 14 days
+102:     direction 5, South, is Hills
+102:         goes to Deep Hills [4], 14 days
+102:     direction 7, West, is Ocean
+102:         goes to Amber Sea [5], 14 days
+102:     Sees Conan [101] (1 Human, armor 3)
+102:     Sees Imperial Signet [103] (thing)
+102:     Sees Village Bailiff [202] (1 Human, armor 2)
+102: Day 7: Began MOVE toward Whispering Woods [3] (14 days)
+102: Day 21: Arrived in Whispering Woods [3]
+102:
+102: Sees Whispering Woods [3]:
+102:     Place, Forest [3], population 1200
+102:     direction 7, West, is Steppe
+102:         goes to Golden Plains [2], 14 days
+102: Day 28: Explored current location
+102:
+102: Sees Whispering Woods [3]:
+102:     Place, Forest [3], population 1200
+102:     direction 7, West, is Steppe
+102:         goes to Golden Plains [2], 14 days
+102: End of Lune: Paid 120 silver upkeep
+102:
+102: Sees Whispering Woods [3]:
+102:     Place, Forest [3], population 1200

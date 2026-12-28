@@ -1,0 +1,22 @@
+T'Nyc Turn Report — Turn 2, Year 1, Lune 3
+Player: Lady Vex [201]
+
+201: === Lady Vex [201] (unit) ===
+201: Location: Golden Plains [2]
+201: Unit: 1 Human, Armor 2, Silver 7332, Morale 75, Attitude Neutral
+201: Loyalty: Player
+201: End of Lune: Paid 52 silver upkeep
+201:
+201: Sees Golden Plains [2]:
+201:     Place, Steppe [2], population 3430
+201:     Sees Village Bailiff [202] (1 Human, armor 2, wearing the colors of 201)
+
+202: === Village Bailiff [202] (unit) ===
+202: Location: Golden Plains [2]
+202: Unit: 1 Human, Armor 2, Silver 576, Morale 75, Attitude Neutral
+202: Lord: 201, Loyalty: Limited (15)
+202: End of Lune: Paid 8 silver upkeep
+202:
+202: Sees Golden Plains [2]:
+202:     Place, Steppe [2], population 3430
+202:     Sees Lady Vex [201] (1 Human, armor 2)

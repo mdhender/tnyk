@@ -7,23 +7,92 @@ import (
 	"app/tnyc/model"
 )
 
-// ReportBook buffers per-entity report lines and the global engine log for a turn.
+// Report contains only the facts visible to one player, in control-subtree order.
+type Report struct {
+	PlayerID         model.EntityID
+	Turn, Year, Lune int
+	Sections         []Section
+}
+
+type Section struct {
+	EntityID                     model.EntityID
+	Name                         string
+	Kind                         model.EntityKind
+	Location                     model.EntityID
+	LocationName                 string
+	Count, Armor, Silver, Morale int
+	Species                      model.SpeciesID
+	Attitude                     model.Attitude
+	Lord, StackParent            model.EntityID
+	Loyalty                      int
+	IsPlayer, Garrison           bool
+	ActiveVerb                   string
+	RemainingDays                int
+	Children                     []model.EntityID
+	Entries                      []Entry
+}
+
+// An entry is either an event line or an observation at that point in the run.
+type Entry struct {
+	Seq   int
+	Day   int
+	Text  string
+	Place *PlaceSighting
+}
+
+type PlaceSighting struct {
+	PlaceID                   model.EntityID
+	Name                      string
+	Terrain                   model.TerrainID
+	Population, Walls, Damage int
+	Lord                      model.EntityID
+	Exits                     []ExitSighting
+	Market                    []model.MarketEntry
+	Occupants                 []OccupantSighting
+}
+
+type ExitSighting struct {
+	Direction  model.DirectionID
+	Name       string
+	Terrain    model.TerrainID
+	DestID     model.EntityID
+	DestName   string
+	TravelDays *int
+}
+
+type OccupantSighting struct {
+	EntityID      model.EntityID
+	Name          string
+	Kind          model.EntityKind
+	Count, Armor  int
+	Species       model.SpeciesID
+	ColorsVisible bool
+	Lord          *model.EntityID
+	StackParent   model.EntityID
+}
+
 type ReportBook struct {
-	entityLines map[model.EntityID][]string
+	day         int
+	seq         int
+	entries     map[model.EntityID][]Entry
 	engineLines []string
 }
 
 func NewReportBook() *ReportBook {
-	return &ReportBook{
-		entityLines: make(map[model.EntityID][]string),
-	}
+	return &ReportBook{entries: make(map[model.EntityID][]Entry)}
 }
 
 func (rb *ReportBook) LogEntity(id model.EntityID, format string, args ...any) {
-	if id == 0 {
-		return
+	if id != 0 {
+		rb.record(id, Entry{Text: fmt.Sprintf(format, args...)})
 	}
-	rb.entityLines[id] = append(rb.entityLines[id], fmt.Sprintf(format, args...))
+}
+
+// Sequence spans observers so two visits on the same day have a definite order.
+func (rb *ReportBook) record(id model.EntityID, entry Entry) {
+	entry.Seq, entry.Day = rb.seq, rb.day
+	rb.seq++
+	rb.entries[id] = append(rb.entries[id], entry)
 }
 
 func (rb *ReportBook) LogEngine(format string, args ...any) {
@@ -37,69 +106,27 @@ func (rb *ReportBook) EngineLog() string {
 	return strings.Join(rb.engineLines, "\n") + "\n"
 }
 
-// BuildPlayerReports renders one UTF-8 text report per player covering the PC
-// and every entity in the player's Telepathy control subtree (§7.2, §9.5).
-func (rb *ReportBook) BuildPlayerReports(state *model.State) map[model.EntityID]string {
-	reports := make(map[model.EntityID]string)
-	for _, playerID := range state.Players() {
-		pc := state.Entities[playerID]
-		var b strings.Builder
-
-		fmt.Fprintf(&b, "T'Nyc Turn Report — Turn %d, Year %d, Lune %d\n", state.Meta.Turn, state.Meta.Year, state.Meta.Lune)
-		fmt.Fprintf(&b, "Player: %s [%d]\n\n", pc.Name, pc.ID)
-
-		subtree := state.ControlSubtree(playerID)
-		for idx, id := range subtree {
-			ent := state.Entities[id]
-			if ent == nil {
-				continue
+func (rb *ReportBook) buildReports(state *model.State) map[model.EntityID]Report {
+	reports := make(map[model.EntityID]Report)
+	for _, player := range state.Players() {
+		report := Report{PlayerID: player, Turn: state.Meta.Turn + 1, Year: state.Meta.Year, Lune: state.Meta.Lune}
+		for _, id := range state.ControlSubtree(player) {
+			e := state.Entities[id]
+			s := Section{EntityID: id, Name: e.Name, Kind: e.Kind, Location: e.Location, Attitude: e.DefaultAttitude,
+				Lord: e.Lord, Loyalty: e.Loyalty, IsPlayer: e.IsPlayer(), StackParent: e.StackParent, Garrison: e.Garrison,
+				Children: state.StackChildren(id), Entries: rb.entries[id]}
+			if loc := state.Entities[e.Location]; loc != nil {
+				s.LocationName = loc.Name
 			}
-			if idx > 0 {
-				b.WriteString("\n")
+			if u := e.Unit; u != nil {
+				s.Count, s.Species, s.Armor, s.Silver, s.Morale = u.Count, u.Species, u.Armor, u.Silver, u.Morale
 			}
-			writeEntityHeader(&b, state, ent)
-			for _, line := range rb.entityLines[id] {
-				if line == "" {
-					fmt.Fprintf(&b, "%d:\n", id)
-				} else {
-					fmt.Fprintf(&b, "%d: %s\n", id, line)
-				}
+			if a := e.ActiveOrder; a != nil {
+				s.ActiveVerb, s.RemainingDays = a.Order.DisplayVerb(), a.RemainingDays
 			}
+			report.Sections = append(report.Sections, s)
 		}
-
-		reports[playerID] = b.String()
+		reports[player] = report
 	}
 	return reports
-}
-
-func writeEntityHeader(b *strings.Builder, state *model.State, e *model.Entity) {
-	fmt.Fprintf(b, "%d: === %s [%d] (%s) ===\n", e.ID, e.Name, e.ID, e.Kind)
-	if e.Kind != model.KindPlace {
-		locName := fmt.Sprintf("Place %d", e.Location)
-		if loc, ok := state.Entities[e.Location]; ok {
-			locName = fmt.Sprintf("%s [%d]", loc.Name, loc.ID)
-		}
-		fmt.Fprintf(b, "%d: Location: %s\n", e.ID, locName)
-	}
-	if e.Unit != nil {
-		fmt.Fprintf(b, "%d: Unit: %d %s, Armor %d, Silver %d, Morale %d, Attitude %s\n",
-			e.ID, e.Unit.Count, e.Unit.Species, e.Unit.Armor, e.Unit.Silver, e.Unit.Morale, e.DefaultAttitude)
-	}
-	if e.Lord != 0 {
-		fmt.Fprintf(b, "%d: Lord: %d, Loyalty: %s (%d)\n", e.ID, e.Lord, model.LoyaltyGrade(e.Loyalty, e.IsPlayer()), e.Loyalty)
-	} else if e.IsPlayer() {
-		fmt.Fprintf(b, "%d: Loyalty: Player\n", e.ID)
-	}
-	if e.StackParent != 0 {
-		fmt.Fprintf(b, "%d: Stacked under: %d\n", e.ID, e.StackParent)
-	}
-	if children := state.StackChildren(e.ID); len(children) > 0 {
-		fmt.Fprintf(b, "%d: Stacked above: %v\n", e.ID, children)
-	}
-	if e.Garrison {
-		fmt.Fprintf(b, "%d: Garrison: ON\n", e.ID)
-	}
-	if e.ActiveOrder != nil {
-		fmt.Fprintf(b, "%d: In progress: %s (%d days remaining)\n", e.ID, e.ActiveOrder.Order.DisplayVerb(), e.ActiveOrder.RemainingDays)
-	}
 }

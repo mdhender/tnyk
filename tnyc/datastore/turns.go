@@ -3,7 +3,6 @@ package datastore
 import (
 	"context"
 	"fmt"
-	"strings"
 
 	"go.laravel.com/date"
 	"go.laravel.com/db"
@@ -114,12 +113,17 @@ func RunTurn(ctx context.Context, turn int) error {
 		}
 	}
 
-	result, err := engine.RunTurn(world, designs, parsed)
+	result, err := engine.RunTurnFacts(world, designs, parsed)
 	if err != nil {
 		return fmt.Errorf("run turn %d: %w", turn, err)
 	}
 	if err := SaveTurn(ctx, turn, result.State); err != nil {
 		return err
+	}
+	for player, report := range result.Reports {
+		if err := saveReport(ctx, turn, report); err != nil {
+			return fmt.Errorf("save turn %d report for player %d: %w", turn, player, err)
+		}
 	}
 	// Character names are unique and the engine assigns the final entity IDs.
 	if _, err := db.Exec(ctx, `
@@ -129,12 +133,10 @@ func RunTurn(ctx context.Context, turn int) error {
 		WHERE d.turn_no = ?`, turn); err != nil {
 		return err
 	}
-	seq := 0
-	for line := range strings.SplitSeq(strings.TrimSuffix(result.EngineLog, "\n"), "\n") {
+	for seq, line := range result.EngineLines {
 		if _, err := db.Exec(ctx, `INSERT INTO engine_log_lines(turn_no,seq,text) VALUES(?,?,?)`, turn, seq, line); err != nil {
 			return err
 		}
-		seq++
 	}
 	return nil
 }
