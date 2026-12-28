@@ -1,6 +1,7 @@
 # Persistence, Order Parsing & Report Projections
 
-Pure I/O contracts (decoders and projections over `State`). None of these define game rules directly; they define the exact disk layout, input grammar, and output formatting.
+T'Nyk uses the legacy JSON turn directory format for game imports and parity tests.
+The [temporal datastore](../TEMPORAL_DATA.md) stores live turns and report facts in SQLite.
 
 ---
 
@@ -25,7 +26,7 @@ Each turn snapshot lives in `<game_dir>/turn-NNNN/` (4-digit zero-padded):
     reports/
 ```
 
-### Load / Save Contracts (`internal/store/store.go`)
+### Load / Save Contracts (`tnyc/internal/store/store.go`)
 - **`LoadTurn(turnDir)`**:
   1. Reads `meta.json`, `map.json` (defaults `Kind = "place"` if empty), and `entities.json`.
   2. Rejects duplicate `Entity.ID` across or within files.

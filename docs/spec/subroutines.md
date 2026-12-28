@@ -79,7 +79,8 @@ On arrival the mover fights each triggering stack in turn (`fought` starts empty
 
 ### 3.1 Combat Tuning Table (`LOCKED` names; values tunable)
 
-All numbers below live in one struct, `engine.CombatTuning` (`internal/engine/combat_rules.go`). Playtest retuning changes that literal and this table together; formulas reference these names only.
+All numbers below live in one struct, `engine.CombatTuning` (`tnyc/engine/combat_rules.go`).
+Playtest retuning changes that literal and this table together; formulas reference these names only.
 
 | Name | Default | Meaning |
 |---|---:|---|
@@ -234,7 +235,8 @@ Invoked when `actor` executes `TERRORIZE` (and intended for `PILLAGE` once imple
 
 ### 7.1 Spotting Tuning Table (`LOCKED` names; values tunable)
 
-All numbers live in one struct, `engine.SpottingTuning` (`internal/engine/spotting_rules.go`). Playtest retuning changes that literal and this table together.
+All numbers live in one struct, `engine.SpottingTuning` (`tnyc/engine/spotting_rules.go`).
+Playtest retuning changes that literal and this table together.
 
 | Name | Default | Meaning |
 |---|---:|---|

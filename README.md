@@ -2,6 +2,11 @@
 
 A ground-up reimagining of T'Nyc, mutated for a web-first interface.
 
+## Game rules
+
+T'Nyk is the home of the engine and [technical specification](docs/spec/README.md) ported from [tnyh](https://github.com/playbymail/tnyh).
+Make rule changes here, updating the specification, [engine code](tnyc/) and tests together.
+
 ## Background
 
 From Skrenta's [Olympia history](https://www.pbm.com/oly/archive/)
