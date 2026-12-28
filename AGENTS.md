@@ -25,7 +25,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Typecheck frontend: `npm run types:check`
 - Lint/format frontend: `npm run check` / `npm run check:fix`
 - Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
-- Deploy to tnyk.pbbgaming.com: `deploy/deploy.sh` (tests, builds the committed HEAD, backs up the database, migrates, and restarts `tnyk.service`)
+- Deploy to tnyk.pbbgaming.com: `deploy/deploy.sh` (tests, builds the committed HEAD, backs up the database, migrates, and restarts `tnyk.service`); `deploy/deploy.sh --rollback` swaps back to the previous binary and assets, leaving the database alone
 
 ## Roles & Local Accounts
 
