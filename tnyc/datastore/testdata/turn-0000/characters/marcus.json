@@ -1,14 +1,14 @@
 {
-  "name": "Marcus the Trader",
-  "armor": 2,
-  "attitude": 2,
-  "start_location": "capital",
-  "skills": {
-    "11": 5,
-    "17": 2,
-    "20": 4,
-    "22": 8,
-    "4": 6
-  },
-  "description": "An ambitious merchant seeking routes along the River Gold."
+    "name": "Marcus the Trader",
+    "armor": 2,
+    "attitude": 2,
+    "start_location": "capital",
+    "skills": {
+        "11": 5,
+        "17": 2,
+        "20": 4,
+        "22": 8,
+        "4": 6
+    },
+    "description": "An ambitious merchant seeking routes along the River Gold."
 }

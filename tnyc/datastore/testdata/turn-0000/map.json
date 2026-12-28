@@ -1,138 +1,138 @@
 {
-  "places": [
-    {
-      "id": 1,
-      "name": "Golden City",
-      "kind": "place",
-      "loyalty": 60,
-      "place": {
-        "terrain": 9,
-        "population": 12000,
-        "walls": 4,
-        "exits": [
-          {
-            "direction": 1,
-            "name": "Out",
-            "terrain": 2,
-            "dest_id": 2,
-            "is_sublocation": true
-          }
-        ],
-        "market": [
-          {
-            "commodity_id": 40,
-            "name": "Spices",
-            "side": "produces",
-            "price": 35
-          },
-          {
-            "commodity_id": 97,
-            "name": "Toads, Black Horn",
-            "side": "consumes",
-            "price": 24,
-            "start_day": 1,
-            "end_day": 300
-          }
-        ]
-      }
-    },
-    {
-      "id": 2,
-      "name": "Golden Plains",
-      "kind": "place",
-      "loyalty": 45,
-      "place": {
-        "terrain": 2,
-        "population": 3500,
-        "exits": [
-          {
-            "direction": 9,
-            "name": "In",
-            "terrain": 9,
-            "dest_id": 1,
-            "is_sublocation": true
-          },
-          {
-            "direction": 3,
-            "name": "East",
-            "terrain": 3,
-            "dest_id": 3
-          },
-          {
-            "direction": 5,
-            "name": "South",
-            "terrain": 4,
-            "dest_id": 4
-          },
-          {
-            "direction": 7,
-            "name": "West",
-            "terrain": 1,
-            "dest_id": 5
-          }
-        ]
-      }
-    },
-    {
-      "id": 3,
-      "name": "Whispering Woods",
-      "kind": "place",
-      "loyalty": 45,
-      "place": {
-        "terrain": 3,
-        "population": 1200,
-        "exits": [
-          {
-            "direction": 7,
-            "name": "West",
-            "terrain": 2,
-            "dest_id": 2
-          }
-        ]
-      }
-    },
-    {
-      "id": 4,
-      "name": "Deep Hills",
-      "kind": "place",
-      "loyalty": 45,
-      "place": {
-        "terrain": 4,
-        "population": 800,
-        "exits": [
-          {
-            "direction": 1,
-            "name": "North",
-            "terrain": 2,
-            "dest_id": 2
-          }
-        ],
-        "market": [
-          {
-            "commodity_id": 12,
-            "name": "Iron Ore",
-            "side": "produces",
-            "price": 18
-          }
-        ]
-      }
-    },
-    {
-      "id": 5,
-      "name": "Amber Sea",
-      "kind": "place",
-      "place": {
-        "terrain": 1,
-        "population": 0,
-        "exits": [
-          {
-            "direction": 3,
-            "name": "East",
-            "terrain": 2,
-            "dest_id": 2
-          }
-        ]
-      }
-    }
-  ]
+    "places": [
+        {
+            "id": 1,
+            "name": "Golden City",
+            "kind": "place",
+            "loyalty": 60,
+            "place": {
+                "terrain": 9,
+                "population": 12000,
+                "walls": 4,
+                "exits": [
+                    {
+                        "direction": 1,
+                        "name": "Out",
+                        "terrain": 2,
+                        "dest_id": 2,
+                        "is_sublocation": true
+                    }
+                ],
+                "market": [
+                    {
+                        "commodity_id": 40,
+                        "name": "Spices",
+                        "side": "produces",
+                        "price": 35
+                    },
+                    {
+                        "commodity_id": 97,
+                        "name": "Toads, Black Horn",
+                        "side": "consumes",
+                        "price": 24,
+                        "start_day": 1,
+                        "end_day": 300
+                    }
+                ]
+            }
+        },
+        {
+            "id": 2,
+            "name": "Golden Plains",
+            "kind": "place",
+            "loyalty": 45,
+            "place": {
+                "terrain": 2,
+                "population": 3500,
+                "exits": [
+                    {
+                        "direction": 9,
+                        "name": "In",
+                        "terrain": 9,
+                        "dest_id": 1,
+                        "is_sublocation": true
+                    },
+                    {
+                        "direction": 3,
+                        "name": "East",
+                        "terrain": 3,
+                        "dest_id": 3
+                    },
+                    {
+                        "direction": 5,
+                        "name": "South",
+                        "terrain": 4,
+                        "dest_id": 4
+                    },
+                    {
+                        "direction": 7,
+                        "name": "West",
+                        "terrain": 1,
+                        "dest_id": 5
+                    }
+                ]
+            }
+        },
+        {
+            "id": 3,
+            "name": "Whispering Woods",
+            "kind": "place",
+            "loyalty": 45,
+            "place": {
+                "terrain": 3,
+                "population": 1200,
+                "exits": [
+                    {
+                        "direction": 7,
+                        "name": "West",
+                        "terrain": 2,
+                        "dest_id": 2
+                    }
+                ]
+            }
+        },
+        {
+            "id": 4,
+            "name": "Deep Hills",
+            "kind": "place",
+            "loyalty": 45,
+            "place": {
+                "terrain": 4,
+                "population": 800,
+                "exits": [
+                    {
+                        "direction": 1,
+                        "name": "North",
+                        "terrain": 2,
+                        "dest_id": 2
+                    }
+                ],
+                "market": [
+                    {
+                        "commodity_id": 12,
+                        "name": "Iron Ore",
+                        "side": "produces",
+                        "price": 18
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "name": "Amber Sea",
+            "kind": "place",
+            "place": {
+                "terrain": 1,
+                "population": 0,
+                "exits": [
+                    {
+                        "direction": 3,
+                        "name": "East",
+                        "terrain": 2,
+                        "dest_id": 2
+                    }
+                ]
+            }
+        }
+    ]
 }
