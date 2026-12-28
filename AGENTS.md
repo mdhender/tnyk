@@ -29,20 +29,36 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 ## Roles & Local Accounts
 
-- Accounts hold any mix of three roles, stored as `is_administrator`, `is_gamemaster`, and `is_player` on `users` (`models.Roles`). Administrators manage users, roles, and invitations; gamemasters manage games; players take part in them. Gate features with the `models.ManageApp`, `models.ManageGames`, and `models.PlayGames` abilities.
-- Administrators may impersonate any account that isn't an administrator. While impersonating, `POST /logout` ends the impersonation and returns to the administrator instead of ending the session.
-- `laravel accounts:seed` creates `acct01@example.com` … `acct10@example.com` (`--count` changes how many), all with the password `something.simple`: `acct01` is an administrator, `acct02` a gamemaster, `acct03` a gamemaster and player, and the rest players. It is safe to run again, and it refuses to run in production.
-- `laravel accounts:create-admin` prompts for a name, email, and password and creates an administrator. Use it to create the first account on a new installation, since signup is by invitation only.
-- When `APP_ENV=local`, `GET /dev/login/{user}` signs in as that account without a password, by ID or email (e.g. `/dev/login/acct02@example.com`). The route isn't registered in any other environment.
-- The database is SQLite at `storage/database.sqlite` (ignored by git). Run `laravel migrate` to create it.
+- Accounts hold any mix of three roles, stored as `is_administrator`, `is_gamemaster`, and `is_player` on `users` (`models.Roles`).
+  Administrators manage users, roles, and invitations; gamemasters manage games; players take part in them.
+  Gate features with the `models.ManageApp`, `models.ManageGames`, and `models.PlayGames` abilities.
+- Administrators may impersonate any account that isn't an administrator.
+  While impersonating, `POST /logout` ends the impersonation and returns to the administrator instead of ending the session.
+- `laravel accounts:seed` creates `acct01@example.com` … `acct10@example.com` (`--count` changes how many), all with the password `something.simple`: `acct01` is an administrator, `acct02` a gamemaster, `acct03` a gamemaster and player, and the rest players.
+  It is safe to run again, and it refuses to run in production.
+- `laravel accounts:create-admin` prompts for a name, email, and password and creates an administrator.
+  Use it to create the first account on a new installation, since signup is by invitation only.
+- When `APP_ENV=local`, `GET /dev/login/{user}` signs in as that account without a password, by ID or email (e.g. `/dev/login/acct02@example.com`).
+  The route isn't registered in any other environment.
+- The database is SQLite at `storage/database.sqlite` (ignored by git).
+  Run `laravel migrate` to create it.
 
 ## Conventions
 
-- Check the installed framework docs first. Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.
-- Check sibling files before adding new code and match the application's existing patterns. Be disciplined about creating new folders—organize cleanly by domain, keep a model's authorization policy alongside the model (or in `policies/` if the project uses one), and group small sets of events or listeners together rather than splitting every type into its own file.
-- Keep handlers lean and resource-oriented, using standard CRUD actions (`Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`). When an operation doesn't fit those verbs, create a focused sub-resource handler package rather than adding custom verb functions to an existing resource.
-- Write expressive, direct, idiomatic Go. Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers). Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
-- Keep tests straightforward and focused on app behavior. Write HTTP feature tests (`client.Get`, `client.Post`, etc.) with subsystem fakes (`queuetest.New`, `mailtest.New`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files. Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
+- Check the installed framework docs first.
+  Never guess Laravel for Go APIs from Laravel PHP or other Go frameworks—use the `writing-laravel-go-apps` skill to locate and read the exact Markdown docs for the installed `go.laravel.com` version.
+- Check sibling files before adding new code and match the application's existing patterns.
+  Be disciplined about creating new folders—organize cleanly by domain, keep a model's authorization policy alongside the model (or in `policies/` if the project uses one), and group small sets of events or listeners together rather than splitting every type into its own file.
+- Keep handlers lean and resource-oriented, using standard CRUD actions (`Index`, `Show`, `Create`, `Store`, `Edit`, `Update`, `Destroy`).
+  When an operation doesn't fit those verbs, create a focused sub-resource handler package rather than adding custom verb functions to an existing resource.
+- Write expressive, direct, idiomatic Go.
+  Favor clear domain names, short cohesive functions, and shallow structure over layers of indirection (no speculative repositories or abstract wrappers).
+  Use comments sparingly—only for a non-obvious *why*, never to narrate what the code does.
+- Keep tests straightforward and focused on app behavior.
+  Write HTTP feature tests (`client.Get`, `client.Post`, etc.) with subsystem fakes (`queuetest.New`, `mailtest.New`, etc.), and test jobs, listeners, and scheduled logic directly in their own test files.
+  Verify changes with real tests rather than throwaway scripts, and do not test framework behavior itself.
+- In Markdown files, put each sentence on its own line, so a diff shows exactly which sentences changed.
+  Don't wrap a sentence across lines; continue a list item's later sentences on indented lines.
 
 ## Skills
 
