@@ -1,9 +1,11 @@
 import {
     ArrowRightStartOnRectangleIcon,
     ChevronUpIcon,
+    CommandLineIcon,
     EnvelopeIcon,
     HomeIcon,
     Squares2X2Icon,
+    UserIcon,
     UsersIcon,
 } from '@heroicons/react/16/solid';
 import { Head, router, usePage } from '@inertiajs/react';
@@ -118,6 +120,24 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                 <SidebarLabel>Dashboard</SidebarLabel>
                             </SidebarItem>
                         </SidebarSection>
+
+                        {(auth.can.playGames || auth.can.manageGames) && (
+                            <SidebarSection>
+                                <SidebarHeading>Game</SidebarHeading>
+                                {auth.can.playGames && (
+                                    <SidebarItem href="/player" current={pathname === '/player'}>
+                                        <UserIcon />
+                                        <SidebarLabel>Player</SidebarLabel>
+                                    </SidebarItem>
+                                )}
+                                {auth.can.manageGames && (
+                                    <SidebarItem href="/gamemaster" current={pathname === '/gamemaster'}>
+                                        <CommandLineIcon />
+                                        <SidebarLabel>Gamemaster</SidebarLabel>
+                                    </SidebarItem>
+                                )}
+                            </SidebarSection>
+                        )}
 
                         {auth.can.manageApp && (
                             <SidebarSection>

@@ -11,9 +11,11 @@ import (
 	"app/handlers/adminusers"
 	"app/handlers/dashboard"
 	"app/handlers/devlogins"
+	"app/handlers/gamemaster"
 	"app/handlers/impersonations"
 	"app/handlers/invitationacceptances"
 	"app/handlers/invitations"
+	"app/handlers/player"
 	"app/handlers/sessions"
 	"app/handlers/welcome"
 )
@@ -32,6 +34,8 @@ func Web(route *routing.Router, cfg *config.Config) {
 	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
 		route.Post("/logout", sessions.Destroy).Name("logout")
 		route.Get("/dashboard", dashboard.Show).Name("dashboard")
+		route.Get("/player", player.Show).Name("player")
+		route.Get("/gamemaster", gamemaster.Show).Name("gamemaster")
 
 		route.Delete("/impersonation", impersonations.Destroy).Name("impersonation.destroy")
 

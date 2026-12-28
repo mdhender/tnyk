@@ -69,6 +69,19 @@ func ImportGame(ctx context.Context, dir string, userID int64) error {
 	})
 }
 
+type TurnStatus struct {
+	Open     *int
+	Released *int
+	Ran      bool
+}
+
+func LoadTurnStatus(ctx context.Context) (TurnStatus, error) {
+	return db.SelectOne[TurnStatus](ctx, `SELECT
+		(SELECT turn_no FROM turns WHERE released_at IS NULL) AS open,
+		(SELECT MAX(turn_no) FROM turns WHERE released_at IS NOT NULL) AS released,
+		EXISTS(SELECT 1 FROM turns WHERE released_at IS NULL AND run_at IS NOT NULL) AS ran`)
+}
+
 // RunTurn runs inside the command's transaction so inputs and results share one snapshot.
 func RunTurn(ctx context.Context, turn int) error {
 	if !db.InTransaction(ctx) {

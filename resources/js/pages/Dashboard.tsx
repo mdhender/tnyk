@@ -46,14 +46,20 @@ export default function Dashboard() {
                 )}
 
                 {auth.can.manageGames && (
-                    <Panel title="Games you run">
-                        <Text className="mt-2">No games yet.</Text>
+                    <Panel title="Gamemaster">
+                        <Text className="mt-2">Check the latest release and the status of the current run.</Text>
+                        <Button className="mt-4" outline href="/gamemaster">
+                            Gamemaster dashboard
+                        </Button>
                     </Panel>
                 )}
 
                 {auth.can.playGames && (
-                    <Panel title="Games you play">
-                        <Text className="mt-2">No games yet.</Text>
+                    <Panel title="Player">
+                        <Text className="mt-2">Check the open turn for orders and the latest released turn.</Text>
+                        <Button className="mt-4" outline href="/player">
+                            Player dashboard
+                        </Button>
                     </Panel>
                 )}
             </div>
