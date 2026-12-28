@@ -25,7 +25,7 @@ export default function Welcome() {
                         A hex-map game run by gamemasters and played by invitation.
                     </p>
 
-                    <div className="mt-8 flex justify-center">
+                    <div className="mt-8 flex flex-wrap justify-center gap-3">
                         {auth.user ? (
                             <Button color="dark" href="/dashboard">
                                 Go to dashboard
@@ -35,6 +35,9 @@ export default function Welcome() {
                                 Sign in
                             </Button>
                         )}
+                        <Button outline href="/rulebook.html">
+                            Rulebook
+                        </Button>
                     </div>
                 </div>
             </div>

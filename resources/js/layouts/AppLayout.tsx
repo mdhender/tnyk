@@ -4,6 +4,7 @@ import {
     ChevronUpIcon,
     ClipboardDocumentListIcon,
     CommandLineIcon,
+    DocumentTextIcon,
     EnvelopeIcon,
     HomeIcon,
     PencilSquareIcon,
@@ -121,6 +122,10 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                             <SidebarItem href="/dashboard" current={pathname === '/dashboard'}>
                                 <Squares2X2Icon />
                                 <SidebarLabel>Dashboard</SidebarLabel>
+                            </SidebarItem>
+                            <SidebarItem href="/rulebook.html">
+                                <DocumentTextIcon />
+                                <SidebarLabel>Rulebook</SidebarLabel>
                             </SidebarItem>
                         </SidebarSection>
 
