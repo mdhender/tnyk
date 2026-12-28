@@ -31,6 +31,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - Accounts hold any mix of three roles, stored as `is_administrator`, `is_gamemaster`, and `is_player` on `users` (`models.Roles`). Administrators manage users, roles, and invitations; gamemasters manage games; players take part in them. Gate features with the `models.ManageApp`, `models.ManageGames`, and `models.PlayGames` abilities.
 - Administrators may impersonate any account that isn't an administrator. While impersonating, `POST /logout` ends the impersonation and returns to the administrator instead of ending the session.
 - `laravel accounts:seed` creates `acct01@example.com` … `acct10@example.com` (`--count` changes how many), all with the password `something.simple`: `acct01` is an administrator, `acct02` a gamemaster, `acct03` a gamemaster and player, and the rest players. It is safe to run again, and it refuses to run in production.
+- `laravel accounts:create-admin` prompts for a name, email, and password and creates an administrator. Use it to create the first account on a new installation, since signup is by invitation only.
 - When `APP_ENV=local`, `GET /dev/login/{user}` signs in as that account without a password, by ID or email (e.g. `/dev/login/acct02@example.com`). The route isn't registered in any other environment.
 - The database is SQLite at `storage/database.sqlite` (ignored by git). Run `laravel migrate` to create it.
 
