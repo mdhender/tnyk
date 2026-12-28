@@ -2,6 +2,15 @@
 
 A ground-up reimagining of T'Nyc, mutated for a web-first interface.
 
+## Background
+
+From Skrenta's [Olympia history](https://www.pbm.com/oly/archive/)
+
+	Olympia was inspired by a PBEM called T'Nyc, written by Stephen Tihor.
+	I never played this game myself, but was so awed and fascinated by its
+	massive scale when I saw it back in 1988 that I decided I had to create
+	my own computer moderated PBEM.
+
 ## Contributing
 
 We welcome bug reports and feature ideas as [issues](https://github.com/mdhender/tnyk/issues).
