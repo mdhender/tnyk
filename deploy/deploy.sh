@@ -21,6 +21,8 @@ cd "$(dirname "$0")/.."
 
 # Shell for the droplet that restarts tnyk and waits for it to answer /up.
 restart='
+# Older releases may still point Vite at a local development server.
+rm -f public/hot
 systemctl restart tnyk
 for _ in $(seq 20); do
 	curl -fs -o /dev/null http://127.0.0.1:19132/up && exit 0
@@ -72,7 +74,7 @@ echo "==> Uploading to $host"
 ssh "$host" "cd $dir && rm -rf public.prev && cp -a public public.prev"
 # Add the new assets alongside the old ones, so pages the running server
 # renders keep working until it restarts. Stale assets are removed afterwards.
-rsync -az public/ "$host:$dir/public/"
+rsync -az --exclude=/hot public/ "$host:$dir/public/"
 rsync -az "$build/app" "$host:$dir/app.new"
 
 echo "==> Backing up the database, migrating, and restarting"
@@ -89,7 +91,7 @@ sudo -u tnyk ./app migrate --force
 $restart
 EOF
 
-rsync -az --delete public/ "$host:$dir/public/"
+rsync -az --delete --exclude=/hot public/ "$host:$dir/public/"
 ssh "$host" chown -R tnyk:tnyk "$dir/public"
 
 curl -fsS -o /dev/null "$url/up"
