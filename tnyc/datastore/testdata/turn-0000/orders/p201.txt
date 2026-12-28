@@ -1,0 +1,5 @@
+Entity 201, Lady Vex
+Orders: 3
+persuade 202 11 500
+terrorize 2 5
+study 11 28

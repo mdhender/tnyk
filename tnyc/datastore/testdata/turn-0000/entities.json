@@ -1,0 +1,125 @@
+{
+  "entities": [
+    {
+      "id": 101,
+      "name": "Conan",
+      "kind": "unit",
+      "location": 1,
+      "default_attitude": 1,
+      "visited_places": {
+        "1": true
+      },
+      "unit": {
+        "species": 0,
+        "count": 1,
+        "armor": 3,
+        "silver": 4000,
+        "skills": {
+          "13": 10,
+          "15": 3,
+          "17": 2,
+          "19": 5,
+          "3": 4,
+          "65": 1
+        },
+        "morale": 75,
+        "is_player": true
+      }
+    },
+    {
+      "id": 102,
+      "name": "Mylian Guard",
+      "kind": "unit",
+      "location": 1,
+      "lord": 101,
+      "loyalty": 60,
+      "default_attitude": 2,
+      "stack_parent_id": 101,
+      "visited_places": {
+        "1": true
+      },
+      "unit": {
+        "species": 0,
+        "count": 10,
+        "armor": 3,
+        "silver": 250,
+        "skills": {
+          "13": 3
+        },
+        "morale": 75
+      }
+    },
+    {
+      "id": 103,
+      "name": "Imperial Signet",
+      "kind": "thing",
+      "location": 2,
+      "thing": {
+        "commodity_id": 500,
+        "travel_days": 0,
+        "portable": true
+      }
+    },
+    {
+      "id": 201,
+      "name": "Lady Vex",
+      "kind": "unit",
+      "location": 2,
+      "default_attitude": 2,
+      "visited_places": {
+        "2": true
+      },
+      "unit": {
+        "species": 0,
+        "count": 1,
+        "armor": 2,
+        "silver": 8000,
+        "skills": {
+          "10": 5,
+          "11": 8,
+          "4": 7,
+          "9": 5
+        },
+        "morale": 75,
+        "is_player": true
+      }
+    },
+    {
+      "id": 202,
+      "name": "Village Bailiff",
+      "kind": "unit",
+      "location": 2,
+      "loyalty": 12,
+      "default_attitude": 2,
+      "unit": {
+        "species": 0,
+        "count": 1,
+        "armor": 2,
+        "silver": 100,
+        "skills": {
+          "1": 3
+        },
+        "morale": 75
+      }
+    },
+    {
+      "id": 301,
+      "name": "Iron Bandits",
+      "kind": "unit",
+      "location": 4,
+      "loyalty": 50,
+      "default_attitude": 3,
+      "garrison": true,
+      "unit": {
+        "species": 0,
+        "count": 15,
+        "armor": 4,
+        "silver": 500,
+        "skills": {
+          "13": 4
+        },
+        "morale": 75
+      }
+    }
+  ]
+}

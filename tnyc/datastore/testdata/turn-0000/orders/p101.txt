@@ -1,0 +1,12 @@
+Entity 101, Conan
+Orders: 5
+drop 102
+move 1
+take 103
+move 5
+work 13 5
+
+Entity 102, Mylian Guard
+Orders: 2
+move 1 3
+explore
