@@ -2,11 +2,13 @@ package datastore_test
 
 import (
 	"context"
+	"fmt"
 	"reflect"
 	"testing"
 
 	"go.laravel.com/db"
 
+	"app/database/factories"
 	"app/tests"
 	"app/tnyc/datastore"
 	"app/tnyc/engine"
@@ -17,10 +19,10 @@ import (
 const sample = "testdata/turn-0000"
 
 func TestSampleHistory(t *testing.T) {
-	ctx := tests.New(t).Context()
-	if err := datastore.ImportTurn(ctx, sample); err != nil {
-		t.Fatal(err)
-	}
+	client := tests.New(t)
+	ctx := client.Context()
+	user := client.Create(factories.User)
+	client.Command(fmt.Sprintf("game:import --user=%d %s", user.ID, sample)).AssertSuccessful()
 	world, err := store.LoadTurn(sample)
 	if err != nil {
 		t.Fatal(err)
@@ -35,7 +37,8 @@ func TestSampleHistory(t *testing.T) {
 	}
 	dir := t.TempDir()
 	for turn := 1; turn <= model.LunesPerYear; turn++ {
-		release(t, ctx, turn-1)
+		client.Command(fmt.Sprintf("turn:run --turn=%d", turn)).AssertSuccessful()
+		client.Command("turn:release").AssertSuccessful()
 		result, err := engine.RunTurn(world, designs, orders)
 		if err != nil {
 			t.Fatal(err)
@@ -43,9 +46,6 @@ func TestSampleHistory(t *testing.T) {
 		designs, orders = nil, nil
 		world = result.State
 		if err := store.SaveTurn(store.TurnDir(dir, turn), world); err != nil {
-			t.Fatal(err)
-		}
-		if err := datastore.SaveTurn(ctx, turn, world); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -60,6 +60,46 @@ func TestSampleHistory(t *testing.T) {
 		}
 		checkState(t, ctx, want)
 	}
+}
+
+func TestTurnCommands(t *testing.T) {
+	client := tests.New(t)
+	ctx := client.Context()
+	client.Command("turn:run").AssertFailed()
+	client.Command("game:import --user=99999 " + sample).AssertFailed()
+	client.AssertDatabaseEmpty("turns")
+	user := client.Create(factories.User)
+	client.Command(fmt.Sprintf("game:import --user=%d %s", user.ID, sample)).AssertSuccessful()
+	client.Command("game:import " + sample).AssertFailed()
+	client.Command("turn:release").AssertFailed()
+	client.Command("turn:discard").AssertFailed()
+	client.Command("turn:run").AssertSuccessful()
+	first, err := datastore.LoadState(ctx, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client.Command("turn:run").AssertSuccessful()
+	checkState(t, ctx, first)
+	client.AssertDatabaseHas("player_accounts", db.Values{"player_id": 400, "turn_no": 1, "user_id": user.ID})
+	client.AssertDatabaseHas("engine_log_lines", db.Values{"turn_no": 1, "seq": 0})
+	client.Command("turn:discard").AssertSuccessful()
+	client.AssertDatabaseMissing("entities", db.Values{"created_turn": 1})
+	client.AssertDatabaseEmpty("engine_log_lines")
+	client.AssertDatabaseEmpty("player_accounts")
+	client.AssertDatabaseCount("order_files", 2)
+	client.AssertDatabaseCount("character_designs", 1)
+	if _, err := datastore.LoadState(ctx, 1); err == nil {
+		t.Fatal("discarded results are still visible")
+	}
+	client.Command("turn:release").AssertFailed()
+	client.Command("turn:run").AssertSuccessful()
+	checkState(t, ctx, first)
+	client.Command("turn:release --turn=1").AssertSuccessful()
+	client.AssertDatabaseHas("turns", db.Values{"turn_no": 2, "released_at": nil, "run_at": nil})
+	for _, cmd := range []string{"turn:run", "turn:discard", "turn:release"} {
+		client.Command(cmd + " --turn=1").AssertFailed()
+	}
+	checkState(t, ctx, first)
 }
 
 func TestOpenTurnChanges(t *testing.T) {

@@ -149,8 +149,13 @@ func LoadCharacterDesigns(turnDir string) ([]orders.CharacterDesign, error) {
 	return designs, nil
 }
 
-// LoadOrderFiles reads and parses all orders/p<player_id>.txt files in turnDir, sorted by PlayerID.
-func LoadOrderFiles(turnDir string) ([]*model.ParsedOrderFile, error) {
+type OrderFile struct {
+	PlayerID model.EntityID
+	Text     string
+}
+
+// ReadOrderFiles preserves the submitted text so the run can report parser warnings.
+func ReadOrderFiles(turnDir string) ([]OrderFile, error) {
 	ordersDir := filepath.Join(turnDir, "orders")
 	entries, err := os.ReadDir(ordersDir)
 	if err != nil {
@@ -160,11 +165,7 @@ func LoadOrderFiles(turnDir string) ([]*model.ParsedOrderFile, error) {
 		return nil, fmt.Errorf("read orders dir: %w", err)
 	}
 
-	type orderFileEntry struct {
-		playerID model.EntityID
-		path     string
-	}
-	var files []orderFileEntry
+	var files []OrderFile
 	for _, entry := range entries {
 		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".txt") {
 			continue
@@ -173,24 +174,33 @@ func LoadOrderFiles(turnDir string) ([]*model.ParsedOrderFile, error) {
 		if !ok {
 			return nil, fmt.Errorf("unexpected order filename %q (expected p<player_id>.txt)", entry.Name())
 		}
-		files = append(files, orderFileEntry{
-			playerID: playerID,
-			path:     filepath.Join(ordersDir, entry.Name()),
-		})
+		raw, err := os.ReadFile(filepath.Join(ordersDir, entry.Name()))
+		if err != nil {
+			return nil, fmt.Errorf("read %s: %w", entry.Name(), err)
+		}
+		files = append(files, OrderFile{PlayerID: playerID, Text: string(raw)})
 	}
-	slices.SortFunc(files, func(a, b orderFileEntry) int {
-		return int(a.playerID - b.playerID)
+	slices.SortFunc(files, func(a, b OrderFile) int {
+		return int(a.PlayerID - b.PlayerID)
 	})
+	return files, nil
+}
 
+// LoadOrderFiles reads and parses all orders/p<player_id>.txt files in turnDir, sorted by PlayerID.
+func LoadOrderFiles(turnDir string) ([]*model.ParsedOrderFile, error) {
+	files, err := ReadOrderFiles(turnDir)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOrderFiles(files)
+}
+
+func ParseOrderFiles(files []OrderFile) ([]*model.ParsedOrderFile, error) {
 	parsed := make([]*model.ParsedOrderFile, 0, len(files))
 	for _, f := range files {
-		raw, err := os.ReadFile(f.path)
+		pf, err := orders.ParseOrderFile(f.PlayerID, f.Text)
 		if err != nil {
-			return nil, fmt.Errorf("read %s: %w", f.path, err)
-		}
-		pf, err := orders.ParseOrderFile(f.playerID, string(raw))
-		if err != nil {
-			return nil, fmt.Errorf("parse %s: %w", filepath.Base(f.path), err)
+			return nil, fmt.Errorf("parse p%d.txt: %w", f.PlayerID, err)
 		}
 		parsed = append(parsed, pf)
 	}

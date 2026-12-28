@@ -21,8 +21,16 @@ func ImportTurn(ctx context.Context, dir string) error {
 	}
 	s.Meta.Turn, s.Meta.Year, s.Meta.Lune = 0, 1, 1
 	return db.Transaction(ctx, func(ctx context.Context) error {
-		if _, err := db.Exec(ctx, `INSERT INTO turns(turn_no) VALUES (0)`); err != nil {
+		result, err := db.Exec(ctx, `INSERT INTO turns(turn_no) VALUES (0) ON CONFLICT DO NOTHING`)
+		if err != nil {
 			return fmt.Errorf("initialize game: %w", err)
+		}
+		n, err := result.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if n == 0 {
+			return fmt.Errorf("a game is already initialized")
 		}
 		return SaveTurn(ctx, 0, s)
 	})
@@ -58,17 +66,7 @@ func SaveTurn(ctx context.Context, turn int, s *model.State) error {
 			}
 		}
 		if status.Ran {
-			for _, table := range []string{
-				"game_settings", "entity_states", "entity_attitudes", "unit_states", "unit_skills",
-				"place_states", "place_exits", "market_entries", "vehicle_states", "thing_states",
-				"event_states", "visited_places", "order_queue", "active_orders", "player_accounts",
-				"place_sightings", "exit_sightings", "occupant_sightings", "report_lines", "engine_log_lines",
-			} {
-				if _, err := db.Exec(ctx, "DELETE FROM "+table+" WHERE turn_no = ?", turn); err != nil {
-					return err
-				}
-			}
-			if _, err := db.Exec(ctx, `DELETE FROM entities WHERE created_turn = ?`, turn); err != nil {
+			if err := clearResults(ctx, turn); err != nil {
 				return err
 			}
 		}
@@ -106,6 +104,21 @@ func SaveTurn(ctx context.Context, turn int, s *model.State) error {
 		_, err = db.Exec(ctx, `UPDATE turns SET run_at = ? WHERE turn_no = ?`, date.Now(ctx), turn)
 		return err
 	})
+}
+
+func clearResults(ctx context.Context, turn int) error {
+	for _, table := range []string{
+		"game_settings", "entity_states", "entity_attitudes", "unit_states", "unit_skills",
+		"place_states", "place_exits", "market_entries", "vehicle_states", "thing_states",
+		"event_states", "visited_places", "order_queue", "active_orders", "player_accounts",
+		"place_sightings", "exit_sightings", "occupant_sightings", "report_lines", "engine_log_lines",
+	} {
+		if _, err := db.Exec(ctx, "DELETE FROM "+table+" WHERE turn_no = ?", turn); err != nil {
+			return err
+		}
+	}
+	_, err := db.Exec(ctx, `DELETE FROM entities WHERE created_turn = ?`, turn)
+	return err
 }
 
 // Each key identifies one independently dated row within an entity.
