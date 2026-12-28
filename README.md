@@ -1,8 +1,6 @@
-t'nyk - a game
+# T'Nyk
 
-## About T'Nyk
-
-A ground-up reimaging of T'Nyc.
+A ground-up reimagining of T'Nyc, mutated for a web-first interface.
 
 ## Contributing
 
