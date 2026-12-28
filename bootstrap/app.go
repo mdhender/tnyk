@@ -31,6 +31,9 @@ func Options() laravel.Options {
 			Health:   "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
+			// Production runs on loopback behind Caddy, which terminates TLS.
+			m.TrustedProxies = []string{"127.0.0.1", "::1"}
+
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{
