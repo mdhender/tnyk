@@ -1,0 +1,1363 @@
+From uunet!cs.purdue.edu!sjc Mon Nov 18 14:43 EST 1991
+Received: by blekko.rt.com; Mon, 18 Nov 1991 14:43 EST
+Received: from arthur.cs.purdue.edu by relay1.UU.NET with SMTP 
+	(5.61/UUNET-internet-primary) id AA00346; Mon, 18 Nov 91 14:10:28 -0500
+Received: from bredbeddle.cs.purdue.edu by arthur.cs.purdue.edu (5.65c/PURDUE_CS-1.2)
+	id <AA09930@arthur.cs.purdue.edu>; Mon, 18 Nov 1991 14:08:23 -0500
+Received: from localhost.cs.purdue.edu by bredbeddle.cs.purdue.edu (5.65c/PURDUE_CS-1.2)
+	id <AA21174@bredbeddle.cs.purdue.edu>; Mon, 18 Nov 1991 14:08:18 -0500
+Message-Id: <199111181908.AA21174@bredbeddle.cs.purdue.edu>
+To: skrenta@blekko.rt.com (Rich Skrenta)
+Subject: Re: Magic in T'Nyc 
+In-Reply-To: Your message of Mon, 18 Nov 91 11:58:25 EST.
+             <690483507.AA7440@blekko.rt.com> 
+Date: Mon, 18 Nov 91 14:08:13 EST
+From: uunet!cs.purdue.edu!sjc
+Content-Type: text
+Content-Length: 48568
+Status: RO
+
+
+Ask and thee shall receive...here are all my collected skill lore
+sheets for T'Nyc.
+
+
+
+
+        		    SKILL SUMMARY
+
+SKILL           USE     MOD1    MOD2    DESCRIPTION                     TIME
+----------------------------------------------------------------------------
+Administration   1( 1)                   improve state of city           4
+Archery          1( 1)                   attack unit                     1
+Air Magic        1( 1)                   detect magic                    1
+Air Magic        2( 2)                   duel another wizard             1
+Air Magic        3( 3)                   personal flight                 auto
+Air Magic        4( 4)                   Winds of Death                  1
+Air Magic        5( 5)                   Storm Summoning                 1
+Air Magic        6( 6)                   Calm Waters/Summon Rains        1
+Air Magic        7( 7)                   Flight, with stack              auto
+Air Magic        8( 8)                   Send Storm                      1
+Cavalry          1( 1)                   joust (Horse riding at 8)       1
+Earth Magic      1( 1)                   detect magic                    1
+Earth Magic      2( 2)                   duel another wizard             1
+Earth Magic      4( 4)                   immobilize another              1
+Earth Magic      5( 5)                   prevent combat                  1
+Earth Magic      6( 6)                   banish disaster                 1
+Entertain        1( 1)                   entertain entity                1
+Farming          1( 1)                   improve farm province           1
+Fire Magic       1( 1)                   detect magic                    1
+Fire Magic       2( 2)                   duel arcane                     1
+Fire Magic       4( 4)                   flame blast                     1
+Fire Magic       5( 5)                   Drought                         1
+Fire Magic       6( 6)                   banish disaster                 1
+Forestry         1( 1)                   improve forest province         4
+Gatecraft        1( 1)                   detect magic                    1
+Gatecraft        2( 2)                   duel (undocumented)             1
+Gatecraft        3( 3)                   open portal                     1
+Gatecraft        4( 4)                   sense gates                     <=2
+Gatecraft        5( 5)                   locate gates                    <=2
+Gatecraft        6( 6)                   seal gate                       <=2
+Gatecraft        7( 7)                   gate walking                    <=3
+Gatecraft        9( 9)                   unseal gate                     <=3
+Illusions        1( 1)                   detect magic                    1
+Illusions        2( 2)                   duel another wizard             1
+Illusions        3( 3)                   create illusion                 1
+Illusions        4( 4)                   multiply figures                1
+Illusions        5( 5)                   dispell illusions               1
+Illusions        6( 6)                   invisibility                    1
+Illusions        7( 7)                   lesser shadowtwisting           1
+Illusions        8( 8)                   shadowsummoning                 1
+Intrigue         1( 1)                   assess skills                   2
+Intrigue         2(<5)                   find most influential skills    2
+Intrigue         3(<5)                   find or create conspiracies     2
+Lore             1( 1)                   aquire additional information   2
+Medicine         3(<5)                   heal others                     1
+Melee            1( 1)                   attack unit                     1
+Military Lead.   -( 1)                   assess unit or terrain          1
+Military Tact.   -( 1)                   assess terrain                  1
+Mining           1( 1)                   improve state of mountain       4
+Naval Tactics    -( 1)                   aid in naval battle             auto
+Necromancy       1( 1)                   detect magic                    1
+Necromancy       2( 2)                   duel arcane                     1
+Necromancy       3( 3)                   raise dead                      2
+Necromancy       4( 4)                   raise dead from bodies          2
+Oratory          1( 1)                   speak against current ruler     2
+Oratory          2(<5)                   speak for current ruler         2
+Oratory          3(<5)                   conduct survey                  2
+Scrying          1( 1)                   detect magic                    1
+Scrying          5( 5)   direction       look into another province      1
+Scrying         10(10)   entity          locate entity                   ?
+Shipbuilding     1( 2)                   repair vessel                   1pt/4
+Stealth          1( 1)   risk            steal                           2
+Stewardship      1( 1)                   improve state of tower/castle   4
+Summoning        3( 3)                   summon demon                    1
+Summoning        5( 5)                   dismiss demon                   1
+Summoning        6( 6)                   summon skilled demon            1
+Summoning        7( 7)                   renew demon binding             1
+Summoning        8( 8)                   summon demon army               1
+Summoning        9( 9)                   summon demon steed              1
+Summoning       10(10)                   summon demon lord               1
+Tracking         1( 1)                   improve state of province       4
+Water Magic      1( 1)                   detect magic                    1
+Water Magic      2( 2)                   duel arcane                     1
+Water Magic      3( 3)                   personal water walking          auto
+Water Magic      4( 4)                   Desicate/Bloat                  1
+Water Magic      5( 5)                   Flood/Whirlpool                 1
+Water Magic      6( 6)                   Calm water/Desicate Storm       1
+Water Magic      7( 7)                   water walking w/stack           auto
+Water Magic      8( 8)                   Flood Strike/Twist Currents     1
+
+----------------------------------------------------------------------------
+
+Note:  the use of "auto" indicates that the skill is automatically employed
+       when appropriate.
+
+	The TIME field is in weeks.
+
+--------------------------------------------------------------------------
+
+Skill			Level of Lore Sheet Known
+
+Administration		3
+Air_Magic		8
+Archery			4
+Cavalry			4
+Courtliness
+Earth_Magic		6
+Entertain		2
+Farming			1
+Fire_Magic		6
+Fishing
+Flying			8
+Forestry
+Game			1
+Gatecraft		10
+Herbalist
+Herding
+Horse_Riding		8
+Illusions		8
+Intrigue		8
+Lore			4
+Magic_Resistance	3
+Medicine
+Melee			4
+Military_Leadership	3
+Military_Tactics	3
+Mining
+Naval_Tactics		3
+Necromancy		4
+Oratory			2
+Pottery
+Reputation		2
+Sailing
+Scribe
+Scrying			6
+Shipbuilding
+Stealth			7
+Stewardship		4
+Summoning		10
+Swimming		1
+Tracking		1
+Trading			3
+Water_Magic		6
+
+			Skill sheets for Administration
+
+
+
+The administration skill can be used to improve the state of a City or Castle
+which is controlled by your faction.  You must the located in the place being
+"administered."
+
+Format:         USE     Administration#         Province#       1
+
+
+			Skill sheets for Archery
+
+
+
+Archery is the art of killing another individual employing ranged weapons, as
+opposed to hand weapons.
+
+The skill of Archery is used in the combat system to determine the damage done
+to your opponent and to a lesser extend the damage taken.  A combat odds ratio
+is computed whenever a unit is spotted by a hostile unit.
+
+The order ATTACK acts as a move except that it treats all "Neutral" units as
+Hostiles.
+
+Archery skill can be used to earn money by fighting in the arena.  The WORK
+order should be used with an option indicating the risk level acceptable from 1
+(least) to 9 (most).
+
+Archery skill can also be used to try and eliminate a particular enemy by
+issuing the order
+
+	USE Archery# enemyunit# 1
+
+which will challenge that unit to a duel.  This use of the Archery skill takes
+one week.  It is advisable to be prepared for the consequences of defeat,
+injury, death, or capture.  Relevant skills such as Stealth, Illusions,
+Scrying, Tracking, and the other units in your stack may be automatically
+employed if it appears that you are losing the fight.
+
+			Skill sheets for Cavalry
+
+
+
+Cavalry is the art of killing another individual employing hard weapons, as
+opposed to ranged weapons, on horseback, as opposed to foot or on dragonback.
+
+The skill of Cavalry is used in the combat system to determine the damage
+done to your opponent and to a lesser extend the damage taken.  A combat
+odds ratio is computed whenever a unit is spotted by a hostile unit.
+
+The order ATTACK acts as a move except that it treats all "Neutral"
+units as Hostiles.
+
+Cavalry skill also implies the ability to ride a horse and possesion of a
+horse. Thus to learning the first point of Cavalry "consumes" a unit of Horses,
+and all units with cavalry have the movement skill Horse Riding at level 8.
+
+Cavalry units are more expensive than infantry units at any given skill level.
+
+Most cavalry units move faster than most infantry units under the conditions
+prevanent in T'nyc.
+
+Cavalry is believed to be much superior to the other combat forces, a true
+elite, since it is impossible for infantry to escape from a cavalry force of
+even moderate size and thus hen the enemy's cavalry has been eliminate the
+infantry will soon follow.
+
+Cavalry skill can be used to earn money by racing (risk 1) and fighting in
+the arena.  The WORK order should be used with an option indicating the risk
+level acceptable from 1 (least) to 9 (most).
+
+Cavalry skill can also be used to try and eliminate a particular enemy by
+issuing the order
+
+	USE Cavalry# enemyunit# 1
+
+which will challenge that unit to a joust.  This use of the Cavalry skill takes
+one week.  It is advisable to be prepared for the consequences of defeat,
+injury, death, or capture.  Relevant skills such as Stealth, Illusions, Scrying,
+Tracking, and the other units in your stack may be automatically employed if
+it appears that you are losing the fight.
+
+			Skill sheets for Courtliness
+
+
+			Skill sheets for Entertain
+
+
+
+The skill Entertain covers the playing of instruments, tellsing amusing
+anecdotes, singing, drama, and juggling.  It can be used for earn money
+from the populace at large with the WORK order or to Entertain a specific
+individual with the USE order.
+
+The option on the work command is a measure of the risks taken ranging from
+1 to 10.  Entertaining in either form takes one week.
+
+Format:		WORK 	Entertain# 	Option
+
+Format:		USE 	Entertain# 	target# 	1
+
+			Skill sheets for Farming
+
+
+
+Skill:	Farming can be used to improve the economy of an agricultrural
+	province which your faction controls.
+
+	Steppe provinces are the best general type for Farming.
+
+	Employ the USE command with a modifier of ONE:
+
+Format:		USE  Farming#  province#  1
+
+			Skill sheets for Game
+
+
+
+The skill GAME covers a wide range of activities from dice to poker to chess.
+The skill GAME can be used to earn a highly variable return though the WORK
+order.  The option selected should be a risk rating from one to nine, where
+one is minimal risk of injury and moderate risk of financial loss and nine
+represents significant risk of injury (do to others misinterpertation of
+your substitution of your favorite dice and cards into the game) and loss
+if caught and cocomittent greater possible yield.
+
+There are no implemented options for the USE command that apply to GAME but,
+for example, a highly skilled chesq player may win admiration from the
+discerning gamesman so a PERSUADE order emphasizing ones GAME skill might
+succeed in swaying a lord who is too effete to notice your great swordsmanship
+or ability to blast his tower into sand.
+
+			Skill sheets for Herding
+
+
+			Skill sheets for Intrigue
+
+
+
+Lore:	The skill Intrigue assists in persuade orders against certain cities
+	such as the old imperial capitol.
+
+	The level of Intrigue you have controls the detail of unit loyalty
+	and ownership you recieve on some of your printouts.
+
+	The skill Intrigue also represents one's knowledge of the "underworld",
+	the criminal society which exists in many cities.  Thus is is used
+	to identifier those who rob you, or protect you from discovery
+	by your victims.  Such uses of the skill take place automatically
+	when relevant.
+
+Skill:	You can use the skill Intrigue to attempt to assess an entity's
+	skills.  Use the skill with a modifier of ONE on an entity in your
+	current location.  The higher your skill the more information you
+	are likely to recieve.  This use of the skill INTRIGUE takes TWO weeks.
+
+Format:	USE Intrigue# target# 1
+
+Skill:	You can use the skill Intrigue to assess which skills are likely to
+	impress an entity.
+
+	Use the skill with a modifier of TWO on an entity in your
+	current location.  The higher your skill the more information you
+	are likely to recieve.  This use of the skill INTRIGUE takes TWO weeks.
+
+Format:	USE Intrigue# target# 2
+
+
+	The skill Intrigue also represents the ability to create and to a
+	lesser extent discover conspiracies.  Thus:
+
+Skill: 	You can use the skill Intrigue to create unrest and dissatisfactions.
+	Conspiracies work best in rich, high population provinces not ruled
+	by a skilled intriguer.  To create unrest and prepare a province to
+	switch loyalties use a modifier of THREE on the USE command.  You
+	must be in the province in question.
+
+Format:	USE Intrigue# target# 3
+
+Work:	The skill Intrigue can also be used to earn a modest living through
+	blackmailing selected inhabitants of a province or city.  Issue the
+	appropriate WORK order specifying the risk level acceptable as the
+	option.
+
+			Skill sheets for Lore
+
+
+
+Lore:	The Lore skill permits you to acquire additional information sheets if
+	they exist as you invest time researching the history of a person or
+	place.
+
+	Multiple uses of LORE may report multiple levels of information.
+
+	Using LORE takes two weeks and may not reveal any new information.
+	You must be in the same province as the object of your investigation
+	if the object is a person or a place.
+
+Format: USE Lore target# 1
+
+Lore:	It is possible to acquire directly up to your level in LORE different
+	sheets about some provinces.
+
+
+			Skill sheets for Oratory
+
+
+
+The skill of Oratory is the ability to move crowds with your public and
+private speaking.  It is much more open and aboveboard than the conspiracies
+that characterize an INTRIGUEr.  There are several possible uses of this skill.
+The most direct is to convince people of the value of their current allegiance
+or of the desirability of changing that allegiance.  Provinces with large
+populations of average wealth are most receptive to your message.  The very
+rich are uninterested in changing the status quo, the very poor are too busy to
+listen.
+
+To engage in Oratory towards the end of replacing the current rulership of the
+province emply the USE command with a modifier of ONE.
+
+Format:	USE Oratory# target# 1
+
+	Where Oratory# is the skill number of oratory, target# is the number
+	of the target province.  You to be located in that province to use this
+	skill in this manner.
+
+To speak in favor of their current ruler employ the USE command with a
+modifier of TWO.
+
+Format:	USE Oratory# target# 2
+
+	Where Oratory# is the skill number of oratory, target# is the number
+	of the target province.  You to be located in that province to use this
+	skill in this manner.
+
+Using the skill of ORATORY through the USE command takes TWO WEEKS.  Using
+ORATORY as part of a normal persuasion attempt (command PERSUADE) takes ONE
+WEEK.
+
+			Skill sheets for Medicine
+
+
+Lore:	All living entities automatically heal their skill level in Medicine
+	plus one of their own wounds per month.
+
+			Skill sheets for Melee
+
+
+
+Melee is the art of killing another individual employing hard weapons, as
+opposed to ranged weapons, on foot, as opposed to on horseback.
+
+The skill of melee is used in the combat system to determine the damage
+done to your opponent and to a lesser extend the damage taken.  A combat
+odds ratio is computed whenever a unit is spotted by a hostile unit.
+
+The order ATTACK acts as a move except that it treats all "Neutral"
+units as Hostiles.
+
+Melee skill can be used to earn money by fighting in the arena.  The
+WORK order should be used with an option indicating the risk level
+acceptable from 1 (least) to 9 (most).
+
+Melee skill can also be used to try and eliminate a particular enemy by issuing
+the order
+
+	USE Melee# enemyunit# 1
+
+which will challenge that unit to a duel.  This use of the MELEE skill takes
+one week.  It is advisable to be prepared for the consequences of defeat,
+injury, death, or capture.  Relevant skills such as Stealth, Illusions, Scrying,
+Tracking, and the other units in your stack may be automatically employed if
+it appears that you are losing the fight.
+
+			Skill sheets for Military_Leadership
+
+
+
+Military Leadership is a catchall skill to cover a varity of abilities
+inclusing both strategic sense and persoanl relations skills.
+
+The military leadership of the leader of a stack is automatically used when a
+unit breaks to retard the collapse of moral.
+
+The Tactical skills of the leader of a stack of units (the unit on the top of
+the stack) are the skills used in combat.  The leaders specific combat skills
+such as Melee, Archery, etc. do not have specific effects.
+
+The skill Military Leadership can also be used to assess the strategic situation
+and estimate a units combat effectiveness or a provinces strategic balance,
+including a guestimate of which type of troops will do well there.  Military
+Tactics can also be used to provide such information but has a narrower scope.
+
+To assess a unit or a province USE the skill MILITARY LEADERSHIP on the province
+or unit as shon below:
+
+	USE Military_Leadership# unit#
+or
+	USE Military_Leadership# province#
+
+			Skill sheets for Military_Tactics
+
+
+
+This skill permits you to choose the prefered field of combat and maneuver your
+forces to achieve much better results in combat.  Your opponents level of
+Military Tactics harms you by an equal amount.
+
+Note that the Tactical skills of the leader of a stack of units (the unit on
+the top of the stack) are the skills used in combat.  The leaders specific
+combat skills such as Melee, Archery, etc. do not have specific effects.
+
+Military Tactics only works in land provinces.
+
+Combined arms (the use of a mixture of force types, archery, cavalry, infantry)
+is more effective than the use of an equivalent homogenous force unless the
+other forms of combat are ineffective in this terrain type.
+
+The skill Military Tactics can be used to gauge which type of forces ill be
+most effecient in a given province.  To use Military Tactics in this manner
+issue the command:
+
+	USE Military_Tactics# province#
+
+
+			Skill sheets for Naval_Tactics
+
+
+
+	This skill permits you to control when battle is joined and
+	maneuver your forces to achieve much better results in combat.
+	Your opponents level of Naval Tactics harms you by an equal amount.
+
+	Naval Tactics only works in sea provinces.
+
+	Combined arms (the use of a mixture of force types, magic, archery,
+	marines) is more effective than the use of an equivalent homogenous
+	force.
+
+			Skill sheets for Sailing
+
+
+			Skill sheets for Shipbuilding
+
+
+			Skill sheets for Stealth
+
+
+
+Lore:	The skill stealth permits you to not be seen as easily and to see
+	other more easily.  The skills TRACKING and SCRYING help one spot.
+	The skill ILLUSIONS helps one not be spotted.
+
+
+Theft:	The skill Stealth can be used to try and steal if ones morals are lax
+	enough.
+
+Format: USE Stealth target# 1 risk
+
+	A risk level of zero implies burglary and pickpocketing.  A risk leve
+	above zero implies robbery and mugging.
+
+	You must be on top of your stack to issue this command.  It takes
+	two weeks.
+
+	If target is a person then thier silver is the goal.  If target is a
+	THING then it is the goal.
+
+Lore:  	The skill Tracking counters stealth of comperable level.  SCRYING
+	is only half as effective but can find beings at much greater
+	distances.
+
+Lore:	When USE-ing STEALTH option 1 mastery of in ILLUSIONS and INTRIGUE
+	helps.
+
+	Remember that your entire stack participates in the attempted theft.
+
+			Skill sheets for Stewardship
+
+
+
+The stewardship skill can be used to improve the state of a Castle or Tower
+which is controlled by your faction.  You must the located in the place you
+are working on.
+
+Format: 	USE 	Stewardship#	Province# 	1
+
+
+		This use of this skill takes a month.
+
+
+			Skill sheets for Tracking
+
+
+
+Skill:	Tracking helps in areas where hunting is a primary occupation and
+	increases you chance of spotting others.
+
+			Skill sheets for Trading
+
+
+
+Skill:	Each level of trading skill will give you better assesments of the
+	prices of goods in the local market.
+
+	It is possible to work against the market, buy a good which is normally
+	consumed in a provice or vica versa, but the price is much higher.
+
+			Skill sheets for Forestry
+
+
+			Skill sheets for Mining
+
+
+			Skill sheets for Fishing
+
+
+			Skill sheets for Magic_Resistance
+
+
+
+The skill magic resistance includes charms, countercharms, amulets, and cold
+iron and interferes with magical attacks directed against you.  It does not
+effect large scale magic effects since you are not the target thereoff.
+
+			Skill sheets for Fire_Magic
+
+
+
+Spell:			  Witch Smelling
+
+	Using your Fire Magic skill and a Modifier of ONE on the USE command
+	will permit you to determine if the TARGET is a magic using being or if
+	there are other magic using beings in a place where you are.
+
+	format:		USE   FireMagic#  target# 1
+
+Lore:	In combat you can hurl small blasts of flame at your opponents.
+	Fire magic spells take one week to cast.
+
+
+
+Spell:				Duel Arcane
+
+	Modifier of TWO on the USE command for your magic skill will engage the
+	target in a Sorcerous Duel.  Both parties will take damage proportional
+	to their opponents magical skill level.  Magic resistance and the
+	absence of magical talent will reduce the damage taked.
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if
+          both you and your opponent choose to attack in the same phase.
+
+	format:		USE   FireMagic#  target# 2
+
+
+Spell:                          Flame Blast
+
+        At the fourth level of mastery a journeyman Pyromancer learns to
+        hurl large spheres of power to attack opponents at will.
+	By specifying a modifier of FOUR on the USE command and the number
+	of a victim the the same province or city a selected unit can
+	be injured of slain by incinceration.  Since the attack is by magical
+        fires this spell is best used on opponents who have low magic
+        resistances and who are not stacked with those of high magic
+        resistance.  Although it will rarely kill outright it can come
+        very close.
+
+	format:         USE  FireMagic# victim# 4
+
+
+Spell:				Drought
+
+	Modifier of FIVE on the USE command for your magic skill will cause
+	severe drought in this province if it is land.  Droughts prevent
+	combat for the turn.
+
+	format:		USE   FireMagic# target# 5
+
+Spells:			    Banish Drought
+			   Still Earthfires
+			      Slay Storm
+
+	Modifier of SIX on the USE command for your magic skill will cause
+	a natural or unnatural disaster afflicting this land province to abate.
+
+
+	format:		USE   FireMagic# 0 6
+
+
+			Skill sheets for Earth_Magic
+
+
+Spell:	Using your Earth Magic skill and a Modifier of ONE on the USE command
+	will permit you to determine if the TARGET is a magic using being or if
+	there are other magic using beings in a place where you are.
+
+Format:	USE   EarthMagic#  target# 1
+
+Lore:	In combat your Earth Magic can entrap enemy troops, slowing them and
+	causing them all sorts of minor injuries.
+
+	Earth spells take one week to cast
+
+Spell:	Modifier of TWO on the USE command for your magic skill will engage
+	the target in a Sorcerous Duel.  Both parties will take damage
+	proportional to their opponents magical skill level.  Magic resistance
+	and the absence of magical talent will reduce the damage taked.
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if
+          both you and your opponent choose to attack in the same phase.
+
+Format:	USE   EarthMagic#  target# 2
+
+
+Spell:                          Imobility
+
+        At the fourth level of mastery a journeyman Earthlord learns the
+        weight of the paterns of the earth and can seal an opponent in a
+	Imobility field for several weeks by specifying a modifier of FOUR
+	on the USE command and the number of a victim the the same province
+	or city.  Since the attack is magical in nature and delicate
+	when first afflicting its target this spell is best used on
+	opponents who have low magic resistances and who are not stacked
+	with those of high magic resistance.
+
+	format:         USE  EarthMagic#  victim# 4
+
+Spell:				Earthquake
+
+	Modifier of FIVE on the USE command for your magic skill will cause
+	earthquakes in this province if it is land.   Earthquakes prevent
+	combat for the 	turn.
+
+	format:		USE   EarthMagic#  target# 5
+
+
+Spell:			       Banish Disaster
+
+	A journeyman Earthlord can focus the powers of stasis on a natural
+	or unnatural disaster in this province and abate it.
+	Modifier of SIX on the USE command for your magic skill will invoke
+	this use of your powers.
+
+	format:		USE   EarthMagic#  target# 6
+
+			Skill sheets for Air_Magic
+
+
+
+Spell:	                    Witch Smelling
+
+	Using your Air Magic skill and a Modifier of ONE on the USE command will
+	permit you to determine if the TARGET is a magic using being or if there
+	are other magic using beings in a place where you are.
+
+        format:       USE   AirMagic# target# 1
+
+Lore:	In combat your Air Magic skill can be used to attack the enemy with
+	small sonic blasts and lightning bolts.
+
+	Air Magic Spells take ONE week to cast.
+
+
+Spell:	                      Duel Arcane
+
+      	Modifier of TWO on the USE command for your magic skill will engage
+	the target in a Sorcerous Duel.  Both parties will take damage
+	proportional to their opponents magical skill level.  Magic resistance
+	and the absence of magical talent will reduce the damage taked.
+
+	format:		USE   AirMagic#  target# 2
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if
+          both you and your opponent choose to attack in the same phase.
+
+
+Spell:                          Winds of Death
+
+        At the fourth level of mastery a journeyman Sky Wizard learns to
+        summons winds from the Icy Plains to attack opponents at will.
+	By specifying a modifier of FOUR on the USE command and the number
+	of a victim the the same province or city a selected unit can
+	be injured of slain by frostbite.  Since the attack is by magical
+        winds this spell is best used on opponents who have low magic
+        resistances and who are not stacked with those of high magic
+        resistance.  Although it will rarely kill outright it can come
+        very close.  Storms do not affect it but other natural and
+	unnatural disasters can block it.
+
+	format:         USE  AirMagic# victim# 4
+
+Spell:				Storm Summoning
+
+	At the fifth level of mastery a journeyman Sky Wizard learns to
+	summon great storms which lash the land and prevent combat for
+	an entire month.  Specify a modifier of FIVE on the USE command
+	for your magic skill will summon such a storm great storm and
+	prevent combat in your current province for a turn.
+
+	format:		USE  AirMagic# 0 5
+
+
+Spell:			   Calm Waters/Summon Rains
+
+	At the six level of mastery the candidate master wizard learns to
+	Calm Storms, Flatten Seas, and summon lifegiving rains to neutralize
+	the great disasters which can be summoned by an Elemantal Mage with
+	a fifth level spell such as Summon Storms or Create Drought.
+	Specify a modifier of SIX on the USE command for your magic skill
+	to neutralize a disaster afflicting your current province.
+
+	format:		USE  AirMagic# 0 6
+
+
+Power:				Personal Flight
+
+	At the seventh of mastery a newly created Air Wizard can sustain
+	the flight spell well enough to move several units stacked under
+	you as you travel.
+
+	If you wish to transport large numbers of units then you will need a
+	suitable carrier.
+
+
+Spell:				Send Storm
+
+	Modifier of EIGHT on the USE command for your magic skill will summon a
+	great storm and prevent combat in an adjacent province for the turn.
+
+	format:	       USE   AirMagic#  direction#  8
+
+			Skill sheets for Water_Magic
+
+
+
+Spell:			   Witch Smelling
+
+	Using your Water Magic skill and a Modifier of ONE on the USE command
+	will permit you to determine if the TARGET is a magic using being or if
+	there are other magic using beings in a place where you are.
+
+	format:		USE   WaterMagic#  target# 1
+
+
+Lore:	In battle you can cast desication at your opponents and blind them
+	while your troops attack.
+
+ 	Water Magic spells take ONE week to cast.
+
+Spell:			    Duel Arcane
+
+	Modifier of TWO on the USE command for your magic skill will engage the
+	target in a Sorcerous Duel.  Both parties will take damage proportional
+	to their opponents magical skill level.  Magic resistance and the
+	absence of magical talent will reduce the damage taked.
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if
+          both you and your opponent choose to attack in the same phase.
+
+	format:		USE   WaterMagic#  target# 2
+
+
+Power:			Water Walking
+
+	As your journeymans's test you have achieved personal mastery of the
+	prime element, water, sufficient to permit you to travel across open
+	bodies of water at the speed of a well crewed ship.
+
+
+Spell:                   Dessicate/Bloat
+
+        At the fourth level of mastery a journeyman Sea Wizard learns to
+        control the waters which flow through all living things enough
+	to attack groups of opponents at will.
+
+	By specifying a modifier of FOUR on the USE command and the number
+	of a victim the the same province or city a selected unit can
+	be injured or killed.  Since the attack is by magical force
+        this spell is best used on opponents who have low magic
+        resistances and who are not stacked with those of high magic
+        resistance.  Also natural and unnatural disasters in this province
+	can interfere with the pattern of the spell.
+
+	format:         USE  WaterMagic# victim# 4
+
+Spell:			FLOOD/WHIRLPOOL
+
+	Modifier of FIVE on the USE command for your magic skill will cause
+	whirlpools at in this province if it is sea, floods if it is river, and
+	flash floods if it is mountain.  Floods prevent combat for the turn.
+	Whirlpools prevent movement and can damage ships.
+
+	format:		USE  WaterMagic#  0  5
+
+Spell:		CALM WATER/DESICATE STORMS/SUMMON SPRINGS
+
+	Modifier of SIX on the USE command for your magic skill will cause
+	neutralize an existing natural or unnatural disaster in this province.
+
+	format:		USE  WaterMagic#  0  6
+
+
+			Skill sheets for Scrying
+
+
+
+Spell:	Using your Scrying skill and a Modifier of ONE on the USE command will
+	permit you to determine if the TARGET is a magic using being or if there
+	are other magic using beings in a place where you are.
+
+Format:	USE   skill#  target# 1
+
+Lore:	In combat your Scrying skill can be used to spot enemy weekpoints.
+
+Lore:	Scrying increases the amount of information which appears on your
+	printouts.
+
+Spell:	Scrying can be used to explore a province from a distance.
+
+Format: USE Scrying# direction 5
+
+   Using SCRYing explicitly requires one week.  Scrying used
+   automatically as when ever the program needs to check if you
+   spotted an enemy in this province does not take any additional
+   time.
+
+			Skill sheets for Gatecraft
+
+ 
+Gatecraft is not the building of doors but rather the skill of craft or using
+mystal portals to move from place to place.  The Gatecrafter is usually a
+solitary mage studying the ancient tomes of power alone trying to rediscover
+this lost art.  In the times before the dark king wars when the Empire was much
+larger a network of portals linked the continent of Entinychardia together.
+ 
+Those with the talent were trained from birth to perform the difficult tasks
+which knitted the empire together.
+ 
+Gatejumpers raced from portal to portal carrying objects and message too
+ciritical to trust to the Telepath Networks.
+ 
+Gatetenders held the network of fixed portals open for hours at a time while
+nobles, merchants, and even peasants travelled from one province to another.
+ 
+Gatewarriors lept ahead of the legions alone or with small numbers of scouts to
+examine the lay of the land and to break seiges and harry the enemy behind
+their lines.
+ 
+Even more highly honored were the Gatecrafters who created the Great Focuses of
+the Gateskill, circles of power and moniliths which permitted lesser wizards to
+hold a portal open.
+ 
+It has even been said that the Imperial family was trained in Gate Lore and
+that it may have been the basis for the legends of the All-seeing Emperor.
+ 
+At this level of mastery you can injure enemy forces in battle by hurling
+sensitized crystals at them with your talent.
+ 
+You have also mastered the following Spells:
+ 
+        SPELL level ONE:        Ripples in the Void
+ 
+Using your Gatecraft skill and a Modifier of ONE on the USE command will permit
+you to determine if the TARGET is a magic using being or if there are other
+magic using beings in a place where you are.   This spell takes one week
+to cast.
+ 
+Format:         USE   Gatecraft#   target#    1
+ 
+        SPELL level THREE:      Open Portal
+ 
+Using your Gatecraft skill and a Modifier of THREE on the USE command will
+permit you to open a fixed Gate for a number of seconds equal to your skill
+level if one exists in this location leading in the direction specified.  Since
+the Void can not be mapped the way the Imperial Dragons mapped the surface of
+the land the direction in which a gate "feels" it is going does not necessarily
+correspond in any way to its destination.
+ 
+At this circle of power once you open a gate you will find your self travelling
+its path unless there are other people of objects close enough to you to
+hold you at your starting place.  If you are unencumbered and not stacked
+with any other unit and you can master the pattern of the gate you will be
+transported to the destination.  This spell takes one week to cast.  Since there
+are many possible directions for gates to lead if you simply want to locate a
+gate you should use the higher level spells intended for that purpose.
+ 
+Format:         USE   Gatecraft#   direction#   3
+ 
+        SPELL level FOUR:       Sense Gates
+ 
+Using your Gatecraft skill and a Modifier of FOUR on the USE command will
+permit you to sense the existance of a fixed Gate in your current location.
+This spell mearly determines if there are gates present.  To determine the
+"direction" in which they lead use the higher level spells intended for that
+purpose.  This spell takes up to two weeks to cast.
+ 
+Format:         USE   Gatecraft#   0     4
+ 
+ 
+        SPELL level Five:       Locate Gates
+ 
+Using your Gatecraft skill and a Modifier of FIVE on the USE command will
+permit you to sense the "direction" in which fixed Gates lead from someplace
+in the same location as you.  Since the Void can not be mapped the way the
+Imperial Dragons mapped the surface of the land the direction in which a gate
+"feels" it is going does not necessarily correspond in any way to its
+destination.
+ 
+This spell takes up to two weeks to cast.
+ 
+Format:         USE   Gatecraft#   place#  5
+ 
+ 
+ 
+        SPELL level Six:         Seal Gate
+ 
+Using your gatecraft skill and a modifier of SIX on the USE command
+will eprmit you to seal an open or partially open gate with a gateseal of your
+own skill level in this art.
+ 
+This spell takes up to two weeks to cast.
+ 
+Format:         USE   Gatecraft#   place#    6
+ 
+ 
+        SPELL level SEVEN:      Gatewalking
+ 
+Using your Gatecraft skill and a Modifier of SEVEN on the USE command will
+permit you to open a fixed Gate if one exists in this location leading in
+the direction specified and move though it bringing many other individuals
+with you.  Since the Void can not be mapped the way the Imperial Dragons mapped
+the surface of the land the direction in which a gate "feels" it is going does
+not necessarily correspond in any way to its destination.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+At this circle of power once you open a gate you must travel its path yourself,
+leading the others with you.  Any moveable entity which can fit through the
+Gate itself can be brought with you.
+ 
+The tomes you have studied warn that taking many different types of people or
+things with you can prove difficult or even harmful.  The entities to be
+transported must be stacked with you and if too many entities are taken you
+will suffer wounds.  From your studies you believe that five other entities
+will be safe but beyond that you can not tell without actual experiments.
+ 
+This spell will often take three weeks to cast.
+ 
+Format:         USE   Gatecraft#   direction#   7
+ 
+ 
+ 
+        SPELL level NINE:          Unseal Gate
+ 
+Using your gatecraft skill and a modifier of SIX on the USE command
+will permit you to unseal an closed or partially closed gate if its
+gateseal is not of a higher level than your own skill level in this art.
+ 
+This spell takes up to three weeks to cast.
+ 
+Format:         USE   Gatecraft#   place#    9
+
+			Skill sheets for Illusions
+
+
+Spell:			   Witch Smelling
+
+	Using your Magic skill and a Modifier of ONE on the USE command will
+	permit you to determine if the TARGET is a magic using being or if there
+	are other magic using beings in a place where you are.
+
+	Note that the power of Illusions can interfere with this perception
+	unless you have a greater command of Truth and Illusion that your
+	target.  Format of the command is:
+
+			USE  Illusion-skill#  target# 1
+
+
+Lore:
+	In combat you will confuse you opponents with lessers phantasms and
+	leave them vulnerable to your conventional troops.
+
+	Your illusion skills are automatically employed to avoid others
+	observation, escape from their traps, and to assit you in any
+	stealthy endeavors.
+
+Spell:			   Sorcerous Duel
+
+	Modifier of TWO on the USE command for your magic skill will engage the
+	target in a Sorcerous Duel.  Both parties will take damage proportional
+	to their opponents magical skill level.  Magic resistance and the
+	absence of magical talent will reduce the damage taked.  The format
+	is:
+
+		         USE Illusion-skill# target# 2
+
+	WARNING:     It is possible to be KILLED in a sorcerous
+		     duel if you are injured before it begins,
+		     if your opponent has EIGHT more total levels of
+		     magical skill than you have levels of MAGIC
+		     RESISTANCE, or if both you and your opponent
+		     choose to attack in the same month.
+
+
+Spell:				Create Illusion
+
+	At the third circle of power you have mastered illusions sufficiently
+	to cast the appearance of a person or thing that will last for
+	several weeks.  Employ a modifier of THREE or more on the command to
+	USE ILLUSIONS to create an illusion.
+
+	Indicate the desired species, default being Human.  Format is:
+
+				USE Illusion-skill# species# 3
+
+
+Spell:				Multiply Illusion
+
+	At the fourth circle of power you have mastered Illusion sufficiently
+	to divide an illusion into the appearance of a group of identical
+	figures.  However, each time you increase the number of figures
+	present by your skill level reduces the strength of the base illusion.
+	Every factor of two reduces the strength of the illusion by one month.
+
+	To cast this spell employ a modifier of FOUR on the command to
+	USE ILLUSIONS, indiciating the number ofd the target and the number of
+	additional figures desired.  The format is thus:
+
+			USE Illusion-skill# target# 4 figures_added#
+
+
+
+Spell:				Dispell Illusion
+
+	At the fifth circle of power you have master illusions sufficiently
+	to dispell another illusion of lesser power, either illusions cast by
+	weaker illusionist or illusions which have decayed as time passes.
+	Employ a modifier of FIVE or more on the command to USE ILLUSIONS to
+	Dispell an illusion.
+
+	The USE command should be give the skill numer of Illusions, and
+	the target being affected.  Format is:
+
+			      USE Illusion-skill# target# 5
+
+
+Spell:			          Invisibility
+
+	At the sixth Circle of Mastery you can enshroud yourself with the
+	Illusion of Invisiblity by specifying a modifier of SIX on the
+	command to USE ILLUSION.  The illusion of invisibility can not be
+	cast upon an enchanted or illusiory unit or magical being.
+	The format of the command is:
+
+		               USE Illusion-skill# 0 6
+
+
+
+Spell:				  Disappear
+
+	At  the sixth Circle of Mastery you can cast the Illusion of Invisiblity
+	upon a unit by specifying a modifier of SIX on the command to USE
+	ILLUSION.  The illusion of invisibility can not be cast upon an
+	enchanted or illusiory unit or magical being.  The format is:
+
+			    USE Illusion-skill# target# 6
+
+Spell:			  Lesser Shadowtwisting
+
+
+	At the seventh circle of power you have mastered illusions sufficiently
+	to add the appearance of an illusory skill to an illusion.
+	Employ a modifier of SEVEN on the command to USE ILLUSIONS
+	to add a skill to an illusion.
+
+	Indicate the number of the Illusion in being modified and the skill#
+	desired.  The skill will seem to exist at a random level.
+
+	The format of the command is:
+
+		     USE Illusion-skill# target# 7 skill#
+
+Spells:			   Shadowsummoning
+
+	At the eight circle of power you have mastered the Inner Appearance
+	sufficiently to cast the illusion of a person or thing with the
+	appearance of a skill.  Employ a modifier of EIGHT on the command
+	to USE ILLUSIONS to create such an illusion.
+
+	Indicate the desired species, default being Human and the skill#
+	desired.  The skill will seem to exist at a random level.  The
+	format is thus:
+
+		  USE Illusion-skill# species# 8 skill#
+
+			Skill sheets for Summoning
+
+
+
+Lore: 	Illusions can interfere with the ability of users of Elemental Magic to
+	identifiy other magic users.
+
+Combat:	Your mastery of this dread art permits you to command lesser sprites to
+	torment your foes in Melee.
+
+Spell:	By casting this third circle enchantment you will summon a loyal
+	servant.  The ritual costs one thousand silvers to complete but the
+	summoned being is a loyal if unskilled servant.
+
+Format:	USE Summoning 0 3
+
+Spell:	By casting this Fifth Circle enchantment you can dismiss a summoned
+	Demon.
+
+	You must exceed the power of the enchantment currently on the summoned
+	being.
+
+Format:	USE Summoning target# 5
+
+Spell:	By casting this Sixth Circle enchantment you will summon a demon to
+	serve you.
+
+	The summoned being will have whatever skill you specify at a level
+	depending on your skill level.
+
+	The ritual costs one thousand silvers to complete.  The summoned being
+	will normally be loyal about one month per level of your skill.
+
+
+Foramt:	USE Summoning Skill#Sought 6
+
+Spell:	A spell can be cast on summoned demon to renew the binding on it.
+
+Format:	USE Summoning target# 7
+
+Spell: 	By casting this Eighth Circle enchantment you will summon a Demon
+	Army to serve you.
+
+	The summoned troops will have military skills at a level which depends
+	on your skill level.
+
+	The summoned troops will have whatever other skill you specify at a
+	level which depends on your skill level.
+
+	The ritual costs one thousand silvers to complete.  The summoned troops
+	will normally be remain loyal about one month per level of your skill.
+
+Format:	USE Summoning SkillSought 8
+
+Spell:	By casting this Noneth Circle enchantment you will summon a demon
+	steeds to bear your servants.
+
+	Only the greater Undead, Hel Warriors, created by a High Master of
+	Necromancy can stand the presence of these beasts to control them but
+	the combination is fearsome.
+
+	The ritual costs one thousand silvers to complete.
+
+Format:	USE Summoning unit# 9
+
+Spell:	By casting this Tenth Circle enchantment you will summon a Demon Lord
+	to serve you.
+
+	The summoned demon will have military skills at a level which depends on
+	your skill level.
+
+	The summoned demon will have whatever other skill you specify at a
+	level which depends on your skill level.
+
+	The ritual costs one thousand silvers to complete.  The summoned
+	demon will normally be remain loyal about one month per level of your
+	skill.
+
+Format: USE Summoning SkillSought 10
+
+			Skill sheets for Necromancy
+
+
+Spell:  Using your Magic skill and a Modifier of ONE on the USE command will
+        permit you to determine if the TARGET is a magic using being or if
+        there are other magic using beings in a place where you are.
+
+Format: USE   skill#  target# 1
+
+Lore:   In combat you can summon lesser ghosts to confuse your opponents and
+        leave them vulnerable to your armies.
+
+Spell:  Modifier of TWO on the USE command for your magic skill will engage the
+        target in a Sorcerous Duel.  Both parties will take damage proportional
+        to their opponents magical skill level.  Magic resistance and the
+        absence of magical talent will reduce the damage taked.
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if both
+          you and your opponent choose to attack in the same phase.
+
+Format: USE skill# target# 2
+
+Spell:  A Modifier of THREE on the USE command will permit you to raise a unit
+        of several undead warriors.  They will have basic Melee skill and
+        whatever armor comes to hand, ususally light or medium.
+
+Format: USE skill# 0 3
+
+Lore:   It is not advisable to raise more than 1% of the current population
+        in undead warriors from a given province unless you are using the
+        bodies of the slain in a recent battle.
+
+
+Lore:                           Undead warriors
+
+        The undead are extremely loyal and require less silver for
+        maintenance than most living warriors.
+
+        They do however decay steadily, especially when not led by a
+        Necromancer.
+
+        They are subject to rapid disolution when wet and find it hard
+        to cross running water.
+
+Spell: A Modifier of FOUR or more on the USE command will permit you to raise
+        a unit of undead warriors.  They will have basic Melee skill and
+        whatever armor comes to hand, ususally light or medium.
+
+        The number which will appear depends on the available number of bodies
+        but is at most the Modifier used times your level.
+
+Format: USE skill# target# 4
+
+
+
+
+
+
+
+
+
+Note:   Using NECROMANCY takes two weeks per spell cast.
+
+			Skill sheets for Scribe
+
+
+			Skill sheets for Pottery
+
+
+			Skill sheets for Herbalist
+
+
+			Skill sheets for Swimming
+
+
+
+Skill:	Can swim across rivers without drowning.
+
+			Skill sheets for Flying
+
+
+
+This is a movement skill.   The level of flying determines the speed at which
+a flying figure moves.  Note that flying creatures can not necessarily cross
+large amounts of water such as seas if they are unable to touch land at the
+end of the month.
+
+			Skill sheets for Reputation
+
+
+Reputation is what you gain or lose when you do something considered notable.
+For example, if a stack you command (are on top of) defeats another in combat
+your Reputation will increase.  Reputation is one of the factors which
+is automatically included when you are attempting to win the loyalty of
+another entity.
+
+
+			Skill sheets for Horse_Riding
+
+This is a movement skill.   The level of horse riding determines the speed at
+which a mounted figure moves.  Since all mounted troops travel at about the
+same speed Horse Riding is simply a reflection of the existance of the Horse
+consumed studying Cavalry and of the cost of supporting it.
+
+sc
+--
+

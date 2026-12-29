@@ -1,0 +1,11 @@
+N.N.N. Naval Movement
+
+Unlike the previous version of the t'nyc PBM game Naval movement though
+the deep sea is realistic and unreliable.  High values of naval skills such
+as Navigation and Sailing are important to insure that your vessel reach
+its destination in a timely manner.  
+
+When planning naval movement assume that it will take at least one turn
+more than the trip time would be to allow for time to use coastal movement
+towards your intended port or an oppertunity to write appropriate landing
+orders using the ship's boats.

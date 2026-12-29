@@ -1,0 +1,290 @@
+Player information we need:
+
+	(0.a) player name
+	(0.b) postal mailing address
+        (0.c) phone number
+        (0.d) electronic mailing address
+	(0.e) cash balance
+	(0.f) envelopes left
+
+	(1) Printout:
+		1a: Echo Orders
+		1b: Order Resolution ??
+		1c: Subordinate player's output
+		1d: Final Group Summary
+		1e: Chain of Command Summary
+		1f: End of Turn Status
+		1g: End of Turn Spotting
+		1h: Next Turn email Orders
+                1i: Next Turn postal Forms
+                1j: Timestamp each line
+                1k: Mark lines from entities under other PCs & Associations 
+                                                        
+	(2) Number to report
+		as colours
+
+	(3) Designated Heir
+
+	(4) Known Lore (item->level)
+
+	(5) public identity
+	(5a) Identity is public (bit)
+	(5b) Include post address (bit)
+	(5c) Include email address (bit)
+	(5d) Include phone number (bit)
+	(5') Public Address (text object)
+
+	(6) Organization membership:
+	      For Player:
+		Organization -> designated controller
+	      For Organization:
+		Member -> votes for controller
+
+	(7) Turns until free to rebel
+
+	(8) Points where new player's can join
+
+	(9) Villian Points
+	(10) List of Adventures created
+
+	(11) Hero Points?
+
+	(12) Style of Character:
+	    	0 Generic
+		1 Hero
+		2 Wizard
+		3 Merchant
+		4 Baron
+		5 Wizard-King -- Dark Lord?
+
+Things to count:
+
+	[1] provinces controlled
+	[2] bgp's controlled
+	[3] cities controlled
+	[4] units controlled
+	[5] specialists controlled
+	[6] money
+	[7] trade goods
+	[8] players controlled
+	[9] artifacts controlled
+----
+	[10] Faction Reputation * 
+	[11] Newsletter Items  
+
+
+Player Level Orders -- A players submission for the turn if submitted as
+a text file can contain the statements listed below and the orders for a
+given player.  A players turn must begin with the "Player" statement indicating
+the number of the player's character, the order version number, and the
+code word that appeared on the last turn.  It must end with the "Done Player"
+statement and the same player number.  The body of a player turn comes in
+three parts.  First any playership commands (defined below) appear.
+
+Next the orders for all entities in your faction appear bracket by "Entity"
+and "End Entity" commands. 
+
+Third, for each organization you control an "Organization" command appears followed
+by the orders the entities in the organization.   
+
+Finally the "Done Player" line appears.
+
+The statements which have to do with a playership are
+        
+	Player <playernumber>, <version>, <codeword>
+	Designate <heir> 
+        Option <option> <state>  
+	Found <name>      
+	Support <representative> <name>
+	Vote <organization> <chairman>
+	Give <organization> <votes> <player>                                 
+	Propose <organization> <player>
+	Copy <lore-item> <level>                   
+	Entity <entnumber>
+	Entity <entnumber>, <newname>
+	End Entity 
+	End Entity <entnumber>
+	Organization <organization>
+	Lore <entity> <level>
+	EOL
+	Message <entity>  <from>
+	EOM
+	Name <name>
+	Unit <name>
+	Done Player <playernumber>
+                                
+
+
+	Player <playernumber>, <version>, <codeword>
+
+Start of orders for the player with entity number "playernumber".  "version"
+is a small integer which should be 1 for the first version of your orders
+and be increased by at least 1 each time you send in new orders.  values
+over 100 are not supported.  The "codeword" is an authentication key which
+is generated and appears on the previous turn.  Only one player statement
+should appear and it should be the first statement in your orders.
+
+Either version number or codeword or both may be implemented as omitable.  If
+this is done then: 
+
+If any orders are submited for this position with a legal "codeword" then all
+orders must have one.
+If any orders are submited for this position with a version number then
+all must have one.  
+Any orders which do not will be ignored.
+ 
+
+	Designate <heir> 
+
+Indicates that if your player character dies then this 1 figure person, which
+must not have violated any of the requirements of a starting character (as
+certain mercenary and special NPC entities will) will become your new player
+character. 
+
+[Once family ties are implemented if the heir is not a member of your family it
+may be more likely to attempt to seize control of the position.]
+
+You designated heir should be a member of your own faction.  It will recieve
+all votes in organizations which you held but will not necessarily become
+chairman of organizations which you were chairman of.  It will receive the
+loyalty of you immediate subbordinates but here may be some arbitrary
+readjustments in your chain of command to make this possible.
+
+        Option <option> <state>  
+
+Set any of the player position options to the state specified.
+       
+
+	Found  <representative> <name>      
+
+Found a new organization with the specified number of votes on the council and
+the specified name.  At least two other player must successfully Support the
+founding of the organization.   The player founding an organization will expend
+5000 silver to cover the costs of creating the organization.   Other players
+supporting the creation of the organization will recieve their one vote each
+automatically and pay 1000 silver for it.  Other players will specify the
+initial location for the organization. Your "player character" must not be a
+prisonner at the start of this turn or the found command will fail.   The
+Founder of an organization must submit lore sheets for it.  (At least levels 0,
+1, and 10).   The organization is "founded" in the location of your
+representative occupies at the start of the turn.    The representative must be
+a person in your faction, normally your player character, located in the same
+location as the founder, not held prisonner, and possesing 5000 silver at the
+start of the turn.  The representative will receive the one vote in the
+organization and pay 5000 silver. 
+
+	Support <representative> <name>
+
+Support the creation of an organization with the specified name which another
+player must be Founding this turn.  The name must match exactly.  The
+representative must be a person in your faction, normally your player
+character, located in the same location as the founder, not held prisonner, and
+possesing 1000 silver at the start of the turn.  The representative will
+receive the one vote in the organization and pay 1000 silver.
+
+The support command is also used to indicate that you are willing to join
+an existing organization.  See Propose for the other details.
+
+	Vote <organization> <chairman>
+
+Cast your votes in the organization specified for the chairman entity listed.
+If a simple majority of the votes outstanding are cast for the same chairman
+than the appropriate player can write orders for the organization's units.
+If no simple majority exists no one can write orders for the organizations
+units.  If any vote is cast for a chairman of 0 and no chairman is selected
+then all pending orders of the organizations units are canceled.
+
+	Give <organization> <votes> <player>                                 
+
+Pass your membership in the specified organization to the designated player.
+If you specify more votes than you have all votes that you have will be
+passed.  If you specify zero votes the result is undefined.  If you specify
+few votes than you have the votes will be selected arbitrarily.  Giving
+votes in an organization costs 100 silver per vote passed.  The character
+holding the votes pays this expense unless it can not acquire the money
+in which case the cost will be assesed against an arbitrary member of your
+faction, usually the nearest overlord of that entity.
+
+	Propose <organization> <player>
+
+Propose that the specified player recieve a vote in the organization.  The
+player must have 1000 silver on him at the start of the turn, must issue
+a SUPPORT order for the organization just as if it were being founded this
+turn, and must not be a prisoner at the start of the turn.  No player may
+issue both propose and support orders for the same organization in the same
+turn.  A simple majority of the votes of the organization must propose the
+new member. If any player eligble to propose the new vote being created
+fails to do so but submits orders for this turn then the proposal fails.
+
+Founding, Supporting, and Proposing occur before Voting.
+
+	Copy <lore-item> <level>                   
+
+Cause an extra copy of a lore item you have previously recieved to be printed.
+                                     
+	Entity <entnumber>
+	Entity <entnumber>, <newname>
+
+Indicates that the following orders are to be added to the entity with number
+entnumber which must be a member of your faction and no other factions.
+If a newname is specified change the entities name.
+
+	End Entity 
+	End Entity <entnumber>
+
+Indicates the end of orders for the entity specified.  (or the current entity
+if no number appears.
+                                                         
+	Organization <organization>
+                                                                           
+Indicates that you are the designated controler for this organization and
+that the following entity orders are beign issued in that capacity.  If
+you are not the chairman all orders until the next Organization command,
+Lore, or  Done Player commands are ignored.   Some penalty for issueing
+spurrious orders may be assessed if the orders appear to be issued without
+reasonable expectation of being chairman.
+
+	Lore <entity> <level>
+
+The body of new lore sheet for the specified entity at the specified level
+follows.  Lore level 0 must be present for any high level to appear and
+corresponds to a physical description of the entity in question. The highest
+lore level is 10 and must contain full and accurate information about the
+entity.  After you have formed a new entity you should write lore levels
+0 and 1 at a minimum if you are sending in electronic orders.  You must
+control the numbered entity at the start of the turn.
+
+	EOL
+
+The EOL command marks the End of a Lore sheet.  Be careful to include such
+a line or submit lore sheets in a manner separately agreed with the referee
+to avoid the parser accidently including a section of orders in the lore
+sheet rather than executing them.  To not include a line of text in a lore
+sheet that resembles a legal order.            
+
+	Message <entity>  <from>
+           
+The text between the Message and EOM lines is sent to the entity specified
+as a player note.  If a from entity number appears it is from the entity
+otherwise it is from your player's faction number (or personal number if
+no faction exists) or from the current organization number if you are chairman
+of an organization and the message command follows after an organization
+line.
+
+	EOM
+                                                     
+Marks the end of a message.   Be careful to include such a line or submit
+messages in a manner separately agreed with the referee to avoid the parser
+accidently including a section of orders in the message rather than
+executing them.  To not include a line of text in a message that resembles a
+legal order.
+
+	Name <name>
+	Unit <name>
+
+Adds names for single entities hired or for units formed by the current
+faction to the faction's two name lists. 
+
+	Done Player <playernumber>
+                                                                   
+Marks the end of your turn.

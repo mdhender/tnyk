@@ -1,0 +1,38 @@
+N.N.N. Fatigue, Exhaustion, and Disorganization
+
+Because of the basic cycle of 1 day it would be possible for a unit to engage
+in several hundred combats per month without giving the player any option to
+either withdraw or reinforce the armies.  It also permits the unrealistic
+possibility of a unit fighting multiple battles in a single day.  Limiting a
+army to one battel per day would permit a small screening force to immobilize a
+larger defender.  Instead a "fatigue" index is used to reflect not only simple
+exhaustion from forced marches and the like but also minor wounds, time and
+command effort expended on large (nearly fair) fights, and the general
+disorganizing effects of combat on unit cohesion.  
+
+After fighting an enemy a unit's "fatigue" index is increased by one fifth
+of the relativecombat value of the opposing unit.  WThe fatigue index is
+used to reduce a unit's effective strength in combat and for purposes of 
+spoting enemies and, naturally, deciding if it is feasible to engage.
+If a unit's fatigue is reduced to 20% of its maximum value that unit will
+normally avoid all combats until rested back up to that level.  Most other
+actions which expend fatigue will also be delayed. Note that this threshold
+is lower of units of dubious loyalty and higher for units with fanatical
+loyalty. 
+
+A unit ordered to rest or simply waiting without any explicit order will
+recover fatigue steadily.  If the armies commander (group leader)has a high
+Leadership skill units stacked beneath will recover "fatigue" more rapidly.
+Being in a friendly, peaceful, rich, high population provinces also assist
+fatigue recovery. 
+
+Desert provinces, forced marches, hostile provinces, poor pay, etc. all lower
+fatigue recovery rates or (in the first two cases) cost fatigue.
+
+In those parts of the combat system where offensive and defensive values
+are calculated separately fatigue has only half as much effect on defnsive
+value. 
+
+Several specific skill options to assess, increase, or decrease the fatigue
+level of units fall under the usual military intelligence and leadership
+skills.

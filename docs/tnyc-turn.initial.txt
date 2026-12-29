@@ -1,0 +1,1331 @@
+From candid.rt.com!skrenta Fri Jul 30 08:50:40 EDT 1993
+Received: from candid.rt.com by usl.com; Fri, 30 Jul 1993 11:13 EDT
+Received: by Princeton.EDU (5.65b/2.97/princeton)
+	id AA07080; Fri, 30 Jul 93 11:19:38 -0400
+Received: by blekko.rt.com; (ishmail 0.6) Fri, 30 Jul 93 08:54:20 EDT
+Received: by candid.rt.com; (ishmail 0.6) Fri, 30 Jul 93 08:50:40 EDT
+From: skrenta@candid.rt.com
+To: skrenta@usl.com
+Subject: initial.rep
+Date: Fri, 30 Jul 93 08:50:40 EDT
+Message-Id: <744036640.AA21974@candid.rt.com>
+Content-Type: text
+Content-Length: 53274
+Status: O
+
+>From princeton!cs.purdue.edu!sjc Sat May 16 23:54 EDT 1992
+Received: from arthur.cs.purdue.edu by Princeton.EDU (5.65b/2.90/princeton)
+	id AA11602; Sat, 16 May 92 23:52:14 -0400
+Received: from bredbeddle.cs.purdue.edu by arthur.cs.purdue.edu (5.65c/PURDUE_CS-1.2)
+	id <AA18350@arthur.cs.purdue.edu>; Sat, 16 May 1992 22:52:11 -0500
+Received: from localhost by bredbeddle.cs.purdue.edu (5.65c/PURDUE_CS-1.2)
+	id <AA06782@bredbeddle.cs.purdue.edu>; Sat, 16 May 1992 22:52:07 -0500
+Message-Id: <199205170352.AA06782@bredbeddle.cs.purdue.edu>
+To: "Rich 'Mr. Olympia' Skrenta" <skrenta@blekko.rt.com>
+From: "Steve Chapin" <sjc@cs.purdue.edu>
+Real-Mens-World-Record-For-Shawns-Flippy-Toy: 17
+Dr-Seuss-Quote: I meant what I said, and said what I meant.
+                An elephant's faithful, one hundred percent.
+Subject: initial report
+Date: Sat, 16 May 92 22:52:06 EST
+Sender: sjc@cs.purdue.edu
+Content-Type: text
+Content-Length: 52329
+Status: RO
+
+
+Return-path: TIHOR@NYU-ACF1.ARPA
+Received: from arthur.Purdue.EDU (purdue-arthur) by guenevere.Purdue.EDU; Mon, 30 Jun 86 16:57:29 EST
+Received: from NYU-ACF1.ARPA by arthur.Purdue.EDU; Mon, 30 Jun 86 16:34:17 EST
+Date: 30 Jun 86 16:38 EDT
+From: (Stephen Tihor) <TIHOR@NYU-ACF1.ARPA>
+To: <sjc@Purdue.EDU>
+Subject: RE: here's my character
+Message-Id: <1815B7190.20E02933.1986@ACF1.NYU-ACF1.ARPA>
+In-Reply-To: Message of 29-JUN-1986 00:17:21 from sjc@Purdue.EDU
+
+---------------------------------------------
+*                                                          Steve J Chapin
+
+	Steve Chapin
+	-no postal address supplied-
+	-no SASEs on file-
+	-no pending postal mailings-
+
+   sjc@cs.purdue.EDU                (ARPA)
+   { ihnp4, ? }!purdue!sjc          (UUCP)
+   sjc%purdue.edu@CSNET-RELAY.ARPA  (CSNET)
+
+Phone(s) & Time(s)
+    to call
+
+   (317) 497-3713 -- home phone, after 5:00 eastern time.
+   (317) 494-7841 -- office phone, afternoon
+
+*
+>>*>>          Day 28 of the Year 2    YearTurn
+>>*>>
+>>*>>          Unit Location Summary
+>>*>>
+420: In Sudabuk [26]: 420
+>>*>>
+
+420: ENTITY:   Ingold Merion (420)
+420: LOCATION: Sudabuk (26)
+420: Player
+420: TYPE: Person, Human [20]
+420: STATUS:  Player
+420: PURSE:  6000 silver,  FIGURES: 1
+420: LOYALTY:  is a player
+420: SKILLS: Gatecraft-10, Illusions-7, Air Magic-3, Medicine-2, Stealth-1,
+420:         Melee-1, Cavalry-1, Horse Riding-8
+420: ARMOR:  5,    WOUNDS:  0
+420: ATTITUDE:  Neutral [2]
+
+420: Sees Sudabuk [26]:  Place, City [14], population 2000
+420:     Walls:  4
+420:     direction 9, Pusan, is Steppe, goes to Pusan [28]
+420:     direction 5, South, is Sea, goes to East Tyre Sea [41], 7 days
+420:
+420:    consumes Spices [75] at 2572 silver each
+420:    consumes Perfume [61] at 4724 silver each
+420:    produces Chocolat, Brown powdered [70] at 1166 silver each
+>>*>>          
+>>*>>
+>>*>>          Orders for 28 Year 2
+>>*>>
+>>*>>
+420:  Entity 420
+420: If submitting orders by hand or mail use a copy of order sheet from the
+420: newsletter, if submitting by network use the format described in a previous
+420: newsletter and the rules.
+420:
+			GATECRAFT  level  10
+
+Gatecraft is not the building of doors but rather the skill of craft or using
+mystal portals to move from place to place.  The Gatecrafter is usually a
+solitary mage studying the ancient tomes of power alone trying to rediscover
+this lost art.  In the times before the dark king wars when the Empire was much
+larger a network of portals linked the continent of Entinychardia together.
+
+Those with the talent were trained from birth to perform the difficult tasks
+which knitted the empire together.
+
+Gatejumpers raced from portal to portal carrying objects and message too
+ciritical to trust to the Telepath Networks.
+
+Gatetenders held the network of fixed portals open for hours at a time while
+nobles, merchants, and even peasants travelled from one province to another.
+
+Gatewarriors lept ahead of the legions alone or with small numbers of scouts to
+examine the lay of the land and to break seiges and harry the enemy behind
+their lines.
+
+Even more highly honored were the Gatecrafters who created the Great Focuses of
+the Gateskill, circles of power and moniliths which permitted lesser wizards to
+hold a portal open.
+
+It has even been said that the Imperial family was trained in Gate Lore and
+that it may have been the basis for the legends of the All-seeing Emperor.
+
+At this level of mastery you can injure enemy forces in battle by hurling
+sensitized crystals at them with your talent.
+
+You have also mastered the following Spells:
+
+	SPELL level ONE:	Ripples in the Void
+
+Using your Gatecraft skill and a Modifier of ONE on the USE command will permit
+you to determine if the TARGET is a magic using being or if there are other
+magic using beings in a place where you are.   This spell takes one week
+to cast.
+
+Format:		USE   Gatecraft#   target#    1
+
+	SPELL level THREE:	Open Portal
+
+Using your Gatecraft skill and a Modifier of THREE on the USE command will
+permit you to open a fixed Gate for a number of seconds equal to your skill
+level if one exists in this location leading in the direction specified.  Since
+the Void can not be mapped the way the Imperial Dragons mapped the surface of
+the land the direction in which a gate "feels" it is going does not necessarily
+correspond in any way to its destination.
+
+At this circle of power once you open a gate you will find your self travelling
+its path unless there are other people of objects close enough to you to
+hold you at your starting place.  If you are unencumbered and not stacked
+with any other unit and you can master the pattern of the gate you will be
+transported to the destination.  This spell takes one week to cast.  Since there
+are many possible directions for gates to lead if you simply want to locate a
+gate you should use the higher level spells intended for that purpose.
+
+Format:		USE   Gatecraft#   direction#   3
+
+	SPELL level FOUR: 	Sense Gates
+
+Using your Gatecraft skill and a Modifier of FOUR on the USE command will
+permit you to sense the existance of a fixed Gate in your current location.
+This spell mearly determines if there are gates present.  To determine the
+"direction" in which they lead use the higher level spells intended for that
+purpose.  This spell takes up to two weeks to cast.
+
+Format:		USE   Gatecraft#   0     4
+
+
+	SPELL level Five:	Locate Gates
+
+Using your Gatecraft skill and a Modifier of FIVE on the USE command will
+permit you to sense the "direction" in which fixed Gates lead from someplace
+in the same location as you.  Since the Void can not be mapped the way the
+Imperial Dragons mapped the surface of the land the direction in which a gate
+"feels" it is going does not necessarily correspond in any way to its
+destination.
+
+This spell takes up to two weeks to cast.
+
+Format:		USE   Gatecraft#   place#  5
+
+	SPELL level SEVEN:	Gatewalking
+
+Using your Gatecraft skill and a Modifier of SEVEN on the USE command will
+permit you to open a fixed Gate if one exists in this location leading in
+the direction specified and move though it bringing many other individuals
+with you.  Since the Void can not be mapped the way the Imperial Dragons mapped
+the surface of the land the direction in which a gate "feels" it is going does
+not necessarily correspond in any way to its destination.
+
+At this circle of power once you open a gate you must travel its path yourself,
+leading the others with you.  Any moveable entity which can fit through the
+Gate itself can be brought with you.
+
+The tomes you have studied warn that taking many different types of people or
+things with you can prove difficult or even harmful.  The entities to be
+transported must be stacked with you and if too many entities are taken you
+will suffer wounds.  From your studies you believe that five other entities
+will be safe but beyond that you can not tell without actual experiments.
+
+Format:		USE   Gatecraft#   direction#   7
+
+			ILLUSIONS  level  7
+
+Spell:			   Witch Smelling
+
+	Using your Magic skill and a Modifier of ONE on the USE command will
+	permit you to determine if the TARGET is a magic using being or if there
+	are other magic using beings in a place where you are.
+
+	Note that the power of Illusions can interfere with this perception
+	unless you have a greater command of Truth and Illusion that your
+	target.  Format of the command is:
+
+			USE  Illusion-skill#  target# 1
+
+
+Lore:
+	In combat you will confuse you opponents with lessers phantasms and
+	leave them vulnerable to your conventional troops.
+
+	Your illusion skills are automatically employed to avoid others
+	observation, escape from their traps, and to assit you in any
+	stealthy endeavors.
+
+Spell:			   Sorcerous Duel
+
+	Modifier of TWO on the USE command for your magic skill will engage the
+	target in a Sorcerous Duel.  Both parties will take damage proportional
+	to their opponents magical skill level.  Magic resistance and the
+	absence of magical talent will reduce the damage taked.  The format
+	is:
+
+		         USE Illusion-skill# target# 2
+
+	WARNING:     It is possible to be KILLED in a sorcerous
+		     duel if you are injured before it begins,
+		     if your opponent has EIGHT more total levels of
+		     magical skill than you have levels of MAGIC
+		     RESISTANCE, or if both you and your opponent
+		     choose to attack in the same month.
+
+
+Spell:				Create Illusion
+
+	At the third circle of power you have mastered illusions sufficiently
+	to cast the appearance of a person or thing that will last for
+	several weeks.  Employ a modifier of THREE or more on the command to
+	USE ILLUSIONS to create an illusion.
+
+	Indicate the desired species, default being Human.  Format is:
+
+				USE Illusion-skill# species# 3
+
+
+Spell:				Multiply Illusion
+
+	At the fourth circle of power you have mastered Illusion sufficiently
+	to divide an illusion into the appearance of a group of identical
+	figures.  However, each time you increase the number of figures
+	present by your skill level reduces the strength of the base illusion.
+	Every factor of two reduces the strength of the illusion by one month.
+
+	To cast this spell employ a modifier of FOUR on the command to
+	USE ILLUSIONS, indiciating the number ofd the target and the number of
+	additional figures desired.  The format is thus:
+
+			USE Illusion-skill# target# 4 figures_added#
+
+
+
+Spell:				Dispell Illusion
+
+	At the fifth circle of power you have master illusions sufficiently
+	to dispell another illusion of lesser power, either illusions cast by
+	weaker illusionist or illusions which have decayed as time passes.
+	Employ a modifier of FIVE or more on the command to USE ILLUSIONS to
+	Dispell an illusion.
+
+	The USE command should be give the skill numer of Illusions, and
+	the target being affected.  Format is:
+
+			      USE Illusion-skill# target# 5
+
+
+Spell:			          Invisibility
+
+	At the sixth Circle of Mastery you can enshroud yourself with the
+	Illusion of Invisiblity by specifying a modifier of SIX on the
+	command to USE ILLUSION.  The illusion of invisibility can not be
+	cast upon an enchanted or illusiory unit or magical being.
+	The format of the command is:
+
+		               USE Illusion-skill# 0 6
+
+
+
+Spell:				  Disappear
+
+	At  the sixth Circle of Mastery you can cast the Illusion of Invisiblity
+	upon a unit by specifying a modifier of SIX on the command to USE
+	ILLUSION.  The illusion of invisibility can not be cast upon an
+	enchanted or illusiory unit or magical being.  The format is:
+
+			    USE Illusion-skill# target# 6
+
+Spell:			  Lesser Shadowtwisting
+
+
+	At the seventh circle of power you have mastered illusions sufficiently
+	to add the appearance of an illusory skill to an illusion.
+	Employ a modifier of SEVEN on the command to USE ILLUSIONS
+	to add a skill to an illusion.
+
+	Indicate the number of the Illusion in being modified and the skill#
+	desired.  The skill will seem to exist at a random level.
+
+	The format of the command is:
+
+		     USE Illusion-skill# target# 7 skill#
+			AIR MAGIC  level 3
+
+Spell:	                    Witch Smelling
+
+	Using your Air Magic skill and a Modifier of ONE on the USE command will
+	permit you to determine if the TARGET is a magic using being or if there
+	are other magic using beings in a place where you are.
+
+        format:       USE   AirMagic# target# 1
+
+Lore:	In combat your Air Magic skill can be used to attack the enemy with
+	small sonic blasts and lightning bolts.
+
+	Air Magic Spells take ONE week to cast.
+
+
+Spell:	                        Duel Arcane
+
+      	Modifier of TWO on the USE command for your magic skill will engage
+	the target in a Sorcerous Duel.  Both parties will take damage
+	proportional to their opponents magical skill level.  Magic resistance
+	and the absence of magical talent will reduce the damage taked.
+
+	format:		USE   AirMagic#  target#  2
+
+WARNING:  It is possible to be KILLED in a sorcerous duel if you are injured
+          before it begins if your opponent has EIGHT more total levels of
+          magical skill than you have levels of MAGIC RESISTANCE or if
+          both you and your opponent choose to attack in the same phase.
+
+Power:				Personal Flight
+
+	At the third of mastery you can sustain a personal flight spell well
+	enough to cover about fourty miles a day.
+			MEDICINE  level  2
+
+Lore:	All living entities automatically heal their skill level in Medicine
+	plus one of their own wounds per month.
+			STEALTH  level  1
+
+Lore:	The skill stealth permits you to not be seen as easily and to see
+	other more easily.  The skills TRACKING and SCRYING help one spot.
+	The skill ILLUSIONS helps one not be spotted.
+			MELEE  level 1
+
+Melee is the art of killing another individual employing hard weapons, as
+opposed to ranged weapons, on foot, as opposed to on horseback.
+
+The skill of melee is used in the combat system to determine the damage
+done to your opponent and to a lesser extend the damage taken.  A combat
+odds ratio is computed whenever a unit is spotted by a hostile unit.
+
+The order ATTACK acts as a move except that it treats all "Neutral"
+units as Hostiles.
+
+Melee skill can be used to earn money by fighting in the arena.  The
+WORK order should be used with an option indicating the risk level
+acceptable from 1 (least) to 9 (most).
+
+Melee skill can also be used to try and eliminate a particular enemy by issuing
+the order
+
+	USE Melee# enemyunit# 1
+
+which will challenge that unit to a duel.  This use of the MELEE skill takes
+one week.  It is advisable to be prepared for the consequences of defeat,
+injury, death, or capture.  Relevant skills such as Stealth, Illusions, Scrying,
+Tracking, and the other units in your stack may be automatically employed if
+it appears that you are losing the fight.
+			CAVALRY  level  1
+
+Cavalry is the art of killing another individual employing hard weapons, as
+opposed to ranged weapons, on horseback, as opposed to foot or on dragonback.
+
+The skill of Cavalry is used in the combat system to determine the damage
+done to your opponent and to a lesser extend the damage taken.  A combat
+odds ratio is computed whenever a unit is spotted by a hostile unit.
+
+The order ATTACK acts as a move except that it treats all "Neutral"
+units as Hostiles.
+
+Cavalry skill also implies the ability to ride a horse and possesion of a
+horse. Thus to learning the first point of Cavalry "consumes" a unit of Horses,
+and all units with cavalry have the movement skill Horse Riding at level 8.
+
+Cavalry units are more expensive than infantry units at any given skill level.
+
+Most cavalry units move faster than most infantry units under the conditions
+prevanent in T'nyc.
+
+Cavalry is believed to be much superior to the other combat forces, a true
+elite, since it is impossible for infantry to escape from a cavalry force of
+even moderate size and thus hen the enemy's cavalry has been eliminate the
+infantry will soon follow.
+
+Cavalry skill can be used to earn money by racing (risk 1) and fighting in
+the arena.  The WORK order should be used with an option indicating the risk
+level acceptable from 1 (least) to 9 (most).
+
+Cavalry skill can also be used to try and eliminate a particular enemy by
+issuing the order
+
+	USE Cavalry# enemyunit# 1
+
+which will challenge that unit to a joust.  This use of the Cavalry skill takes
+one week.  It is advisable to be prepared for the consequences of defeat,
+injury, death, or capture.  Relevant skills such as Stealth, Illusions, Scrying,
+Tracking, and the other units in your stack may be automatically employed if
+it appears that you are losing the fight.
+
+			Horse Riding
+
+This is a movement skill.   The level of horse riding determines the speed at
+which a mounted figure moves.  Since all mounted troops travel at about the
+same speed Horse Riding is simply a reflection of the existance of the Horse
+consumed studying Cavalry and of the cost of supporting it.
+
+		Entity 26,  Sudabuk,  Lore Level 0
+
+Sudabuk is a medium sixed city on the southern most peninsual of Pusan
+streaching out into the Tyrean Sea.  It is walled and located about
+100 miles from the fortress Ni, until four years ago home of the
+Zans of Hautyr.
+
+It is known for the coca groves outside the city and its great beaches of
+pale sand from which the Stewards of Fortress Ni still require a tribute.
+
+Merchants from the Silver Isles to the East and Demon Haunted lands of the
+West still stop in Sudabek to trade.
+
+     . . . . . . .
+    <             .               Key
+    >            .
+   <             .                <     Rocky coastline
+   >              .                >_/
+  <     [N]      .
+  >              .                 ...  border
+  <             .                  [S]  Sudabuk
+   >     ________                  [N]  Fortress Ni
+   _[S]_/
+
+               More Monsters and of course the edge of the world
+
+                              X         Sinking Lands
+          ^ ^   +          . . . ..     .       ..       ^ ^                 R
+ H       ^ ^              .        .   .   ~   ~  . %     ^   .              e
+ e      ^ ^ +           (e) ~  ~    ... ~   ~ ~   .   %  ^ ^  .     The      c
+ r    ^ ^         () ----,.  ~   ~   ~   ~   ~  ~  .   ^ ^   .     Four      e
+ e             +    /      .~p~ .  ~. ~    ~  ~ p ~ .   ^   .     Silver     e
+                   /        . .  . (c)   ~   ~  ~    .+    .        Isles    d
+ t             (*)-                   .    ~ p ~ ~   (S). .                  i
+ o       ______/                      .  ~   ~     ~   . .  ~                n
+ o                +            ^      .  ~   ~   ~          Pirates          g
+                              (b)   .     ~   ~    ~   ~   ~
+                             & ^     . ~     ~   ~   ~   ~                   s
+                                   (+)    ~    ~    ~  ~  X ~                l
+                       ^ ^  &       .  ~   ~   X  ~  ~    ~                  o
+                      + ^ ^        .  ~   ~   ~  ~  ~  ~ ~  ~                w
+                               . .  ~ + ~   ~                                l
+                                   ~  ~   ~   Here be Monsters               y
+
+( ) Cities
+ +  major Castles and Fortresses
+ *  Imperial Capital
+ ,  Major Seaports
+ %  Forests
+
+~ ~ Seas &
+ ~    Oceans
+
+_/  Navigable rivers
+
+^ ^ High Hills, Mountains
+ ^   & Plateaus
+
+ p  Recent Pirate attacks
+ X  Magic, Danger, or Evil
+ &  Reported pillaged cities
+    towns and villages
+
+T'Nyc PBM Game                                                      20 June 1986
+Rules version 0.1.9                                                 Game Start 1
+
+                              The T'Nyc Times
+                             Volume 2 Number 1
+Mail Orders to:                                                 Phone Orders to:
+ Stephen Tihor                                                   +1 212 460 7289
+ 251 Mercer Street
+ NY NY 10012                                                      Next Turn Due:
+                                                                     4 July 1986
+ARPAnet:
+ TIHOR@NYU-ACF7.ARPA						        UUCPnet:
+                                                                cmcl2!acf1!tihor
+BITNET:
+ TIHOR@NYUACF                                  36 Playerships, 20 Active Players
+                                                         88 Places, 414 Entities
+                                Prisoners
+                               Mercenaries
+                               Evaluations
+
+ 			  Questions and Answers
+
+                             News and Rumors
+                               Classifieds
+
+1. Prisoners
+
+Some general modifications were made relating to prisoners.  USEing a combat
+skill to attack an individual more than once in a turn may result in the
+victims death, not capture.  Most full week actions by a prisone will
+automatically check for escape.
+
+2. Mercenaries
+
+Mercenary units differ from normal units it two regards.  The only SWEAR orders
+permitted are that of the commander to another, non-mercenary.  While it
+is possible to place units other than mercenaries under the command of a
+mercenary it is not considered wise.  They will only PAY money to other
+mercenaries who were part of the same force.  Unlike the Feudal units you
+have been familiar with so far a mercenary is "paid" a regular salary well
+above the maintenance costs and thier loyalty when the term of their
+contract expires, or when they are not paid is, ah, proverbial.
+
+Hiring mercenaries (or winning them at dice) is one possibility in the Heroic
+Adventure module.
+
+3) Evaluations
+
+Well its been a game year, almost six monthes of real time, and its time to
+evaluate the game as it stands and decide what happens next.  Many changes have
+taken place over the last year, many of the the direct result of playtesters
+suggestions.  I would appreciate it if each of the players who has been playing
+for a few turns could take a moment and let me know
+
+	1) what areas this game does well,
+
+	2) where it needs work?
+
+        3) what does the game need to be "commerical grade"?
+
+While answering these questions keep in mind that one possible future, the
+original plan, was for this game to be incarnated in a suitable processor
+with a bubble card (No. 2 pencil) reader.
+
+4) Old Ads
+
+Various ads have been in the classifieds for a while and people are not
+telling me when to cancel them in most cases.  I am deleteing all entries
+now there.  Please resubmit any you wish to reappear.
+
+5) Non-electronic messages
+
+People submitting BOX# ads should submit some SASEs (Stamped, Self-addressed,
+Envelopes) for messages.  People sending non-electronic messages to players by
+entity number should provide envelopes eact postage or about 50 cents per
+person on the average for postage costs.  (Europeans and Canadians are more,
+Americans are less.)
+
+
+		     Assorted Questions and Answers
+
+	When a characters 'spots' someone, what does that mean, exactly?
+
+It means that a function of your luck (the random nunmber generators),
+your spotting skills, and the number of eyes you had looking, exceeded
+a function of that units luck, sneakings skills, antimagical spotting skills,
+and fewness of bodies to be spotted).
+
+So you noticed their presence in the province.
+
+Spotting is done when needed during the execution of a turn, during the combat
+phase of each basic cycle (week) and when an Exploration output is generate by
+the EXPLORE order or at the end of a turn (lune).
+
+	If I see 'Hostile: Me' under the description of another	unit, does
+	that mean that they are after me?
+
+Yes.  They are out to get you and you, through the use of
+your many and mickle abilities, discovered this.
+
+	If so, then how did 'Bozos from Oshkosh' know about me?
+
+They spotted you directly or you did something to them that they could trace
+or someone told them about you.
+
+	As far as I know nothing I did could cause me to be discovered.
+
+The two principle causes of Hostile attitudes to specific players are
+(1) pillaging or terrorizing a province controlled by the same faction,
+and (2) the player controlling that unit deciding he does not like you.
+
+	3) If I had done X, Y, or Z, I would be	out of character.
+	This means that, in order to keep 'honest' with my character
+	as I see  him, I am probably going to get killed. If I am,
+	can I start again in  the game, as long as I am far away
+	from where I am now and do something completely different?
+
+A player can indeed reenter the game as a new character.
+You will be placed in a different section of the world and
+start with a different set of resources.
+
+	It would be interesting to start the game by not playing
+	like an idiot and not wasting time and resources.
+
+You may volunteer to change if you honestly feel that you are at too great a
+disadvantage now although I would prefer if you did not since, so far everyone
+has made some mistakes starting up and I do not believe that any single
+character is too far "behind".  Note that a "second generation" character will
+start with a different, and smaller, set of resources since it will not need to
+'expend' as many getting comfortable witht he game.
+
+	Judging from the success I have had with 'Studying,' the
+	chance of success cannot be nearly as high as 10%*(10-level);
+	it has to lower than that my a significant amount. The
+	documentation should be fixed.
+
+Note that the 100%-level*10% upper limit is (1) per month of study, and (2) an
+upper limit.  A variety of factors may make the chance of an arbitrariy unit
+succeeding somewhat less although a player character should have about that
+chance.
+
+For what its worth I have been monitoring all study orders to insure that the
+die rolls are well distributed and that success does indeed occur when it
+should and the numbers have been preety fair.  The nature of a sochastitic
+study system will result in some irregularity but the number of random numbers
+needed should lead to imporvements at nearly the expected rate per annum.
+
+	New units should be treated uniformly.  Some get their
+	names right away, some become '*new units*,' some are called
+	'Human,' and some are named after their number. Certainly
+	the program can be made to do the same thing every turn.
+
+It does, but not all players do.  Some units (demons for example) are
+automatically named.  Other units should be named by the player.  If the player
+fails to supply a name then the automatic naming routines will call the unit
+"*New Unit*".  If the player does not specify a name on the next turn I
+personally name it based on the number of members, skills, and my mood. I
+refuse to take responsibility for someone with the urge to name her units with
+their entity numbers.
+
+	My Box # is oscillating. Sometimes I get stuff for 1025, sometimes
+	for 1026. Do I have two?
+
+Yes.  I find that I assigned you 1025 originally and then 1026 later, so I just
+left both their so as not to lose any messages directed to you.
+
+	Right now everyone in a stack can see a terrorize. Can this be
+	combined?
+
+I shall see about that one.  Maybe, although mixed stacks are, as usual, a
+pain.
+
+I am suprised that you did not express a strong feeling about listing unstacked
+units given your preference for minimal output.
+
+	What can cities and provinces do?
+
+Almost anything which is not unreasonable except WORK.
+
+	0. Hold
+	1. Move          Direction
+	2. Attack       [Direction]
+
+Most places are too sedentary for these commands.
+
+	3. Use            [Skill]      [Target]     [Modifier]
+	4. Take		  Unit
+	5. Drop          [Unit]
+OK.
+	6. Join           Stack
+Nope.
+	8. Study          Skill         [days]
+Sure.
+	9. Work          [Skill]       [Options]
+Not reasonable in most cases.
+	10. Buy           Thing         [From]       Offer      [Number]
+	11. Sell          Thing          [To]        Price      [Number]
+Yes.
+	12. Follow       [Entity]
+Technically yes but usually not reasonable.
+	14. Explore
+Uh, yes.  Kind of dull.
+	15. Persuade      Entity        [Skill]       [Bribe]
+	16. Swear      [Lord-Entity]
+	18. Pay	          Entity        Money      MoneyLeft
+	19. Declare      [Entity]       Opinion
+	20. Recruit     NumberSought    PayOffered
+	21. Form          Armor        [SpeciesHired] [Amount] [NumOrders]
+	23. Pillage       Province     [Severity]
+	23. Tax	          Province     [Severity]
+	24. Execute       Captive
+	25. Terrorize    [Province]    [Severity]       [Mode]
+	26. Wait           [Days]
+Yep.
+	27. Armor	 [New Rating]
+Yes, buts its a little different.  Lowering Armor takes time too and it can
+be expensive!
+	28. Tell           [Entity]    Y/N/Number      [Number]
+Sure.
+
+
+                           Rumors & Notes
+
+The Dark Lady of the South has been reported departing the enviorns of the
+city with her skeletal forces, perhaps to join the Dark Man of the North.
+
+A strange shadow was seen sweeping over the Tyrean Sea last month.
+
+The dread pirate lord Captain Harlock is still said to be sailing the Tyrean
+Sea in his pleasure boat.
+
+Great jubilations in the capitol celibrating the new year with suitable
+festivities.
+
+                         ******************
+                        *  Classified Ads  *
+                         ******************
+
+             All old adds will be eliminate after this issue.
+         Please resubmit any items you wish to continue to appear.
+
+                         ******************
+
+CONTACT SOUGHT --------------------------------------------------------- Magic
+
+The Magicians Guild is looking to make contact with the League of Sorcerers in
+regards to a mutually deneficial agreement.  It would seem our two groups are
+not so different, and there is no reason we can not unit to further the ends of
+both our organizations.  We can be reached through box# 1032
+
+HANDBILL ------------------------------------------------------------ Handbill
+
+The Imperial Dog catchers are confident that they have captured the Dark Lord.
+In a roundup and questioning of over 1000 pug schnausers they have narrowed
+their suspects to ten and feel they will have a confession in the next few
+days and will hang that slimy dog by its paws.
+
+SOLICITATION ------------------------------------------------------------ Magic
+
+The Magician's Guild is looking for new members.  All union benifits available.
+Also looking to hire non-magic users for steady employment in your trade.
+Divided we are victims of the Regime, United we are a power unto ourselvers.
+For more information contact The Magician's Guild box # 1032
+
+SWAP ------------------------------------------------------------ Information
+
+Trader in the Golden City looking for trade information on the southern
+provinces in return for similar information ont he North.  Contact
+Frank Barker, Box #287
+
+SLANDER ------------------------------------------------------------------
+
+The Imperial Child Molestors are on a rampage again.  With the escape of Regis
+Truthwalker the religous factions of the Emporer have resumed the kidnapping
+of children and drugging of the water supply.
+
+DENUNCIATION ----------------------------------------------------------- Magic
+
+	The Magicians Guild is a Farce! The individuals running
+	it are just collecting your dues and using them for
+	their own well being. Also the information you send about
+	your character will be used against you in time.
+
+	Beware Mages, there are unscrupulous people among us
+	who pretend to help us, but who are really trying to
+	harm us.
+
+Service ----------------------------------------------------------------------
+
+Madame Sonja's house of RED LANTERNS is offering a complete range of escorts.
+Whatever your preference she will satisfy your desires.  Contact her through
+[107] in the Golden City.
+
+For Sale  ---------------------------------------------------------- Maps
+
+                      K'lor's Mapmaking
+
+Beautifully detailed maps available for sale.  Useful and decorative.
+Twenty-five silvers per province.  Send 100 silver for catalog.  Also
+interested in buying explorer's reports.  Will pay 10 silvers per
+province for maps and connection listings not yet known to the mapmaker.
+Contact Barlen K'lor Dree [203] in Harn [10].
+
+MAP WANTED -----------------------------------------------------------------
+
+Alaric the Arch seeks a map of regions known.  Contact Alaric the Arch at
+Box # 240 in the Golden City.
+
+EMPLOYEES -------------------------------------------------------- Specialized
+
+YOU NEED 'EM, WE BREED 'EM - Specialized Recruitment Agency.  If you're
+looking for that special someone but can't seem to find the skills you need
+then look no further.  You specify the skill, and number of people you're
+looking for, and let us do the rest.  No more initial training fees, or
+expensince presuade prices; why bother?  Just one low fee and your money back
+if you're not completely satisfied.  What have you got to lose?  Call for a
+free estimate - Box #4000
+
+REWARD --------------------------------------------------------------------
+
+There is now a 10000 silver reward fir the capture of Regis Truthwalker, dead of alive.
+For information contact BUgs B. [1027]
+
+Sports --------------------------------------------------------------- Imperial
+
+The Bookie is now taking bets on the duration of the IMperial Throne.  Just
+pick the month and year you think our dear Emporer is gonna get his keester
+ousted permenantly from his high chair and the pot is yours.  Just 4000 silver
+a guess, winner take all.  Contact Box # 1711
+
+Advertisement -----------------------------------------------------------
+
+    The thieves, hoods, and other villains of the Golden City are
+    concerned about the alarming increase of corpses giving a bad
+    name to the underworld.  Could those responsible as well as
+    others who are interested in the affairs of the Golden City
+    please contact Box #1026 ?  After all, we can all wreak havoc
+    much more efficiently if we wreak havoc together.
+
+To Trade ---------------------------------------------------------  Information
+
+Complete Information on ALL residents of the Golden City available in exchange
+for trade info.  Contact Frank Barker in Box # 1099.
+
+Financial ------------------------------------------------------------ Unaudited
+
+The First Imperial Bank is offering high yield money-market savings accounts
+for those who qualify.  Also, askus about our low interest checking and loan
+programs.  The Empire isn't safe, are you sure your money is?  Contact Box #
+2048.
+
+Custom Construction ----------------------------------------------------- Ships
+
+   Arnald's Arsenal located in Eastport [33].  Fine sailing vessels of
+   all reasonable descriptions built while you wait.  Cash in advance.
+
+Rescue Sought ----------------------------------------------- Damsel In Distress
+
+Pricess Gwynyth op Orange held prisoner against her will in the Tower of
+Silence.  Rescuers will be greatly rewarded.  Apply to the Tower of Silence,
+the Plains of Silence, on the Gulf.
+
+Wanted ----------------------------------------------- Intelligence Officer
+
+     Skills in lore and Scrycraft desireable, others possibly helpful.
+     Steady Employment and responsibility. Contact W. A. Bosch [263]
+
+Ride Wanted ----------------------------------------------------- Golden River
+
+Anatrim [272] is seeking for someone who would take him down the Golden River
+from the Golden City to the sea.
+
+For Hire ------------------------------------------------------------ Ship
+
+To hire one large cargo ship with experienced crew under the command of
+Lord Tyrone Farnsworth available for Transport or Adventure to any location.
+Send offers to Lord Tyrone Farnsworth [279], Eastport.
+
+Bard for Rent ---------------------------------------------------------- Bath
+
+	Want your heroic adventures praised throughout the world?
+	Tell your tale to Vivant (260) the Bard in Bath (14).  No
+	adventure too small!
+
+Information  ------------------------------------------------------- Exchange
+
+Desire to exchange map information with any and all (e-mail players only).
+No charge for what I know - no charge for what you know.  Other information
+also available.  Psyon [163].
+
+Advertisement -----------------------------------------------------------
+
+    The thieves, hoods, and other villains of the Golden City are
+    concerned about the safety of Regis Truthwalker, due to the
+    lack of recent kickbacks.  Perhaps Mr. Truthwalker should
+    consider vacationing in the zoo again where the dangers are
+    no worse than an occasional dragon.
+
+For Hire ------------------------------------------------------------ Ship
+
+One large cargo ship, short of crew, for hire in Eastport [33].  Contact
+Captain Thomas Myrton [157] with best offer.
+
+For Hire --------------------------------------------------- Investigator
+
+        Sir Tilly Hawthorne, Gentleman investigator.
+             No job too small, no fee too high.
+                    Apply to BOX # 9222
+
+HANDBILL --------------------------------------------------------------------
+
+The good people of the Golden City have taken matters into their own hands
+and have ousted the major cause of corruption in the throne.
+
+PUBLIC NOTICE ----------------------------------------------------------------
+
+Emporers rule empires.  Those that rule towns are mere mayors.  Keep
+thee to thine Hamlet, oh Mayor of the Golden City.
+
+HAND BILL --------------------------------------------------------------------
+
+May it be known that the Dark Lord has enemies everywhere for he hasth no soul
+and a face of a dog.  (A pouq schnauzer.)
+
+PUBLIC NOTICE ---------------------------------------------------------- Empire
+
+People interested in the Imperial Succession are invited to speak before
+Regis Truthwalker [207], speaking for the Imperial Throne, in the Golden City
+[1], at a meeting in the Zoo [94] before the Dragon House. R.S.V.P.
+
+PUBLIC NOTICE  --------------------------------------------------------------
+
+        The Dark Lord is reborn.  Chaos rules the land.  The new order
+        is upon you.
+
+PUBLIC NOTICE  ---------------------------------------------------------------
+
+The Empire welcomes an opponent.  We pity the minions of the Dark Lord and
+wonder why he has no public name?  (He is probably afraid his mother will
+find out.)  /signed/  Regis, speaking for the Imperial Throne
+
+Hand Bill ------------------------------------------------------------ Spotting
+
+	It should be noted that the Dark Lord seems to be Roaming
+	the Northern Areas now. The Undead are everywhere!!
+
+
+
+    The following is the set of orders as of Winter, Year 1
+
+___________________________________________________________________________
+
+[] command options surrounded by brackets are optional and may
+	be omitted (replaced by zeros).
+
+---------------------------------------------------------------------------
+			Quick Command Summary
+___________________________________________________________________________
+
+									Days
+0. Hold              							  7
+1. Move          Direction    					       varies
+2. Attack       [Direction]   					       varies
+3. Use            [Skill]      [Target]     [Modifier] 		       varies
+
+4. Take		  Unit							  7
+5. Drop          [Unit]        						  0
+6. Join           Stack							  0
+
+8. Study          Skill         [days]                                 varies
+9. Work          [Skill]       [Options]                                  7
+10. Buy           Thing         [From]       Offer      [Number]          7
+11. Sell          Thing          [To]        Price      [Number]          7
+12. Follow       [Entity]                                                28
+
+14. Explore								  7
+15. Persuade      Entity        [Skill]       [Bribe]	                  7
+16. Swear      [Lord-Entity] 						  0
+
+18. Pay	          Entity        Money      MoneyLeft            	  0
+19. Declare      [Entity]       Opinion 				  0
+20. Recruit     NumberSought    PayOffered                               14
+21. Form          Armor        [SpeciesHired] [Amount] [NumOrders]        0
+
+23. Pillage       Province     [Severity]                                 7
+23. Tax	          Province     [Severity]                                 7
+24. Execute       Captive 						 28
+25. Terrorize    [Province]    [Severity]       [Mode] 			  7
+
+26. Wait           [Days]                                              varies
+27. Armor	 [New Rating]                                          varies
+28. Tell           [Entity]    Y/N/Number      [Number]                   0+
+____________________________________________________________________________
+
+0. Hold
+1. Move          Direction
+2. Attack       [Direction]
+
+The basic movement order.  Directions that you can "reasonably" move are
+listed on the results.  HOLD is a move in direction zero, meaning stay in
+this location.  ATTACK differs from MOVE in that units ordered to ATTACK
+will fight units towards which they feel "Neutral" as well as units which
+they "Hate".  (See order Declare, concept Attitude).
+
+If the unit issuing the movement order is top at the top of its stack it
+will slip quietly out of the stack and then make the move.  This is identical
+to the behavior of deserters.  (See order Drop).
+
+This unit or stack attempts moves in the specified direction.  Each move
+takes from one to four weeks of the one month turn depending on the units
+speed and terrain effects.  The number of days for this particular unit to
+move in a given direction is part of the output from the Explore command
+and the automatic exploration at the end of each month.
+
+Generally movement into or out of cities, castles, towers, and fortresses
+contained in a place takes one week regardless of the unit's speed.  Most
+other moves take
+
+	one week	for 	small ships
+	one week	for 	light cavalry
+	two weeks	for	medium and heavy cavalry
+	two weeks	for	light infantry
+	three weeks	for	medium infantry
+	four weeks 	for 	heavy infantry
+	four weeks	for 	things (ex: trade goods)
+
+(where light, medium, and heavy indicates the unit's armor.
+
+* Moving large armies should take more time, moving very small units
+should take less time, good leaders should permit faster movement of
+large armies.  These rules will be added later in the game as we
+figure out how to provide the player with sufficient information
+about unit speeds *
+
+If you attempt to enter a province which contains hostile units or units
+towards which you are hostile combat will occur.  If you take significant
+losses your attempt to enter the province will fail.
+
+You can fight a given enemy unit only once per month in a given province
+without issuing a non-movement order which causes combat.
+
+Combat strengths of different units vary with terrain depending on their
+combat skill mix and species.
+
+
+3. Use               [Skill]   [Target]    [Modifier]    [Modifier2]	varies
+
+The generic skill usage command.  Skill is the number of the skill being
+used.  The interpretation of the parameters of the USE command depends
+on the skill.  The detailed skill writeups for your skills will include
+explainations of the forms of the USE command that applies to that skill.
+
+Most forms of the use command take one month but some take fewer weeks as
+indicated in the writups.
+
+The use command can result in combat occuring.
+
+* New uses for skills will be added to the game continuously *
+
+
+4. Take              Unit                                                 7 days
+
+Picks up a thing, lying loose in a province (not stacked with any other unit).
+DOES NOT TAKE IT OUT OF A STACK.  If you want to steal something you will have
+use some other command or else make your victim drop the unit in question.
+
+5. Drop              [Unit]        					  0 days
+6. Join              Stack						  0 days
+
+Drop drops a specified unit from your stack; dropping unit 0 means leave your
+own stack.
+
+Join stacks under the named friendly unit.  Takes units stacked under it with
+it.  [Note: issuing a join order towards something in the same stack is
+equivalent to a DROP order followed by the JOIN order.]
+
+
+8. Study             Skill   [days]  			  		varies
+
+Studies the specified skill in an attempt to improve it.  The unit studying
+must have enough funds to cover the costs and must be stacked over any
+materials need, e.g. must be in the same stack as and above one horse per
+member of the unit studying if studying Cavalry.
+
+Change of increasing a skill in one month's studies is at most (100% - ( 10% *
+current skill value ) ).  Thus TEN points is normally the upper limit for a
+skill.
+
+Every three skill levels represents a different order of command of the skill.
+
+For magical crafts level 3 represents the completion of apprenticeship, and
+level 6 or 7 represents the attainment of mastery.
+
+For combat skills levels one through four are Green, Trained, Veteran, and
+Elite. Levels above six are "Heroic."
+
+Studying most skills cost between ten and one hundered silvers per month per
+figure.
+
+The number of days to study the skill can be specified as the second parameter
+to the command.
+
+
+9. Work             [Skill]    [Options]                                  7 days
+
+Uses Skill to earn money directly.  Unless otherwise indicated in your
+skill writeup the Option field indicates the degree of intensity with
+which you are working which will scalre the rewards and the risks.
+
+If Skill is a combat skill higher risk increase both payout and chance
+of injury and loss.
+
+
+10. Buy                Thing   [From]   Offer   [Number]                  7 days
+11. Sell               Thing    [To]    Price   [Number]                  7 days
+
+Offers to buy of sell up to Number (default 1) of the Things to or from the
+individual or provincal market indicated [default is current location's market]
+for the number of silver specified each.
+
+The markets are not efficient, so the prices you hear about will not always
+be the best possible depending on your skills and the other activity in the
+market place.
+
+Prices vary over time and with the gerneral state of the economy inthe
+province.
+
+
+12. Follow            [Entity]                  			  varies
+
+Try to do what Entity does for one order.  Works best when both units have
+the same ultimate lord, are the same type of unit, and start in the same place.
+
+
+14. Explore								  7 days
+
+Explore the current province, providing a detailed printout of the province or
+city containing this unit.  This command was added to permit units passing
+through a province to examine it and get a printout even if they are not going
+to end their turn there.
+
+15. Persuade           Entity    [Skill]    [Bribe]                       7 days
+
+Attempt to sway the named entity to your faction through the use of skills
+and silver.
+
+All non-players characters have a loyalty to their current lord.  The persuade
+command modifies this loyalty.  Those who are very loyal are very hard to sway
+while those with low loyalty are easiest to sway.  In all cases loyal
+individuals can not be "stolen out from under their lords" in one turn but must
+be steadily seduced.  The bribe offered is usually accepted but even very large
+bribes will not sway loyal individuals to your cause immediately.  Disloyal
+slime will change masters at the flash of a silver pence, as many times each
+turn as they get offers.
+
+Non-player characters have varying opinions of different skills and types of
+people which affect how easily they can be swayed.  The skill you emphasize
+will have double its usual value in trying to persuade the unit to your
+faction.
+
+The persuade order can be used to increase the loyalty of your followers
+as well.
+
+Player characters can not be persuaded without their consent.
+
+If the unit issueing the persuade command succeeds in making the target
+switch allegiances, that unit must be able to take the target as a
+follower.  If it already has the maximum number of followers the
+victim becomes a free agent.
+
+
+16. Swear	     [Lord-Entity] 					  0 days
+
+Grants control of this entity, which you must control, to the lord-entity
+or to itself if lord-entity is zero.
+
+If the lord-entity already has the maximum number of followers the unit becomes
+a free agent.
+
+Any units controlled by the unit giving this order are also transfered.
+Similarly any things stacked under this unit are also transfered.
+
+This order is primarily useful to rearrange your control heirarchy.
+
+
+18. Pay		       Entity       Money     MoneyLeft			  0 days
+
+Pays silver to the entity named.  The entity issuing this order must have
+the amount of silver specified.  The recipient of the silver must be in
+the same location.  If the amoutn to be paid is zero it is treated as all
+silver the payer currently has.  The amount payed will be reduced if
+necessary to insure that thay at least "MoneyLeft" silver should be left.
+
+
+19. Declare	       [Entity]     Opinion 				  0 days
+
+Sets your default opinion of everyone (Entity=0) or of a specific entity. The
+opinion of the unit on top of a stack of units controls the stacks behavior.
+
+The current opinions are: 1) Friendly, 2) Neutral, and 3) Hostile.
+
+Your friends can stack with you and generally cooperate efficiently.
+Your enemies will be attacked where ever they are seen.
+
+The opinion of the ultimate lord of a unit (the being at the top of its control
+heirarchy) is usued if the unit has no strong feelings of either friendship or
+hatred for a given other entity.
+
+
+20. Recruit	      NumberSought    PayOffered                         14 days
+
+Offers a total of PayOffered silver in recruiting bonuses for up to
+NumberSought more individuals of the same species and wiuth the same skills to
+join this unit.
+
+
+21. Form 	     Armor  [SpeciesHired]  [Silver]  [WhattoDo]          0 days
+
+Forms a new unit of the specified species with the specified armor.
+
+The new unit has average loyalty, no skills, and one member.
+It is created stacked under the unit issueing the FORM
+order.
+
+Cost is currently between 500 and 600 silver for humans, depending on the
+armor.  The default species is human.
+
+The cost is paid by the creating unit, then the amount of silver given
+is transfered from the creating unit to the new unit to cover any costs
+it may incur following the orders it is given for the inital month.
+
+The third modifier, what to do, tells the system how many of the
+creating units orders immediately following the FORM are really for the
+new unit.
+
+If you do not specify a name for the new unit it will be assigned one
+during the next turn.
+
+Example:  to create two units, 1 unit armor 5 containing 20 men with 200
+odd silver in their pocket and a second unit, armor 9, containing 1 man who
+should study Administration for the month issue the orders:
+
+	FORM 5 0 230 1
+	RECRUIT 5 30
+	FORM 9 0 100 1
+	STUDY 1
+
+The unit issuing these orders still has not specified a FULL TURN action for
+itself for this month.
+
+
+23. Pillage	       Province   [Severity]                              7 days
+
+Extracts money from a province by permitting the specified level of
+damage [from minor, 1, up to severe, 10].  {Being changed from 28 to 7
+days with proprotion adjustments in impact}
+
+
+23. Tax	               Province    [Severity]                             7 days
+
+
+Extracts money from a province by permitting the specified level of
+damage [from minor, 1, up to severe, 10].
+
+
+24. Execute             Captive                                          28 days
+
+Execure a prisonner (a unit which has been captured in a previous
+combat.)
+
+
+25. Terrorize          [Province]   [Severity]                            7 days
+
+
+Increases a province's loyalty by brutal means.
+
+
+26. Wait                  [Day]                                           varies
+
+Delays for the specified number of days, doing nothing.
+
+
+27. Armor	       [New Rating]                                       varies
+
+The command armor indicates the this unit is attempting to adjust its armor
+either up or down.  Any whole number in the range one to nine, inclusive, can
+be specified as the "New Rating" parameter to the armor command.  The effect
+will depend on wether the new rathing is higher (armor is increasing) or lower
+(armor is decreasing).
+
+Adjusting a persons armor down any amount takes a full week to complete.  This
+may cost money or affect combat skills at some time in the future but the
+current mechanism does not include such a penalty.
+
+Armor can be raised.  Doing so can be a slow process.  Armor rating increases
+one level each game week until the desired new rating is achieved.  The unit is
+considered retraining and can do nothing else while the armor is being
+increased.  Each week will cost at least the units full monthly maintenance.
+Only player characters not oweing allegiance to a lord are exempt from this
+charge.  Demon's armor can not be changed.  Changing the armor of undead troops
+is possible but very expensive.
+
+Adjusting a places armor down costs money.
+
+28. Tell            Entity     Y/N/Number      [Number]                   0+
+
+The TELL command is used in the Heroic adventure module and to convey
+information to another character directly within the execution of a turn. For
+player player communication simply sending notes is usually more effecient and
+sending notes containg real world contact information such as name, address,
+and phone numbers is even better.
+
+The second and third parameters of the TELL command will be interpreted
+in context dependant manners.  If a Yes or No question is being answered then
+a 1 indicates YES and a 0 indicates NO.
+
+
+-------
+
+
+
+sc
+--
+
+

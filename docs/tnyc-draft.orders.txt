@@ -1,0 +1,893 @@
+
+N.N.N. Orders 
+
+The list of available orders can be divided into those which take very little
+time to execute (10 minute orders), those which take about 7 days to execute (1
+week orders), and those which take a variable amount of time to complete, (the
+Movement and Armor orders.) 
+
+All orders are collected and issued to your units at the beginning of a game
+month.  Game time is then started and all units begin simultaneously executing
+their orders in the sequence they appear on the pending order list on your turn
+printout and then in the order in which you submitted that units orders.  Every
+unit whose order list starts with a "10 minute order" to execute will execute
+that order, then those units with a second "10 minute order" before their first
+"1 week" or "variable time order" ... 
+                                     
+In those cases where orders which should happen over the same time period can
+not execute simultaneously they are executed in order of the unit's group's
+initiative.  If two units are executing an order of the same duration at the
+same time of month and have the same initiative ties are broken arbitrarily. In
+general you should assume that the worst will happen when writing orders that
+depend on other entities orders having completed. 
+
+				Group Orders
+
+Some orders such as MOVE can only be performed by an entire group of entities
+at once.  To have a group perform such an action the leader of the group must
+issue the order.  All other entities in the group are assumed to be
+participating in the group order and (with the exception of a few fast
+orders all the followers pending orders will be held until the group order
+completes.  If you did not plan on that effect your orders could be confused.
+Note that neither WAIT nore WAITFOR are held up by a group order issued
+by an entities leader. 
+
+
+			 Fast Orders
+			 ---- ------
+
+The following orders are "fast orders" and should be treated as if they
+took a few minutes of game time to execute.   They do not alter the time
+order of any full week orders that this entity is executing but they do
+take place in order relative to the full week orders and to the other fast
+orders of this entity and others.  {For this reason the WAIT 0 order is
+available if you need to set up a complex sequencing of fast orders.  It
+is not recomended that the novice player attempt this as it is prone to
+errors.}
+            
+0> typo 
+
+You have entered an order incorrectly.  If the command you enter is not
+recognized it is logged as a typo order. 
+
+1> take         target  [number] 
+
+Target is the entity number of a THING in the same location as you.  Number is
+an optional argument, a whole number netween zero and the number of members of
+the target entity. The target entity must be owned by you or lying loose on the
+ground.  If number is zero, omited, or at least  the number of members of the
+entity in question that entity is simply picked up.  Otherwise number members
+will be withdrawn from the entity in question and a new entity will be created
+with them. 
+
+2> give         gift    recipient 
+                         
+Gift is the entity number of a THING which you are carrying.  Recipient is an
+optional arguement. If present and greater than zero it is the entity number of
+a PERSON who is to recieve the object you are giving.  This person must not be
+distrustful of you.  If they are NEUTRAL towards you a gift may fail. You
+should arrange to sell them the object for zero silver and to have them buy it
+from you for that price. 
+
+3> join         leader 
+
+Leader is the number of the leader of the group you are trying to join. That
+group's leader must be friendly towards you.  If you are currently a member of
+a group you will first be removed from your current group and will then be
+added into the new group.  If you were the leader of of your old group
+the two groups will merge.
+
+4> leave        [unfriend]
+
+Unfriend is an optional arguement.  If it is absent or zero you will leave your
+current group.  If you were the leader of your group and specify no unfriend or
+a zero you will leave the group and an arbitrary member of your group will
+become the new leader.  If you specify an unfriend instead it is removed from
+your group with extreme prejudice. 
+
+5> swear        [overlord] 
+
+Overlord is an optional arguement.  If it is absent or zero you will break
+fealty with your current lord and become a free agent.   Future SWEAR orders
+will be canceled.  If you are not a player character and are not swearing to an
+entity which has the same player character as its overlord all orders following
+the SWEAR order will be canceled.  The loyalty of this unit is reduced when the
+SWEAR order is issued, it takes time for the units loyalty to a new and
+different overlord return to its previous value.                               
+
+If this unit is under special restrictions (A demon, an Illusion, an official
+Militia unit, etc) it may perform an automatic routine when discharged from
+service with a SWEAR 0.  See the rules for the specific special restrictions
+involved.  
+
+Note that some units can only swear loyalty to certain other types of units.
+These restrictions may also trigger automatic routines when violated.
+
+If the target of a SWEAR order is unable to accept the fealty of this unit
+the SWEAR order is treated as a SWEAR 0 [[ Proposal -- the SWEAR order fails
+]]
+
+6> pay          entity amount [leaving] 
+
+Give the specified amount of silver from your current purse to the entity whose
+number is given as the first arguement.  If the third arguement is present and
+non-zero make sure that this leaves you at least that amount of silver. 
+
+If the AMOUNT to be paid is ZERO then is it ignored and all but the amount
+listed as "leaving" is transfered.     (Thus if both amount and leaving
+are zero or omitted all money will be transfered.)
+ 
+7> declare      entity attitude 
+
+This order changes your attitude towards the specific entity listed as
+specified.  If an attitude of zero is specified then that specific opinion
+should be removed from your special friends and enemies list.  {Thereafter
+your attitude towards that entity will be your current default attitude.} 
+
+If you specifiy ZERO as the entity number in a declaration then your default
+attitude will be changed to the opinion specified.  If both are zero it is an
+error. 
+
+8> standing     order  state
+
+Set or reset a standing order.  These are specific sets of behaviours which are
+NOT expressible by normal orders but which permit your entities to act in the
+manner you require.   The first argument is the number of the order to add or
+remove from this units standing orders.  
+
+The second arguement is a number indicating wether the order should be added
+(1), removed (0).  If any standing order with more possiblilities than just
+being there or not there are created then you might specify a secord arguement
+indicating which of the possible states is was to be set to.  See the section
+on standing orders for more infomation on the choices. 
+                                     
+			In-Between Orders
+                        ---------- ------
+
+These orders take a variable amount of time to execute depending on the
+contexts.  The Wait and Waitfor are fast orders or full week orders depending
+on the amount of time or the date indicated.  The TELL order can have dramatic
+effects on a character when it is used with Heroic Adventures.  It is otherwise
+a fast order.
+                       
+  
+9> wait		DAYS 
+
+The wait order can be used as either a fast order or as a full week order. If
+the number of days to wait is ZERO then it is a fast order and can be
+used to help insure that fast orders are executed in the order which
+are specified. 
+                                  
+Since orders take either one day or some number of weeks to avoid
+unsyncronizing orders if the time waited for is at least one day but not the
+end of a week the next order will none the less not be considered until the end
+of that week. 
+              
+Note:  while this order can be used to is perfectly possible many players have
+managed to mess themselves up dramatically by trying to cut things to tight and
+misunderstanding the way fast orders are sequenced. 
+
+10> waitfor     DAY YEAR 
+
+The waitfor order will take a variable amount of time.  When the specified day
+of the specified year occurs or has occured the order will be completed
+Otherwise it must be canceled. 
+
+Since orders take either one day or some number of weeks to avoid
+unsyncronizing orders if the time waited for is not the end of a week the next
+order will none the less not be considered until the end of that week. 
+                                         
+
+11> tell	entity item1 item2 
+
+Tell the entity specified, which must be in the same location, the other two
+numbers (if non-zero).  By convention 1 is YES and 2 is NO.  This command is
+usually used to communicate with non-player characters and choose a reaction to
+an event or a choice in an adventure. 
+                                                         
+12> zto8  -- placeholder 
+
+13> zto7  -- placeholder 
+
+14> zto6  -- placeholder 
+
+15> zto5  -- placeholder 
+
+16> zto4  -- placeholder 
+                                  
+17> zto3  -- placeholder 
+
+18> zto2  -- placeholder 
+
+19> zto1  -- placeholder 
+             
+			Bookkeeping Order
+                        ----------- -----
+
+20> repeat          numorders numtimes 
+
+The REPEAT order is a bookkeeping order which arranges for the next "numorders"
+commands to be executed "numtimes" times.  Note that the repeat order and all
+the orders being repeated are counted once each when you are entering orders. 
+                                         
+			Full Week Orders
+                        ---- ---- ------
+
+These orders take a full week or in some cases multiple weeks.  [If we go
+with the 1 day basic cycle then these take more than one day normally]
+
+21> move            DIRECTION [ mode [SPECIAL-TARGET                    BO 
+
+If you are a member of a group other than the leader first do a LEAVE 0 to
+leave this group, becoming the leader of a group of 1 entity, yourself, then
+proceed as described below. 
+
+You and the other memebers of your group move in the specified direction. This
+journey will take between one day and four weeks, depending on the terrain, the
+number of entities in your group, their skills, the size of your supply train
+(amount of silver carried,) and the 'mode' or travel. 
+
+The mode parameter permits you to specify if you are moving at other than a
+normal pace by specifying a value other than 0 (NORMAL).  Other options
+include: FORCED MARCH, trading time for injuries, exhaustion, and disorder;
+STEALTHILY, trading speed and spotting to minimize the units that can see your;
+SCOUTING, trading speed and stealth for maximal spotting. 
+
+MOVE is a "Group order". 
+
+22> attack          ENTITY [mode                                         BO 
+
+This order forces combat between your stack and the group containing the
+specified entity if your group can spot its group.  The optional mode parameter
+specified what type of combat is being attempted. 
+
+This attack is resolved using the same code as the normal end of week automatic
+combat phase but takes place during the week.  Thus a given pair of groups can
+fight at most 12 times per week. 
+
+Note that it is not possible to attack some lone individuals and lone units so
+suddenly and so well as to kill them in the same turn as they were first
+attack/captured.  This is a deliberate design restriction and if you figure out
+how to bypass it report it as you have found a valuable bug and its better that
+you get the bonus than that the person you killed gets both resurected and the
+bonus. 
+      
+ATTACK is a "Group order". 
+      
+23> use             SKILL [ OPTION1  OPTION2                  *          BO? 
+                                         
+This is the catchall skill use order.  It normally takes one week.  It may be a
+group order and is usually blocked.  Individual skill descriptions will
+indicate whether a skill is blocking, not blocked, or takes other than one
+week. 
+
+When casting spells OPTION1 indicates which spell is being used and must be on
+a level less than or equal to that of the casters skill level with that college
+of magic.  OPTION2 is normally the entity which is the target of the spell in
+question. 
+
+Most individual skill descriptions that have several options also restict the
+use of the second option to characters with the skill at leave two of higher
+and so on just as spells go. 
+
+24> study           SKILL [ MASTER  PAY-FEE                  * 
+
+Studying is a method to learn a craft from a master or to (very very gradually)
+experiement and train yourself in its mastery.  The manditory parameter for the
+study command is the "skill" being studied.  You can also specify a MASTER
+under whom you wish to study and the largest fee you are willing to pay your
+master PER WEEK OF STUDY. If the master has a high level of mastery of the
+skill than you do you will learn the skill at a faster pace than otherwise. 
+
+Studying without a master is extremely slow.  Even the first level of a skill
+will take many weeks and much silver to acquire. 
+                                           
+The unit studying must have access to enough funds to cover the costs and must
+be in the same group with any materials need, e.g. must be in the same group as
+one horse per member of the unit studying if studying Cavalry. Ideally the unit
+should be carrying any materials it will need.  If the material are not in the
+possesion of a member of the same group which is in the same faction or allied
+with you the STUDY will fail. 
+
+If another member of the group you are in is carrying the materials the study
+order may or may not fail, arbitrarily. 
+
+Funds can be drawn from a group treasury or from the province if your faction
+controls it but not suppplies. 
+                                                          
+Every three skill levels represents a different order of command of the skill. 
+
+For magical crafts level 3 represents the completion of apprenticeship, and
+level 6 or 7 represents the attainment of mastery. 
+
+For combat skills levels one through three are Trained, Veteran, and Elite.
+Levels above six are "Heroic." 
+
+Studying most skills cost between ten and one hundered silvers per month per
+figure in the unit plus whatever tuition was agreed with the the master. 
+                                
+You will only learn from a master if you can trust enough to concentrate on
+your work, thus you must be at least Neutral towards your master and they must
+be at least Neutral towards you. 
+
+Studying the first few levels of a skill is fairly fast if you have a
+reasonable master.  As the level being studied increases the speed of learning
+drops steadily and without a master progress above level three has reach the
+minimum possible.   With a master several levels about you in this skill you
+can hope to continue to progress one level per year in many skills but using
+the skill successfully against reasonable resistance is normally a more
+effective to improve your mastery.  (For example it is at least four times
+better to use combat skills against a roughly equal oppponent than a force only
+half as good as yours.) 
+                                  
+Study is not a group order but can be blocked. 
+               
+25> train           SKILL STUDENTS MIN-FEE 
+
+Training is an activity that a master can perform.  You must specify the skill
+you are prepared to train students in, the maximum number of students you are
+willing to train, and the minimum fee for each week of training you expect from
+each student.  If you specify a zero for the number of students you are willing
+to train then you will accept as many students as present themselves.  If you
+specify a minimum fee of zero then you will accept whatever they offer. 
+                                                                  
+You will only accept students you can trust, thus you must be at least Neutral
+towards any student and they must be at least Neutral towards you. 
+
+Train is not a group order but can be blocked. 
+
+26> work            AT-SKILL FOR-ENTITY                       * 
+
+You work at a skill to try and earn some money to cover your living expenses. A
+few skills such as Entertainment, Gaming, and combat skills can earn more
+money.  Some skills such as combat and Gaming run the risk of net losses and
+injuries.  Note that military units usually resent an order to go and risk
+their lives in the arena just to save their overlord the cost of feeding them. 
+
+Work is not a group order but can be blocked. 
+
+27> suppress      [ monster 
+
+This group is specially detailed to attack bandits or monsters whenever
+they may threaten the safety of the population of the groups current location.
+If no monster number is present or if it is zero then general suppression
+of banditry in the province takes place.
+
+To eliminate a monster or small bandit forces a small unit of skilled
+individuals should be employed (i.e. call in a Hero) but a large military force
+can suppress the ill effects of the presence of such opposing forces. 
+         
+If you are suppressing banditry in this province you will also provide
+assistance to any individual or stack towards which you are at least Neutral
+when that group is being mugged, robbed, or otherwise criminally assaulted. 
+Suppressing bandits or searching for a monster to attack also implies that you
+are more spread out throughout the province and that you are more likely to
+spot and to be spotted. 
+
+Occupying a province has some of the same effects as suppression but is not as
+effective.  It is not possible to "suppress" in a province which is hostile to 
+your group and your unit must not be attacked by another force and suffer a
+significant combat result or the suppression will fail. 
+                                           
+"Suppress" is a group order.                       
+                                    
+28> buy             THING FROM-ENTITY FOR-SILVER 
+                                   
+You offers to buy one of "thing" from the individual or provincal market
+indicated for the number of silver specified each. If the "From-Entity" is zero
+the market in your current location is used.  "Thing" may be the number of a
+type of entity (such as TREE) or it may be the number of a specific entity. 
+
+If buying from a market you should remember that the markets are not efficient,
+so the prices you hear about will not always be the best possible depending on
+your skills and the other activity in the market place. Prices vary over time
+and with the general state of the economy in the province and the region
+containing the province. The actual price will vary some depending on your
+bargaining ability (reflected by your trading skill.)  To simplify your record
+keeping this is implemented by automatically "rebating" part of the price paid
+after the transaction is completed. The actual price will also be increased by
+the excise tax charged by the overlord of this province.  To simplify you
+record keeping this is implemented by automatically "surcharging" the list
+price of the good purchased. 
+                                                                    
+If buying something from an individual that thing must be being "carried" by
+the individual listed as the "From-Entity". The number of the "Thing" being
+sold should match that of the one being bought exactly. 
+                                     
+Note that when buying something from another character you should be sure that
+the prices you are specifying differ by at least the excise tax as a percentage
+of the larger price.  Any extra difference will be split based on the relative
+skills at bargaining. 
+     
+Selling does not block but may be blocked. 
+                 
+29> sell            THING TO-ENTITY FOR-SILVER 
+                                                    
+You offers to sell one "thing" to the individual or provincal market indicated
+for the number of silver specified each. If the "To-Entity" is zero the market
+in your current location is used.  "Thing" may be the number of a type of
+entity (such as TREE) or it may be the number of a specific entity. 
+
+If selling to a market you should remember that the markets are not efficient,
+so the prices you hear about will not always be the best possible depending on
+your skills and the other activity in the market place. Prices vary over time
+and with the general state of the economy in the province and the region
+containing the province. The actual price will vary some depending on your
+bargaining ability (reflected by your trading skill.)  To simplify your record
+keeping this is implemented by an automatic bonus paid after the transaction is
+completed. 
+                                                                     
+If selling something to an individual that thing must be being "carried" by
+you.  The specific "Thing" should be listed on both the buy and sell orders and
+the numbers must match exactly. 
+
+The actual price will also be reduced by the excise tax charged by the overlord
+of this province.  To simplify you record keeping this is implemented by
+automatically "surcharging" the list price of the good purchased. 
+                                     
+Note that when selling something to another character you should be sure that
+the prices you are specifying differ by at least the excise tax as a percentage
+of the larger price.  Any extra difference will be split based on the relative
+skills at bargaining. 
+
+Selling does not block but may be blocked. 
+        
+30> taxrate         rate   excise 
+
+This sets the default tax rates for this province to the specified values. 
+
+The rate is the tax rate charged peasants as a percentage of their holdings on
+an annual basis.  Rates should fall between 0 and 9.  This is equivalent to the
+province executing the order "PILLAGE 0 rate" each month. Moneys are
+automatically extracted from the peasants in the province each turn and placed
+in the provincial treasury. 
+
+The excise number is a percentage charged on all transactions in this province.
+It should fall between 0 and 9. 
+                                 
+Note: Setting rate or excise greater than 9 may work but can have drastic
+consequences.  Experiment at the peril of your faction. 
+
+This is not a group order and can not be blocked. 
+                                    
+31> advertise       SKILL PAY 
+
+This order is intended to be used by a player to advertise for employment
+automatically.  The first arguement is the skill in which you are advertising
+and the second is the monthly fee you require as "maintenance".  Your actual
+maintenance costs are deducted from your purse and are not related to your
+current "salary".   If you are hired by an explicit HIRE order then you are
+implicitly sworn to the entity hiring you.  
+
+[[ I am unsure wether or not this order should actually be implemented.
+It seems logically necessary but I am not sure what terms for player 
+employed by player really should be.  Also do we want to allow people to 
+have their henchmen hire out for work?  I suspect the answer to the last
+is no and to the first is up to them.  NPC employers requires special code to 
+handle.  All together a messy situation.  So initally this order will mostly 
+place an automatic add in the T'NYC times ala the NPC automatic ads.
+
+There should be some implicit restrictions applied when hired to work for
+another PC. Like you have to be loyal and can't attack for some number of
+turns.   Just what we need will not be revealed until we have been playtesting
+this version for a while.]] 
+
+32> hire            SPECIES PAY SKILL 
+                                                              
+The usual form of this order is used to create a new entity of one figure of
+the SPECIES specified in the first arguement.  The form will pay no more than
+the second argument to hire this individual.  (If the second arguement is zero
+then you will spend as much money as necessary to hire them, in your opinion.)
+The new unit will be a member of the same group as the entity issuing the hire
+order. The entity issuing the order will become the lord of the new unit and
+must be able to accept this feudal obligation. If the third arguement is
+non-zero the individual hired will have the specified skill at some level,
+usually low. 
+
+The cost of this order is at least one thousand silvers plus one years
+maintenance for the species in question.   It costs more to form units in some
+provinces.  (For example in a very rich province even the underemployed may be
+living well and will require a high fee to sign on.) In a very poor province it
+is ahrder to find an applicant who is trustworthy and competant. 
+
+You can only hire a member a species which is present in this place. 
+                        
+A major component of the cost of the hire order is the cost of the telepathy
+gem which permits a non-wizard to remain in contact with its lord. Telepathic
+races ought to cost less to hire but in their arrogance they usually cost more
+anyway. 
+       
+If the entity being hired is newly created and the entity forming the unit has
+previously submitted a name or names for future being being hired in the
+"Names" section of a turn form that name will be used.   If no name is set and
+the name generator is able to handle this species then a name will be
+generated.  If no name can be generated either then a placeholder name will be
+assigned which should be set during the next set of orders or the hireling will
+lose loyalty until one is. (This is the only time that an hireling loses
+loyalty for its name not being changed rather than for its name being changed. 
+                                               
+If you plan to add members with the recruit order you should create the unit
+with the formunit order or acquire a free feudal company rather than using an
+individual hired with the "hire" order as the nucleus of a unit. 
+
+When the mercenary or advertising modules are implemented then the first
+arguement will be able to be an entity number of the specific individual or
+group being hired. See the rules section on mercenaries when completed for more
+information on mercenaries.  See the advertise command when written for more
+infomation on advertising. 
+
+The hire order is not a group order but can be blocked. 
+                                                              
+33> formunit        SPECIES PAY NUMBER 
+                                                              
+This order is used to create a new unit of up to NUMBER figures of the SPECIES
+specified in the first arguement.  The form will pay no more than the second
+argument to hire these individuals.  (If the second arguement is zero then you
+will spend as much money as necessary to hire them, in your opinion. If the
+third arguement is zero you will hire as many as you can afford, in your
+opinion.) The new unit will be a member of the same group as the entity issuing
+the formunit order.  The entity issuing the order will become the lord of the
+new unit and must be able to accept this feudal obligation. 
+
+The cost of this order is at least one thousand silvers plus two months
+maintenance for the species in question.   It costs more to form units in some
+provinces.  (For example in a very rich province even the underemployed may be
+living well and will require a high fee to sign on.  Similarly the thugs
+require a higher fee to shanghai people for you.)  In a very poor province
+corruption is much more common. Etc. 
+
+You can only form a unit of a species which is present in this place. 
+                        
+A major component of the cost of the formunit order is the cost of the
+telepathy gem which permits a non-wizard to remain in contact with its lord.
+Telepathic races ought to cost less to hire but in their arrogance they usually
+cost more anyway. 
+                                                               
+If the entity forming the unit has previously submitted a name or names for
+future units being formed in the "Names" section of a turn form this name will
+be used.   If no name is set and the name generator is able to handle this
+species then a name will be generated.  If no name can be generated either then
+a placeholder name will be assigned which should be set during the next set of
+orders or the unit will lose loyalty until one is. (This is the only time that
+a unit loses loyalty for its name not being changed rather than for its name
+being changed. 
+
+The formunit order is not a group order but can be blocked. 
+                                                              
+34> recruit         MEN PAY 
+
+The recuit command attempts to add up to MEN members (as many as possible if
+the first arguement is zero) to this unit so long as it does nto cost more than
+PAY silvers (no specific limit if the second arguement is zero.) 
+
+A unit whose status is "mercenary" may issue its own recruit orders but will
+not recruit members on the command of its employer. 
+
+Although new members hired are as close to the units skill mix as possible
+there is often some lose of effective skill level in the unit as the cadre's
+efforts are diverted to command rather than skill use. 
+
+The cost of recruits is at least three months wages.  If you plan to add
+members with the recruit order you should create the unit with the formunit
+order or hire a free feudal company rather than using an individual acquired
+with the "hire" order as the nucleus of a unit. 
+    
+35> pillage         ENTITY RATE                                          BO 
+                                    
+Pillaging attempts to extract cash from the group whose number is specified
+under threat of force of arms. If the number of a thing carried by an entity is
+given then this is, in effect, a robbery. If the entity number is zero the
+current location is assumed to be the victim.  The rate is a number between 1
+and 9 and indicates the risk of injury, death, and dishonor you are taking (or
+ordering your troops to take.)  If the rate is omitted a very low risk is
+assumed. 
+
+Units in the location where the pillaging is taking place will become aware of
+it.  Units who have declared themselves to be garrison troops or which are
+actively policing the province will consider engaging your stack in combat. 
+                                                                           
+The cash yield from pillaging depends on the amount of available cash (silver)
+and salable goods (economic infrastructure and prosperity indicies,) your
+troops loyalty (willingness to turn in things they pick up,) the size of the
+province relative to the number of troops pillaging, their intimidation factor,
+and any combat results that may occur. 
+
+If your pillaging activity is successful your troops loyalty will improve. If
+it is uncuccessful their loyalty may drop.  Injuries may result. 
+                              
+PILLAGE is a "Group order". 
+      
+36> terrorize       ENTITY RATE		                                 BO 
+                                    
+Terrorization attempts to sway the loyalty of the group or location whose
+number is specified under threat of force of arms.  If the entity number is
+zero the current location is assumed to be the victim.  The rate is a number
+between 1 and 9 and indicates the risk of injury, death, and dishonor you are
+taking (or ordering your troops to take.)  If the rate is omitted a very low
+risk is assumed. .  Injuries may result.  Units in the location where the
+terrorization is taking place will become aware of it. Units who have declared
+themselves to be garrison troops or which are actively policing the province
+will consider engaging your stack in combat.   Success depends on such factors
+as the relative strength of your combat forces in the province relative to the
+number of peasants being terrorized, the results of any combats that may occur,
+the damages done to users in this area. 
+
+TERRORIZE is a "Group order". 
+
+37> persuade        ENTITY SKILL BRIBE                        * 
+
+Attempt to sway the named entity to your faction through the use of skills and
+silver. 
+
+All non-players characters have a loyalty to their current lord.   The persuade
+command modifies this loyalty.  Those who are very loyal are very hard to sway
+while those with low loyalty are easiest to sway.  In all cases loyal
+individuals can not be "stolen out from under their lords" in one turn but must
+be steadily seduced.  The bribe offered is usually accepted but even very large
+bribes will not sway loyal individuals to your cause immediately.  Disloyal
+slime will change masters at the flash of a silver pence, as many times each
+turn as they get offers. 
+
+Non-player characters have varying opinions of different skills and types of
+people which affect how easily they can be swayed.  The skill you emphasize
+will have double its usual value in trying to persuade the unit to your
+faction.  High values in interpersonal relations skills such as INTRIGUE,
+COURTLINESS, and others can be used to discover what skills do or do not
+impress a given individual. 
+
+The persuade order can be used to increase the loyalty of your followers as
+well. 
+
+Player characters can not be persuaded without their consent. 
+
+If the unit issueing the persuade command succeeds in making the target switch
+allegiances, that unit must be able to take the target as a follower.  If it
+already has the maximum number of followers the victim becomes a free agent. 
+
+A unit is most easily persuaded by its immediate overlord, then by its other
+overlords, then by other members of its faction, and then by non-members of its
+faction.  All persuasion from a member of the units faction acts in concert to
+increase the units loyalty.  All persuasion from non-members of the units
+faction acts in concert to decrease the units loyalty. 
+
+This order can be blocked but is not a group order. 
+
+38> execute         entity 
+
+Convert a prisoner into a corpse.  The entity to be executed must have been a
+prisonner at the beginning of the turn or the order will block until the next
+turn to insure that there is time to negotiate a ransom. 
+    
+This order can be blocked but is not a group order. 
+  
+39> occupy	    rate   excise                                        BO 
+
+Enforce your faction's will on this province by military occupation.  To
+successfully occupy a province you must have undisputed military control of the
+province and not suffer combat losses.  The occupying group will collect some
+fraction of the province's potential income based on your degree of control of
+the province in question.  The rate and excise parameter are interpreted as
+they would be for a taxrate command. 
+
+A plausible occupying force is 7% of the population of the province in
+question. An armed, loyal, or unusual population may well require more as would
+attempt to achieve complete miliary control.  Persuasion is MUCH more effective
+at swaying the basic loyalty of the province. 
+
+"Occupy" is a group order. 
+
+40> explore         [ option                                             BO 
+
+Be default an explore order with no options performs a detailed examination of
+your current location. (All entities do an implcit explore at the end of each
+turn.)  An explore order may make you aware of a potential adventure. 
+
+If the option number is the adventure number for an adventure in this location
+which you have become aware of previously and the adventure is still
+unfulfilled then you will encounter the adventure. (see third paragraph below.)
+                                                                               
+If the option number is an entity number for a place in your current location
+then you will explore that place in more detail.  This may result in the
+initiation of an adventure (see second paragraph below.) 
+                                                                               
+If you are seeking adventures then the skill number should be non-zero and the
+same as the number of some skill you know.  You may encounter an adventure in
+this province (which adventure you encounter may vary with the skill.) 
+
+If you encounter an adventure which requires a choice on your part future
+orders may be blocked and may block all future orders until the next turn so
+that you have a chance to resolve the adventure first.  For this reason it is
+recomended that you only write Explore orders with an option so that they
+execute during the last week of a month. 
+
+EXPLORE is a "Group order". 
+
+41> rule 	location attributes  
+
+This order issued by the ruler of a province indicates that the ruler is
+holding court, handing down judgements, checking up on the management of the
+province, and in general making him or herself visible doing rulerlike things.
+
+This skill can help improve the loyalty as well.
+ 
+If a location of zero is specified the province in which the ruler is currently
+located is the object of the order.
+
+[Attributes can specify something but we haven;t decided what.  Certainly
+the type of rule (light, just, heavy handed) is one possibility as is
+specifying certain civic improvements that can be taken or done without
+special skills eg. building roads or castles (without an engineer) or
+cooperating with an engineer of another faction.]
+                           
+42> raise         skill
+
+The raise order allows the ruler of a province to raise a feudal levy as a
+military unit from the province's smallholders, lesser knights, and free
+yeomanry. The skill should be a combat skill.  The type of unit raised depends
+on the skills specified.
+                                                
+The province must be loyal and the ruler must be present in the location from
+which the troops are being raise.  The unit produced bears a special
+relationship to the province from which is it raised and should not be kept in
+the field for more than ten weeks out of the year or during planting or harvest
+seasons.  Raising such a unit reduces the provinces intrinsic defenses and
+loyalty until the unit returns to the province and is released.
+
+[[ After 12 weeks the unit should charge higher maintenance costs and come
+planting/harvest time it should march home.  May not be worth implementing
+but does support the concept of farmers displaced into the military well.
+This may also affect the source province's loyalty and productivity. ]]
+
+43> release      entity
+
+Issuing the release order for an unit of provincial militia created in this
+province releases the troops to return to their previous duties and restores
+the loyalty and defenses stripped from a province by raising this unit there in
+the first place. 
+                                                                    
+If the entity number is zero or omitted the unit issuing the order is released.
+
+The entity number must be under your command, have no followers, be stacked 
+with you, be a member of your faction, and be located in the province where
+it was raised.
+
+If used in the wrong province it may fail.  Do not rely on either success or
+failure in this case.
+
+If used on another type of unit that unit and all troops it controls, directly
+or indirectly, leave your faction. 
+
+[[ Feudal levies in this subordinate chain of command being released should
+attempt to return to their homes and rejoin their families. ]]
+
+44> produce       commodity
+
+This order issued by a popular ruler or military unit occupying a province
+forces it to produce the commodity listed in preference to the normal operation
+of the provincial economy. The commodity produced must be one normally
+available and the prerequisites should be present.  Productions will not
+necessarily take less time than normal. This will cost loyalty, and economic
+and political stability. 
+
+The commodity is not "seized" automatically this turn but may be taken next turn
+in a normal pillage order. 
+
+"Produce" is a "group order."
+
+45> besiege     target
+
+If target is a place within the current province lay seige to it.  If it is
+a direction leading to an adjacent place located within this province lay
+seige to it.  If the connection is a water route blockade it instead.  
+The unit laying the seige must be able to move over the route in question.
+The seige or blocade prevents the normal flow of persons, units, and goods
+from this province in that direction ti that place.  This will interfere with
+the normal agricultural support of cities and castles, for example, forcing
+them to consume stored food, and ultimately starving them into submission.
+
+It does not prevent entities from leaving the place in question to escape or
+sally against the besieging forces although the besiegers may prevent such
+movement by attacking and causing an adverse combat result. 
+
+46> Hide      [days]
+
+Hide in your current location for the specied number of days.  Hiding reduces
+the chance of being spotted and of spotting significantly.  The efficiency
+of hiding depends on the amountof cover available in the province, for example
+a small, flat plain is not a good place to hide.
+
+47> patrol   [armed]  [unarmed]
+
+Patrol the borders of the province looking for intruders.  If you spot a
+group entering this province towards which you attitude would be Neutral
+or No Opinion check the number of figures and see if they are armed.  If
+they are armed and the number of figures exceeds the first parameter of
+the patrol order attack them.   If the second parameter is not present treat
+unarmed groups similarly.  If the second parameter is present attack unarmed
+groups of more than that many figures.
+                              
+Note that units must still spot the group entering the province and may
+miscount the number of figures.
+
+"Patrol" is a group orders.
+
+48> rescue [prisonner]
+
+Attempt a resuce using any and all skills of a prisonner in the current
+location.  
+
+"Rescue" is a blocking.
+
+49> fwo5 -- reserved for potential future full week order
+
+50> fwo4 -- reserved for potential future full week order
+
+51> fwo3 -- reserved for potential future full week order
+
+52> fwo2 -- reserved for potential future full week order
+
+53> fwo1 -- reserved for potential future full week order
+
+54> load            [entity] 
+
+If a ship issues this order then it permits the specified entity to load during
+this week.  If not entity number is listed then any entity towards which you
+feel Friendly or better can Load.  You must issue an load order if you are in a
+water province for another entity to load.  In a port any entity with which you
+are allied or which is a member of your faction can board. 
+
+This order can be "blocked" but is not a group order. 
+
+55> board           direction ship 
+
+If the specified direction is zero then attempt to board the specified ship in
+the current province.  If the specified direction is not zero then it must lead
+directly to a water province in which the specified ship is waiting.  In this
+later case the ship must be executing the LOAD order which permits you to
+board. 
+      
+This order is a group order. 
+  
+56> disembark       [direction] 
+
+If the direction is absent or zero and the ship you are travelling on is in
+port then you will leave the ship and enter the port itself. 
+
+If you are in a water province and the direction is specified and a land
+province lies in that direction and the ship you are travelling on remains in
+this province for a week then you will leave the ship and move onto the land. 
+
+This order is a group order. 
+  
+57> unload          entity 
+                    
+You must be a ship in port.  The specified entity (or group) is involuntarily
+unload into the port province (assuming it isn't kick back on board by the
+guards.)   If the entity number is zero all entities will be unloaded.
+
+This order is a group order. 
+
+58> shp1	-- reserved for possible future ship order
+
+59> armor	    ARMOR 
+
+Begin training to work in a higher armor class.  This command is special in
+that it takes one week per armor class difference between your current armor
+class and the desired armor class.  Each week of this training costs UP TO
+thrice the units maintenance or 1000 silver whichever is worse for the extra
+"training work".  Changing a units armor class is not well though of by the
+unit in question and may hurt loyalty severely if the change is dramatic
+enough.  A player character can change armor class at will without cost. 
+
+This order can be blocked but is not a group order. 
+  
+60> follow          ENTITY 
+ 
+As long as you can keep the group containing the named entity "spotted" you
+will execute the same set of move orders they seem to be executing.  
+
+[[ If the embark on a ship you should probably also try and embark there too.
+Mostly that won't work or will prove embarising so I am will to be talked out 
+of that. ]]
+
+"Follow" is a group order.

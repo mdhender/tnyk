@@ -1,0 +1,82 @@
+Some supplimentary notes on information not covered in the Rules.Txt.
+
+			 To contact a Player
+
+Send a message to a special box number or to an entity number c/o the
+gamesmaster.  The message will be forwarded to the first player overlord
+of the entity in question with that player's next turn.  Unfortunately
+this means that the player in question  may not get your message until the
+following turn and you will not get the reply for yet another turn.
+While the games master reserves the right to expedite messages when convient,
+you should seriously consider adding explicit contact information to you
+message so that you can reach each other by e-mail, U.S.Mail, and/or telephone
+to expedite negotiations.                                             
+                         
+                              Press values
+
+Any player who submits material signed with an entities name [and number] will
+receive a small cash payment of up to 1000 silvers per player to entity of that
+player which submitted the best item. 
+
+
+                          Turn format 
+
+Several players are having trouble submitting turns in the correct format:
+
+	Player ###
+	entity ###, ENTITY-NAME
+	orders: ##
+	ORDER1 ARG1 ARG2 ...
+	ORDER2 ...
+	...
+	entity ###, ENTITY2-NAME
+	orders: #
+	ORDERS1 ARG1 ...
+	...
+	Names:
+	#### NAME-FOR-UNIT-FORMED-BY-THIS-ENTITY
+
+where the # indicate numbers, ENTITY-NAME et al represent the entity names or
+the single character X meaning no change in entity name, and ORDERS and ARG
+indicate the textual name of the order being issued and the numerical
+arguements to that order. (NAME-FOR-UNIT-FORMED-BY-THIS-ENTITY repesents a name
+that will be assigned to the next entity formed by the entity whose number
+preceeds the name. For example: 
+
+	Player 1992
+	Entity 1992, X
+	Orders: 5
+	cancel
+	study 14 30
+	work 14 9
+	work 14 9
+	wait 14
+	Entity 1996, The Kings Archers
+	Orders: 0
+	Entity 1997, The Royal Huntsmen
+	Orders: 2
+	drop 0
+	join 1324
+	Entity 1998, Zorn the Imponderable
+	Orders: 4
+	Form  1 20 500 2
+	study 13 28
+	move 16
+	Study 10 30
+	Names:
+	1998 Sons of Zorn      
+
+The case of orders and the key words should not matter as long as it is
+consistantly upper case, lower case, or proper Capitialization.  Case in names
+is preserved exactly as received and different cases for a name is treated as a
+change of name. 
+
+Note that Orders must be immediately followed by a colon, and that cancel
+counts towards the count of orders.
+
+
+A common error when someone reads the orders discussed above is to submit them
+indented.  The parser checks for certain key works starting in column one and
+with either proper capitialization or all uppercase or all lowercase. 
+
+Start all lines in column one to insuer your orders will not be missed.

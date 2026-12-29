@@ -1,0 +1,29 @@
+N.N.N.		Lore Sheets
+      
+
+The standard levels of lore sheet are 0 through 10.  
+
+The level zero lore sheet should include basic physical description and
+a typical quote for the entity in question so that someone spotting it will
+get some idea what they have seen.
+
+
+The level one lore sheet should include first impression information and
+some hits of skills or rumors.  
+
+Higher level lore sheets should include more information of skills, history,
+philosphy, and rumors of increasing reliablility about entities.
+
+
+A level 0 lore sheet will be provide when an entity if first well examined,
+if spotted normally.
+
+[A level 1 lore sheet might come with an explicit exploration? but certainly]
+A level one lore sheet will be produce if you are in a major city or the
+same province and use lore on the entity in question.
+
+Higher level lore is progressively harder to get.  Places "should" have
+several lore sheets describing unusual attributes of the province.
+
+[The economic modeling should generate some level of lore for a province
+with indications of the economic use of the province.]

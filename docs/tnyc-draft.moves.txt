@@ -1,0 +1,34 @@
+N.N.N.N. The Move command
+
+In addition to the direction in which to MOVE one can specify that the unit is
+moving in a special manner.  The options currently implemented are:
+
+0>  Normal
+
+Normal movement.  The group moves at the speed of the slowest unit in the stack
+in the direction specified if a connection to another province lies in that
+direction. The units in the group will keep a casual watch out for other
+entities in this province. If the unit spots an enemy at the end of a weeks
+move it will be attacked. If the unit is spotted by an enemy and attacked it
+will defend.
+
+1> Searching
+
+The stack sacrifices some speed to insure that all units that can be spotted
+while travelling are noticed.  The stack is more visible while searching.
+
+2> Hiding
+
+The stack sacrifices both speed and ability to spot to move as covertly
+as possible.  The chance of other groups spotting your group is reduced.
+If this move would normally recieve a speed bonus from the presence of 
+roads (whichever version of Road movement is used) this mode of travel 
+negates that as well.
+
+3> Fast
+
+The group is moving at its fastest pace.  Animals are worked until they
+can not keep up and infantry moves at forced march pace.  The group sacrifices
+spotting ability and concealment as well as accepting some injuries to travel
+at a higher pace.
+

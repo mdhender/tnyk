@@ -1,0 +1,169 @@
+N.N.N.  Attitudes 
+
+There are nine distinct attitudes or levels of feeling which an entity can 
+have towards another entity or faction.  Within each of these is represented
+as ten consequtive integers to permit you to prioritize actions 
+if you are faced with a choice of partners.  (Combat is the most common
+example, you will attack the group which you hate most first since you might be
+too badly wounded after one battle to attack a second target.) 
+
+10-19) Unswearving Allegiance 
+
+United by a strong link such as a dynastic marriage tie.  This is the same as
+Allied, below, except that it can not be set or changed by a DECLARE order. 
+
+20-29) Allied 
+
+You are cooperating with this entity so closely that it can be considered
+almost part of your faction.  This entity can swear allegiance to you whenever
+it wishs.  If in a group with some of your units it can draw funds from the
+common treasury for its monthly salary and to cover the costs of orders it
+issues.  Only the PAY order is exempted from this drawing right. You will never
+voluntarily attack such an entity unless attacked first.  In all other respects
+treat the unit as friendly, described below. 
+
+Note that while you can draw on the leader of your group for funds if the group
+treasury is empty you cannot draw on the provincial treasury for funds unless
+(a) your faction controls the province, or (b) the group leader (or the
+leader's faction) is allied with you and the group leader's faction controls
+the province. 
+
+30-39) Friendly 
+                                                                          
+This entity is working with you in some enterprise. It is permitted to join a
+group you lead (but can not draw on your funds while in such a group.) Neither
+can it voluntarily SWEAR allegiance to you. It can GIVE you things. Such an
+entity will never be attacked by your forces individually except though an
+explicit order specifing that entity number or as part of an attack on a group
+in which it is a member. 
+
+40-49) Neutral 
+                                  
+Neutral is the assumed default state for independant entities in the game.  Ye
+shall not attack neither shall ye cooperate except at arms length.  If you feel
+neutral towards an entity you will not permit it to join a group you lead, nor
+swear allegiance to you.  It will not be automatically attacked in combat when
+spotted but may as the result of actions or a variety of orders.  The attitude
+will change if the entitiy is observed doing something which the program
+considers significantly unpleasant to you. 
+                                           
+50) No Opinion 
+
+No Opinion is the assumed default state for most entities in the game. It is
+the same as NEUTRAL except that the attitudes of your overlord or faction are
+check as described below first.  If an attitude other than "No Opinion" is
+found there then you will behave in accord with that attitude. 
+      
+51-69) Distrustful 
+      
+An entity you distrust will not be able to join or swear allegiance to you. Its
+actions are view in a bad light.  If you are engaging in combat with such an
+entity it will not be permitted to automatically ransom itself. Duels with such
+entities must be to at least first blood.  Goods can not be exchanged directly
+with such an entity.  It can not give you things or money. A third party must
+be involved in all such transactions. 
+
+70-79) Hostile 
+
+An entity towards whom you have this attitude is considered an enemy and will
+be attacked whenever convient at odds that are not in your opponents favor.  No
+form of cooperation is possible with such an entity through normal means. 
+
+80-89) Vendetta 
+
+This attitude differs from Hostile only in that if you take the target of one
+of your vendetta's prisoner they will be killed automatically as soon as
+permitted (generally once the player owning the unit has had a chance to react)
+and attacks at unfavorable (but not suicidal) odds will be made.  If you are
+doing something incompatible with incidental combats you may break off such
+action to attck if you spot your enemy. 
+
+90-99) Implacable Hatred 
+
+The attitude of Implacable Hatred is a vendetta that can not be bought off.
+This attitude can not be set or changed with a DECLARE order. 
+                                                             
+                               ---------
+
+When you create your player character you specify the general attitude you have
+towards all other entities in the game.  You can explicitly change that general
+attitude with the DECLARE order.  The DECLARE order can also be used to specify
+that a specific entity (specified by number) is treated differently than you
+current general attitude and which attitude you take towards that entity is
+stated as part of the order. 
+
+Attitudes can also be changed involuntarily as the result of specific use of
+skills, certain actions taken against you, your holding, followers, or (in some
+cases) allies, and special events. 
+
+If a given entity is a member of a group its attitude is taken as that of its
+group's leader while it is in that group.  Most checks such as should our group
+attack that group aare performed by checking your group's leader and their
+group's leader's attitudes rather than comparing every entity in both groups. 
+                                             
+If you are not the leader of a faction and your attitude towards an entity is
+NO OPINION then the attitude of the leader of your group and the attitude of
+the leader of your faction are checked to see if they feel other than NO
+OPINION towards the entity in question.  If they do then that attitude is the
+one used. If they do not then your attitude and theirs are checked in turn
+towards the leader of the entities group and faction.  Only if all of these
+attitudes are NO OPINION will your effective attitude be NO OPINION. 
+
+Most entities in your faction will have a general attitude of NO OPINION and
+few specific attitudes so your player characters attitudes towards individuals
+and faction leaders will dominate the behavior of your entire faction. 
+
+Note that is is hard to conceal the colours of large groups of your followers
+so your faction's attitude towards their faction can often be the deciding one. 
+
+The current plan is to answer the question:
+
+	Does the Group lead by A hate the Group lead by B?               
+
+By checking first:
+
+		Is A = B? if so friendly.               
+		Are A and B in the same faction? if so friendly.
+
+If not, go down this list until one of the questions comes up yes and
+then taking that attitude.
+
+-------------------------------------------------------------------------------
+                                 
+	Does A have a special attitude toward B?
+	Does A's faction have a special attitude towards B?
+	Does A have a special attitude towards B's faction?
+	Does A's faction have a special attitude towards B's faction?
+
+	Does A have a special attitude towards B's religion?
+	Does A's faction have a special attitude towards B's religion?
+	Does A's religion have a special attitude towards B's faction?
+	Does A's religion have a special attitude towards B's religion?
+                                                         
+	Does A have a special attitude towards B's species?
+	Does A's faction have a special attitude towards B's species?
+	Does A's religion have a special attitude towards B's species?
+	Does A's species have a special attitude towards B's species?
+
+	Does A have a default opinion?
+	Does A's faction have a default opinion?
+	Does A's religion have a default opionion?
+
+	Does A's home province have a unpleasant special attitude towards B?
+
+	Does A's species have a default opinion?
+	
+	Neutral/No Opinion
+                  
+--------------------------------------------------------------------------------
+
+Note that ONLY the leader of the groups, not the members of the groups are
+checked so someone you hate can hide in a group led by someone you like and no
+attack will happen.  If you disagree you must propose a better, fast, algorithm
+for determining this in the worst case, where there are a wild varity of 
+friends and enemies all in the same group. 
+
+Note also that only the first faction membership is test thus if a player is
+the Baron of Eldbre sends an army out the army will check his attitudes
+when the seuquence referes to their faction even if his overlord, the King
+of Eldland is also a player character.

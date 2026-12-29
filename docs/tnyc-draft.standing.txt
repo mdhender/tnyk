@@ -1,0 +1,171 @@
+N.N.N  Standing orders
+                      
+A standing order will modify an entities behavior when the relevant
+circumstances occur. For example a unit with a standing order to "garrison" a
+province will automatically become hostile to and attack any group pillaging
+or terrorizing the province.  Standing orders are set and changed by the order
+"standing" followed by the type of standing order being set and, optionally, a
+single number indicating that the standing order in question should be: 
+
+1	added to the unit's standing orders 
+
+0	removed from the unit's standing orders 
+
+If this option is zero or omitted the order will be removed if present.
+
+
+The current list of standing orders includes:
+
+1) Garrison
+
+Attack any unit which pillages or terrorizes this province but otherwise go
+about your business.  Note that this is less effective than the POLICE/SUPRESS
+order(s) but does not prevent other actions.
+
+2*) Border Patrol
+
+Treat any unit of beings over a given size entering this province (except on a
+ship, see Port Guard below) as if your default attitude were HOSTILE (unless it
+is already an enemy or you were ALLIED with him).   The number of members in
+such a group that triggers this reaction depends on the units default attitude
+and if the unit is armed.  The key number is 
+                               
+	Attitude	Number 	Armed
+
+	Friendly         30      no
+        Friendly         25      yes
+        Neutral          20      no
+        Neutral          15      yes
+        Distrustful      10      no
+        Distrustful       5      yes
+
+3*) Port Watch
+
+Treat any unit of beings over a given size disembarking from a ship into this
+province as if your default attitude were HOSTILE (unless it is already an
+enemy or you were ALLIED with him).   The number of members in such a group
+that triggers this reaction depends on the units default attitude and if the
+unit is armed.  The key number is 
+                                             
+	Attitude	Number 	Armed
+
+	Friendly         30      no
+        Friendly         25      yes
+        Neutral          20      no
+        Neutral          15      yes
+        Distrustful      10      no
+        Distrustful       5      yes
+ 
+4*) Harbor Patrol
+
+Treat any ship containing total figures over a given size as if your default
+attitude were HOSTILE (unless it is already an enemy or you were ALLIED with
+him).   The number of members in such a group that triggers this reaction
+depends on the units default attitude and if the unit is armed.  The key number
+is 
+                                             
+	Attitude	Number 	Armed
+
+	Friendly         30      no
+        Friendly         25      yes
+        Neutral          20      no
+        Neutral          15      yes
+        Distrustful      10      no
+        Distrustful       5      yes
+
+Note that this state may result in Naval Combat while the Port Watch state
+does not initiate combat until someone gets off the ship and is normal land
+combat on the docks and boarding planks.
+                
+5) No Quarter
+
+Prisonners are not taken, any units capture will be execute at the first 
+oppertunity.  Since this attitude is usually reciprocated your unit is 
+unlikely to be taken prisoner (unless it is a player character or other
+highly skilled specialist.)  Faced with certain death if they surrender your 
+enemies and your troops are likely to fight much more fiercly.  Since these 
+orders increase the casulty rates of your troops it will have a loyalty 
+penalty when given or invoked (by combat.)  Demons, Undead, and units on 
+vendettas take this attitude automatically in most combats.
+
+6) Free Prisoners
+
+Prisoners are taken but once stripped of weapons and portable wealth they are 
+released.  This prevents your units from being bogged down or tied up guarding 
+prisoners at the risk of seeing some of the same faces attacking you in later 
+months.
+
+7) Take Objects
+
+Whenever you spot an object lying loose pick it up.  This may prove very
+risky or slow you down suddenly so it is not recomended to be too greedy.
+
+8) Bargain when captured
+
+When this entity is captured reveal the name and contact address for the
+"Player" who controls it.  This permits your captor to contact you and negotiate
+a ransom without waiting several turns for messages passed though the
+characters.
+
+9) Bargain with prisonners
+
+When you capture an entity reveal your name and contact address for your
+"player" to its "player".  This permits them to contact you and negotiate
+a ransom without forcing you to put off the fun of executing for several
+turns in case you fail to reach an agreement.
+
+10) Never Attack
+    
+Whenever you are attacked even if at greatly inferior odds break off combat,
+preferable before your opponent notices you.
+             
+11) Guard Prisonners
+
+Spend more effort guarding prisonners than attacking opponents.  You will
+still attempt to defend yourself even at the expense of letting prisonners
+escape with chances depending on loyalty.
+
+12) Never Fly
+
+Never voluentarily use AIR movement.  Note that if some other entity is
+supplying the lift you may not have a choice. 
+
+13) Never Walk/Ride
+
+Never volentarily travel on the ground.  Note that if some other entity
+is supplying the lift you may not have a choice.
+
+14) Never Swim
+
+Never volentarily travel in water.  Note that if some other entity is supplying
+the floatation you may not have any choice.
+
+15) Never Teleport
+
+Never volentarily travel discontinuously.  Note that if some other entity
+is inducing the movement you may not have a choice.
+
+                   
+                                    ------
+
+[[ While Garrison Police, and Border Patrol are single bit concepts, either on
+or off there are some multiple state items such as: 
+
+      	Take Prisonners
+	No Quarter
+	Release Prisonners
+
+and so might better be treated as a three alternative choice:
+
+	1) Do not Hold Prisoners
+	2) Quarter
+	3) No Quarter           
+
+What should we do if someone sets both No Quarter and Release Prisonners? ]]
+
+[[ Should the defaults for the "Bargain" options be ON to encourage greater 
+communications? ]]              
+
+[[ States 2, 3, and 4 are redundant with the PATROL order, except that a
+bit is needed to distinguish between patrols which are port watch and which
+are harbor patrol. ]]
