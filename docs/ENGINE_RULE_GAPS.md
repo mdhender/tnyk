@@ -1,5 +1,7 @@
 # Engine rule gap plan
 
+For Rulebook v2, follow the [nine-phase implementation plan](V2_IMPLEMENTATION_PLAN.md) instead of the legacy playtest sequence below.
+
 **Recommendation:** start with a limited land-based playtest and tell players which orders work before they choose skills or submit orders.
 Prioritize rules that can cost a player a Lune or change the starting economy.
 The sequence below is a proposal, not a change to the [engine specification](spec/README.md).
