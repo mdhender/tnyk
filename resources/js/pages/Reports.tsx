@@ -3,6 +3,7 @@ import { Field, Label } from '@/components/catalyst/fieldset';
 import { Subheading } from '@/components/catalyst/heading';
 import { Select } from '@/components/catalyst/select';
 import { Text } from '@/components/catalyst/text';
+import { WorldMap } from '@/components/WorldMap';
 import AppLayout from '@/layouts/AppLayout';
 
 type Choice = { turn: number; character: number; name: string };
@@ -13,6 +14,7 @@ type Exit = {
     destination: number;
     destinationName: string;
     days: number | null;
+    sublocation: boolean;
     turn: number;
 };
 type Place = {
@@ -20,6 +22,7 @@ type Place = {
     name: string;
     terrain: string;
     population: number;
+    sublocation: boolean;
     turn: number;
     exits: Exit[];
 };
@@ -78,6 +81,15 @@ export default function Reports({ choices, selected, report, places = [] }: Repo
                     </Select>
                 </Field>
             </div>
+            {places.length > 0 && (
+                <section className="mt-8">
+                    <Subheading>Map</Subheading>
+                    <Text className="mb-4">
+                        What {selected.name} knows of the world through turn {selected.turn}.
+                    </Text>
+                    <WorldMap places={places} />
+                </section>
+            )}
             <div className="mt-8 grid gap-8 xl:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)]">
                 <section className="min-w-0">
                     <Subheading>Turn {selected.turn} report</Subheading>

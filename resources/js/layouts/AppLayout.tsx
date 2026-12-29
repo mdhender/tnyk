@@ -7,6 +7,7 @@ import {
     DocumentTextIcon,
     EnvelopeIcon,
     HomeIcon,
+    MapIcon,
     PencilSquareIcon,
     Squares2X2Icon,
     UserIcon,
@@ -153,6 +154,10 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                 <SidebarItem href="/gamemaster" current={pathname === '/gamemaster'}>
                                     <CommandLineIcon />
                                     <SidebarLabel>Turn management</SidebarLabel>
+                                </SidebarItem>
+                                <SidebarItem href="/gamemaster/map" current={pathname === '/gamemaster/map'}>
+                                    <MapIcon />
+                                    <SidebarLabel>World map</SidebarLabel>
                                 </SidebarItem>
                                 <SidebarItem
                                     href="/gamemaster/corrections"

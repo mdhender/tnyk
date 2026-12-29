@@ -55,12 +55,13 @@ func Index(r *web.Request) *web.Response {
 }
 
 type place struct {
-	ID         model.EntityID `json:"id"`
-	Name       string         `json:"name"`
-	Terrain    string         `json:"terrain"`
-	Population int            `json:"population"`
-	Turn       int            `json:"turn"`
-	Exits      []exit         `json:"exits"`
+	ID          model.EntityID `json:"id"`
+	Name        string         `json:"name"`
+	Terrain     string         `json:"terrain"`
+	Population  int            `json:"population"`
+	Sublocation bool           `json:"sublocation"`
+	Turn        int            `json:"turn"`
+	Exits       []exit         `json:"exits"`
 }
 
 type exit struct {
@@ -70,6 +71,7 @@ type exit struct {
 	Destination     model.EntityID    `json:"destination"`
 	DestinationName string            `json:"destinationName"`
 	Days            *int              `json:"days"`
+	Sublocation     bool              `json:"sublocation"`
 	Turn            int               `json:"turn"`
 }
 
@@ -80,12 +82,13 @@ func mapPlaces(known []datastore.KnownPlace) []place {
 		for _, x := range p.Exits {
 			exits = append(exits, exit{
 				Direction: x.Direction, Name: x.Name, Terrain: x.Terrain.String(),
-				Destination: x.DestID, DestinationName: x.DestName, Days: x.TravelDays, Turn: x.TurnNo,
+				Destination: x.DestID, DestinationName: x.DestName, Days: x.TravelDays,
+				Sublocation: x.Terrain.IsSublocation(), Turn: x.TurnNo,
 			})
 		}
 		places = append(places, place{
 			ID: p.PlaceID, Name: p.Name, Terrain: p.Terrain.String(), Population: p.Population,
-			Turn: p.TurnNo, Exits: exits,
+			Sublocation: p.Terrain.IsSublocation(), Turn: p.TurnNo, Exits: exits,
 		})
 	}
 	return places

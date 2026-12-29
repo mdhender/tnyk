@@ -22,6 +22,7 @@ import (
 	"app/handlers/submissions"
 	"app/handlers/turns"
 	"app/handlers/welcome"
+	"app/handlers/worldmap"
 )
 
 func Web(route *routing.Router, cfg *config.Config) {
@@ -46,6 +47,7 @@ func Web(route *routing.Router, cfg *config.Config) {
 		route.Get("/player/reports", reports.Index).Name("reports.index")
 
 		route.Get("/gamemaster", gamemaster.Show).Name("gamemaster")
+		route.Get("/gamemaster/map", worldmap.Show).Name("worldmap.show")
 		route.Get("/gamemaster/corrections", corrections.Index).Name("corrections.index")
 		route.Post("/gamemaster/corrections", corrections.Store).Name("corrections.store")
 		route.Delete("/gamemaster/corrections/{correction}", corrections.Destroy).Name("corrections.destroy")
