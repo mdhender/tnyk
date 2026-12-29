@@ -1,0 +1,2749 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>T&#x27;Nyc — Rulebook v2</title>
+        <script>
+            try {
+                const theme = localStorage.getItem('theme');
+                if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+            } catch {
+                // Keep the system theme when storage is unavailable.
+            }
+        </script>
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preconnect" href="https://fonts.bunny.net" />
+        <link
+            rel="stylesheet"
+            href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i"
+        />
+        <style>
+            :root {
+                --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+                --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+                --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+                color-scheme: light dark;
+                --color-bg: light-dark(#ffffff, #18181b);
+                --color-ink: light-dark(#09090b, #fafafa);
+                --color-body: light-dark(#3f3f46, #e4e4e7);
+                --color-muted: light-dark(#52525b, #d4d4d8);
+                --color-subtle: light-dark(#686871, #b4b4be);
+                --color-accent: light-dark(#1e3a8a, #93c5fd);
+                --color-accent-tint: light-dark(rgba(30, 58, 138, 0.05), rgba(147, 197, 253, 0.1));
+                --color-accent-rule: light-dark(rgba(30, 58, 138, 0.25), rgba(147, 197, 253, 0.4));
+                --color-border: light-dark(rgba(9, 9, 11, 0.1), rgba(255, 255, 255, 0.2));
+                --color-border-soft: light-dark(rgba(9, 9, 11, 0.06), rgba(255, 255, 255, 0.1));
+                --color-stripe: light-dark(rgba(9, 9, 11, 0.025), rgba(255, 255, 255, 0.04));
+                --color-button: light-dark(#18181b, #3f3f46);
+                --color-button-hover: light-dark(#27272a, #52525b);
+            }
+
+            @media screen {
+                :root[data-theme='light'] {
+                    color-scheme: light;
+                }
+                :root[data-theme='dark'] {
+                    color-scheme: dark;
+                }
+            }
+
+            @media print {
+                :root {
+                    color-scheme: light;
+                }
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+            }
+
+            body {
+                margin: 0;
+                background-color: var(--color-bg);
+                color: var(--color-body);
+                font-family: var(--font-sans);
+                font-size: 1rem;
+                line-height: 1.75;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            /* Top navigation */
+            .site-nav {
+                max-width: 80rem;
+                margin: 0 auto;
+                padding: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+
+            .site-brand {
+                font-family: var(--font-serif);
+                font-size: 1.35rem;
+                font-style: italic;
+                color: var(--color-accent);
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .nav-link-desktop {
+                display: none;
+            }
+
+            @media (min-width: 40rem) {
+                .nav-link-desktop {
+                    display: inline;
+                }
+            }
+
+            .site-brand:hover {
+                opacity: 0.85;
+            }
+
+            .site-nav-links {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--color-muted);
+                text-decoration: none;
+                white-space: nowrap;
+            }
+
+            .nav-link:hover {
+                color: var(--color-accent);
+            }
+
+            .nav-button {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.45rem 0.9rem;
+                border-radius: 0.5rem;
+                background-color: var(--color-button);
+                color: #ffffff;
+                font-size: 0.875rem;
+                font-weight: 600;
+                text-decoration: none;
+                transition: background-color 150ms ease;
+            }
+
+            .nav-button:hover {
+                background-color: var(--color-button-hover);
+            }
+
+            /* Document Hero Header */
+            header.doc-header {
+                max-width: 52rem;
+                margin: 0 auto;
+                padding: 2.5rem 1.5rem 3rem;
+                text-align: center;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            header.doc-header h1 {
+                margin: 0;
+                font-family: var(--font-serif);
+                font-size: clamp(2.75rem, 6vw, 4.75rem);
+                font-weight: 400;
+                font-style: italic;
+                line-height: 1.05;
+                letter-spacing: -0.02em;
+                text-transform: uppercase;
+                color: var(--color-accent);
+            }
+
+            header.doc-header .subtitle {
+                max-width: 42rem;
+                margin: 1.5rem auto 0;
+                font-family: var(--font-serif);
+                font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+                font-style: italic;
+                line-height: 1.4;
+                color: var(--color-muted);
+                text-wrap: balance;
+            }
+
+            header.doc-header .tagline {
+                margin: 1.25rem auto 0;
+                font-size: 0.875rem;
+                color: var(--color-subtle);
+                letter-spacing: 0.01em;
+            }
+
+            header.doc-header .tagline strong {
+                font-weight: 500;
+                color: var(--color-muted);
+            }
+
+            /* Main reading flow */
+            main {
+                padding: 2.5rem 1.5rem 5rem;
+            }
+
+            main > h2,
+            main > h3,
+            main > h4,
+            main > h5,
+            main > p,
+            main > ol,
+            main > ul,
+            main > hr,
+            main > .note-callout {
+                max-width: 46rem;
+                margin-inline: auto;
+            }
+
+            h2 {
+                margin-top: 3.5rem;
+                margin-bottom: 1rem;
+                padding-top: 2rem;
+                border-top: 1px solid var(--color-border);
+                font-family: var(--font-serif);
+                font-size: clamp(1.875rem, 3vw, 2.35rem);
+                font-weight: 400;
+                font-style: italic;
+                line-height: 1.15;
+                color: var(--color-accent);
+                scroll-margin-top: 5rem;
+            }
+
+            main > h2:first-child {
+                margin-top: 0;
+                padding-top: 0;
+                border-top: 0;
+            }
+
+            h3 {
+                margin-top: 2.25rem;
+                margin-bottom: 0.75rem;
+                font-family: var(--font-sans);
+                font-size: 1.125rem;
+                font-weight: 600;
+                line-height: 1.4;
+                color: var(--color-ink);
+                scroll-margin-top: 5rem;
+            }
+
+            h4 {
+                margin-top: 1.75rem;
+                margin-bottom: 0.5rem;
+                font-family: var(--font-sans);
+                font-size: 1rem;
+                font-weight: 600;
+                line-height: 1.4;
+                color: var(--color-ink);
+                scroll-margin-top: 5rem;
+            }
+
+            p {
+                margin-top: 0;
+                margin-bottom: 1.15rem;
+            }
+
+            .note-callout {
+                margin-top: 1.5rem;
+                margin-bottom: 2rem;
+                padding: 1rem 1.25rem;
+                border: 1px solid var(--color-accent-rule);
+                border-left: 3px solid var(--color-accent);
+                border-radius: 0.5rem;
+                background-color: var(--color-accent-tint);
+                font-size: 0.9375rem;
+            }
+
+            .note-callout-label {
+                margin-bottom: 0.35rem;
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--color-accent);
+            }
+
+            .note-callout p:last-child {
+                margin-bottom: 0;
+            }
+
+            .prose-list {
+                margin-top: 0;
+                margin-bottom: 1.25rem;
+                padding-left: 1.5rem;
+            }
+
+            .prose-list li {
+                margin-bottom: 0.45rem;
+            }
+
+            pre.code-block {
+                max-width: 46rem;
+                margin: 1.5rem auto;
+                padding: 1rem 1.25rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.5rem;
+                background-color: var(--color-stripe);
+                font-family: var(--font-mono);
+                font-size: 0.8125rem;
+                line-height: 1.5;
+                color: var(--color-ink);
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            code {
+                font-family: var(--font-mono);
+                font-size: 0.875em;
+            }
+
+            b,
+            strong {
+                font-weight: 600;
+                color: var(--color-ink);
+            }
+
+            i,
+            em {
+                color: var(--color-ink);
+            }
+
+            a {
+                color: var(--color-accent);
+                text-decoration: underline;
+                text-decoration-color: var(--color-accent-rule);
+                text-underline-offset: 0.2em;
+                transition: text-decoration-color 150ms ease;
+            }
+
+            a:hover {
+                text-decoration-color: var(--color-accent);
+            }
+
+            /* Tables */
+            .table-wrap {
+                max-width: 46rem;
+                margin: 1.75rem auto;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 0.875rem;
+                line-height: 1.5;
+                color: var(--color-ink);
+                font-variant-numeric: tabular-nums;
+            }
+
+            caption {
+                margin-bottom: 0.75rem;
+                font-family: var(--font-serif);
+                font-size: 1.55rem;
+                font-weight: 400;
+                font-style: italic;
+                line-height: 1.2;
+                color: var(--color-accent);
+                text-align: left;
+                scroll-margin-top: 5rem;
+            }
+
+            thead th {
+                padding: 0.625rem 0.75rem;
+                border-bottom: 1px solid var(--color-border);
+                font-size: 0.8125rem;
+                font-weight: 600;
+                color: var(--color-subtle);
+                text-align: left;
+                white-space: nowrap;
+            }
+
+            tbody th,
+            tbody td {
+                padding: 0.5rem 0.75rem;
+                border-bottom: 1px solid var(--color-border-soft);
+                text-align: left;
+                vertical-align: top;
+            }
+
+            th.num,
+            td.num {
+                text-align: right;
+            }
+
+            tbody tr {
+                scroll-margin-top: 5rem;
+            }
+
+            tbody tr:nth-child(even) {
+                background-color: var(--color-stripe);
+            }
+
+            tbody tr:hover {
+                background-color: var(--color-accent-tint);
+            }
+
+            tbody tr:target {
+                background-color: var(--color-accent-tint);
+                outline: 1px solid var(--color-accent-rule);
+            }
+
+            table.order-summary thead th {
+                background-color: var(--color-accent-tint);
+                color: var(--color-accent);
+                border-top: 1px solid var(--color-accent-rule);
+                border-bottom: 1px solid var(--color-accent-rule);
+            }
+
+            table.order-summary tbody td:first-child {
+                font-family: var(--font-mono);
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            table.order-summary .col-code {
+                width: 10%;
+            }
+
+            table.order-summary .col-name {
+                width: 34%;
+            }
+
+            table.skill-table thead th {
+                background-color: var(--color-accent-tint);
+                color: var(--color-accent);
+                border-top: 1px solid var(--color-accent-rule);
+                border-bottom: 1px solid var(--color-accent-rule);
+            }
+
+            table.skill-table .col-skill {
+                width: 30%;
+            }
+
+            table.skill-table tbody td:first-child {
+                font-weight: 600;
+            }
+
+            /* Footer */
+            footer.doc-footer {
+                max-width: 46rem;
+                margin: 0 auto 3rem;
+                padding: 1.5rem 1.5rem 0;
+                border-top: 1px solid var(--color-border);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                font-size: 0.875rem;
+                color: var(--color-subtle);
+            }
+
+            @media (min-width: 640px) {
+                .site-nav {
+                    padding: 1.5rem 2rem;
+                }
+
+                header.doc-header {
+                    padding: 3.5rem 2rem 3.5rem;
+                }
+
+                main {
+                    padding: 3rem 2rem 5.5rem;
+                }
+            }
+
+            /* Sticky top bar */
+            .site-nav-wrap {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+                backdrop-filter: blur(8px);
+                border-bottom: 1px solid var(--color-border-soft);
+            }
+
+            .site-nav {
+                padding: 0.9rem 1.5rem;
+            }
+
+            #contents {
+                scroll-margin-top: 5rem;
+            }
+
+            /* Page layout: optional sticky section rail on wide viewports */
+            .doc-layout {
+                max-width: 90rem;
+                margin: 0 auto;
+            }
+
+            .section-rail {
+                display: none;
+            }
+
+            @media (min-width: 78rem) {
+                .doc-layout {
+                    display: grid;
+                    grid-template-columns: 15.5rem minmax(0, 1fr);
+                    align-items: start;
+                    gap: 1.5rem;
+                    padding-left: 1.5rem;
+                }
+
+                .section-rail {
+                    display: block;
+                    position: sticky;
+                    top: 4.5rem;
+                    max-height: calc(100dvh - 5.5rem);
+                    overflow-y: auto;
+                    padding: 1.75rem 1rem 2rem 0;
+                    border-right: 1px solid var(--color-border-soft);
+                }
+
+                .rail-group + .rail-group {
+                    margin-top: 1.25rem;
+                }
+
+                .rail-heading {
+                    margin: 0 0 0.4rem;
+                    padding-left: 0.75rem;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    letter-spacing: 0.04em;
+                    text-transform: uppercase;
+                    color: var(--color-subtle);
+                }
+
+                .section-rail ul {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                }
+
+                .section-rail li {
+                    margin: 0;
+                }
+
+                .section-rail a {
+                    display: block;
+                    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+                    border-left: 2px solid transparent;
+                    font-size: 0.8125rem;
+                    line-height: 1.4;
+                    color: var(--color-muted);
+                    text-decoration: none;
+                    transition:
+                        color 150ms ease,
+                        border-color 150ms ease,
+                        background-color 150ms ease;
+                }
+
+                .section-rail a:hover {
+                    color: var(--color-accent);
+                    border-left-color: var(--color-accent-rule);
+                }
+
+                .section-rail a[aria-current='location'] {
+                    color: var(--color-accent);
+                    font-weight: 600;
+                    border-left-color: var(--color-accent);
+                    background-color: var(--color-accent-tint);
+                }
+            }
+
+            /* In-page Table of Contents */
+            .toc {
+                max-width: 64rem;
+                margin: 0 auto 3rem;
+                padding: 1.75rem 1.5rem;
+                border-top: 1px solid var(--color-border);
+                border-bottom: 1px solid var(--color-border);
+                background-color: var(--color-stripe);
+            }
+
+            .toc-header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .toc-header h2 {
+                margin: 0;
+                padding: 0;
+                border: 0;
+                font-size: 1.75rem;
+            }
+
+            .toc-jump {
+                font-size: 0.875rem;
+                font-weight: 500;
+            }
+
+            .toc-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+
+            @media (min-width: 48rem) {
+                .toc-grid {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 2rem;
+                }
+            }
+
+            .toc-col-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .toc-group {
+                border-left: 2px solid var(--color-accent-rule);
+                padding-left: 1rem;
+            }
+
+            .toc-group h3 {
+                margin: 0 0 0.65rem;
+                font-family: var(--font-serif);
+                font-size: 1.35rem;
+                font-weight: 400;
+                font-style: italic;
+                color: var(--color-accent);
+            }
+
+            .toc-group ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .toc-group > ul > li {
+                margin-bottom: 0.35rem;
+                font-size: 0.9rem;
+                line-height: 1.45;
+            }
+
+            .toc-group > ul > li > a {
+                font-weight: 500;
+                text-decoration: none;
+                color: var(--color-ink);
+            }
+
+            .toc-group > ul > li > a:hover {
+                color: var(--color-accent);
+                text-decoration: underline;
+            }
+
+            .toc-sub {
+                margin-top: 0.2rem;
+                margin-bottom: 0.45rem;
+                padding-left: 0.75rem;
+                border-left: 1px solid var(--color-border-soft);
+            }
+
+            .toc-sub li {
+                margin-bottom: 0.15rem;
+                font-size: 0.8rem;
+                line-height: 1.35;
+            }
+
+            .toc-sub a {
+                color: var(--color-muted);
+                text-decoration: none;
+            }
+
+            .toc-sub a:hover {
+                color: var(--color-accent);
+                text-decoration: underline;
+            }
+
+            [hidden] {
+                display: none !important;
+            }
+
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+
+            /* TOC Search Filter */
+            .toc-search {
+                margin-bottom: 1.5rem;
+            }
+
+            .search-field {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .search-field input[type='search'] {
+                width: 100%;
+                padding: 0.6rem 4.75rem 0.6rem 0.9rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.5rem;
+                background-color: var(--color-bg);
+                font-family: var(--font-sans);
+                font-size: 0.9375rem;
+                line-height: 1.4;
+                color: var(--color-ink);
+                transition:
+                    border-color 150ms ease,
+                    box-shadow 150ms ease;
+            }
+
+            .search-field input[type='search']::placeholder {
+                color: var(--color-subtle);
+            }
+
+            .search-field input[type='search']:focus {
+                outline: none;
+                border-color: var(--color-accent);
+                box-shadow: 0 0 0 3px var(--color-accent-tint);
+            }
+
+            .search-kbd {
+                position: absolute;
+                right: 0.75rem;
+                padding: 0.1rem 0.45rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.3rem;
+                background-color: var(--color-stripe);
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                color: var(--color-subtle);
+                pointer-events: none;
+            }
+
+            .search-clear {
+                position: absolute;
+                right: 0.5rem;
+                padding: 0.25rem 0.6rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.375rem;
+                background-color: var(--color-bg);
+                font-family: var(--font-sans);
+                font-size: 0.8rem;
+                font-weight: 500;
+                color: var(--color-muted);
+                cursor: pointer;
+            }
+
+            .search-clear:hover {
+                border-color: var(--color-accent-rule);
+                color: var(--color-accent);
+            }
+
+            .search-status {
+                margin: 0.5rem 0 0;
+                font-size: 0.8125rem;
+                color: var(--color-subtle);
+                min-height: 1.25rem;
+            }
+
+            .search-results {
+                margin-top: 0.5rem;
+                border: 1px solid var(--color-border);
+                border-radius: 0.5rem;
+                background-color: var(--color-bg);
+                overflow: hidden;
+            }
+
+            .search-results ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .search-results li + li {
+                border-top: 1px solid var(--color-border-soft);
+            }
+
+            .search-result-link {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: 0.35rem 0.75rem;
+                padding: 0.6rem 0.9rem;
+                text-decoration: none;
+                color: var(--color-ink);
+                transition: background-color 120ms ease;
+            }
+
+            .search-result-link:hover,
+            .search-result-link:focus-visible {
+                background-color: var(--color-accent-tint);
+                outline: none;
+            }
+
+            .search-badge {
+                display: inline-block;
+                padding: 0.05rem 0.45rem;
+                border: 1px solid var(--color-accent-rule);
+                border-radius: 0.3rem;
+                background-color: var(--color-accent-tint);
+                font-family: var(--font-mono);
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: var(--color-accent);
+            }
+
+            .search-result-title {
+                font-weight: 600;
+                font-size: 0.9375rem;
+                color: var(--color-ink);
+            }
+
+            .search-result-meta {
+                margin-left: auto;
+                font-size: 0.75rem;
+                color: var(--color-subtle);
+            }
+
+            .search-result-syntax {
+                flex-basis: 100%;
+                font-family: var(--font-mono);
+                font-size: 0.78rem;
+                color: var(--color-muted);
+            }
+
+            .search-empty {
+                margin: 0;
+                padding: 1rem 0.9rem;
+                font-size: 0.9rem;
+                color: var(--color-muted);
+            }
+
+            @media print {
+                .site-nav-wrap,
+                .section-rail,
+                .toc-search,
+                footer.doc-footer {
+                    display: none;
+                }
+
+                .doc-layout {
+                    display: block;
+                }
+
+                body {
+                    font-size: 10pt;
+                }
+
+                .table-wrap {
+                    overflow: visible;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="site-nav-wrap">
+            <nav class="site-nav" aria-label="Site navigation">
+                <a href="/" class="site-brand">T&#x27;Nyk</a>
+                <div class="site-nav-links">
+                    <a href="#contents" class="nav-link">Contents</a>
+                    <a href="#skill-register" class="nav-link nav-link-desktop">Skills</a>
+                    <a href="#referee-notes" class="nav-link nav-link-desktop">Referee Notes</a>
+                    <a href="/rulebook.html" class="nav-link nav-link-desktop">v1 Rules</a>
+                    <a href="/" class="nav-button">Home</a>
+                </div>
+            </nav>
+        </div>
+
+        <header class="doc-header">
+            <h1>T&#x27;Nyc Rulebook v2</h1>
+            <p class="subtitle">A reconstructed player&#x2019;s edition of Stephen Tihor&#x2019;s play-by-mail game</p>
+            <p class="tagline">
+                <strong>Draft for review</strong> · Reconstructed from PBM II drafts, v0.1.11, supplement, and player lore
+            </p>
+        </header>
+
+        <div class="doc-layout">
+            <aside class="section-rail" aria-label="Section navigation">
+                <nav aria-label="Chapters and reference tables">
+                    <div class="rail-group">
+                        <p class="rail-heading">Getting Started</p>
+                        <ul>
+                            <li><a href="#overview">Overview</a></li>
+                            <li><a href="#start-a-character">Start a character</a></li>
+                            <li><a href="#write-a-turn">Write a turn</a></li>
+                            <li><a href="#resolve-a-month">Resolve a month</a></li>
+                        </ul>
+                    </div>
+                    <div class="rail-group">
+                        <p class="rail-heading">Playing the Game</p>
+                        <ul>
+                            <li><a href="#command-a-faction">Command a faction</a></li>
+                            <li><a href="#travel">Travel</a></li>
+                            <li><a href="#fight">Fight</a></li>
+                            <li><a href="#earn-and-govern">Earn and govern</a></li>
+                            <li><a href="#use-skills">Use skills</a></li>
+                            <li><a href="#manage-a-position">Manage a position</a></li>
+                        </ul>
+                    </div>
+                    <div class="rail-group">
+                        <p class="rail-heading">Reference &amp; Notes</p>
+                        <ul>
+                            <li><a href="#skill-register">Skill register</a></li>
+                            <li><a href="#magic">Magic</a></li>
+                            <li><a href="#read-old-turns">Read old turns</a></li>
+                            <li><a href="#referee-notes">Referee notes</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </aside>
+
+            <main>
+                <nav id="contents" class="toc" aria-label="Table of contents">
+                    <div class="toc-header">
+                        <h2>Contents</h2>
+                        <a href="#skill-register" class="toc-jump">Jump to Skill Register &rarr;</a>
+                    </div>
+                    <div class="toc-search">
+                        <label for="rulebook-search" class="sr-only"
+                            >Filter orders, skills, sections, and reference tables</label
+                        >
+                        <div class="search-field">
+                            <input
+                                id="rulebook-search"
+                                type="search"
+                                placeholder="Filter orders (e.g. 21, MOVE, SWEAR), skills (e.g. stealth, 38), or sections&hellip;"
+                                autocomplete="off"
+                            />
+                            <kbd class="search-kbd" id="rulebook-search-kbd" aria-hidden="true">/</kbd>
+                            <button type="button" id="rulebook-search-clear" class="search-clear" hidden>Clear</button>
+                        </div>
+                        <p id="rulebook-search-status" class="search-status" aria-live="polite"></p>
+                        <div id="rulebook-search-results" class="search-results" hidden></div>
+                    </div>
+                    <div class="toc-grid">
+                        <div class="toc-group">
+                            <h3>Getting Started</h3>
+                            <ul>
+                                <li><a href="#overview">Overview</a></li>
+                                <li>
+                                    <a href="#start-a-character">Start a character</a>
+                                    <ul class="toc-sub">
+                                        <li><a href="#imperial-calendar">Imperial Calendar</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#write-a-turn">Write a turn</a>
+                                    <ul class="toc-sub">
+                                        <li><a href="#submission-rules">Submission rules</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#resolve-a-month">Resolve a month</a></li>
+                            </ul>
+                        </div>
+                        <div class="toc-group">
+                            <h3>Playing the Game</h3>
+                            <ul>
+                                <li>
+                                    <a href="#command-a-faction">Command a faction</a>
+                                    <ul class="toc-sub">
+                                        <li><a href="#attitudes">Attitudes</a></li>
+                                        <li><a href="#standing-orders">Standing orders</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#travel">Travel</a></li>
+                                <li><a href="#fight">Fight</a></li>
+                                <li>
+                                    <a href="#earn-and-govern">Earn and govern</a>
+                                    <ul class="toc-sub">
+                                        <li><a href="#trade-and-production">Trade and production</a></li>
+                                        <li><a href="#followers-and-provinces">Followers and provinces</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="toc-col-stack">
+                            <div class="toc-group">
+                                <h3>Skills &amp; Position</h3>
+                                <ul>
+                                    <li>
+                                        <a href="#use-skills">Use skills</a>
+                                        <ul class="toc-sub">
+                                            <li><a href="#skill-register">Skill register</a></li>
+                                            <li><a href="#magic">Magic</a></li>
+                                            <li>
+                                                <a href="#skills-without-published-numbers"
+                                                    >Skills without published numbers</a
+                                                >
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <a href="#manage-a-position">Manage a position</a>
+                                        <ul class="toc-sub">
+                                            <li><a href="#organizations">Organizations</a></li>
+                                            <li>
+                                                <a href="#lore-messages-and-the-times"
+                                                    >Lore, messages and the Times</a
+                                                >
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="toc-group">
+                                <h3>Reference &amp; Notes</h3>
+                                <ul>
+                                    <li><a href="#read-old-turns">Read old turns</a></li>
+                                    <li>
+                                        <a href="#referee-notes">Referee notes</a>
+                                        <ul class="toc-sub">
+                                            <li><a href="#source-key">Source key</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <h2 id="overview">Overview</h2>
+
+                <p>
+                    You begin as one person with a purse of silver and the ability to speak to five followers by
+                    telepathy. One follower might be a scout, another a company of archers, a third a province. Each can
+                    command five more. What you build with that power is up to you: keep a trading company solvent, find
+                    a gate to the Silver Isles, or restore the Empire.
+                </p>
+                <p>
+                    Each turn, read your report, give orders to the entities you control, and send them to the
+                    gamemaster (GM) by the campaign deadline. Everyone acts during the same four weeks. You will see
+                    only what your people discover.
+                </p>
+
+                <aside id="which-rules-apply" class="note-callout" aria-label="Which rules apply">
+                    <p class="note-callout-label">Which rules apply?</p>
+                    <p>
+                        This edition uses the PBM II drafts wherever they revise the earlier game and fills gaps from
+                        v0.1.11, the supplement and player lore. It is an editorial reconstruction, neither a recovered
+                        final edition nor a list of features implemented in T&#x27;Nyk. The
+                        <a href="#referee-notes">referee notes</a> identify editorial choices and rules the campaign
+                        must supply.
+                    </p>
+                </aside>
+
+                <h2 id="start-a-character">Start a character</h2>
+
+                <p>
+                    Three hundred years after the Dark King wars, the Golden City still collects tolls on the river
+                    Gold. Its imperial guards live on proceeds from the zoo, the other cities seldom pay their taxes,
+                    and bandits roam within a few weeks&#x2019; ride of the capital. The continental map shows what
+                    people believe about the world. Your report tells you which roads you can actually take.
+                </p>
+                <p>Send the GM your contact details privately and a design like this:</p>
+
+                <pre class="code-block">Name: Mara of the Ferries
+Description: A river pilot with a brass sounding weight on her belt.
+Starting location: Golden City
+Attitude: Neutral 40
+Armor: 3
+Skills: Sailing 6, Trading 5, Gatecraft 4, Tracking 3,
+        Melee 3, Magic Resistance 2, Lore 2</pre>
+
+                <ul class="prose-list">
+                    <li>
+                        Spend up to <strong>25 levels across at most seven skills</strong> from the
+                        <a href="#skill-register">skill register</a>. The normal ceiling is 10 per skill. A skill you
+                        omit starts at zero unless the campaign grants an aptitude.
+                    </li>
+                    <li>
+                        Choose armor 1&#x2013;9: light 1&#x2013;3, medium 4&#x2013;6 or heavy 7&#x2013;9. Armor reduces
+                        casualties but slows travel and increases upkeep. The original rules protect an armor-9 player
+                        from death in army combat, while leaving duels and assassination dangerous.
+                    </li>
+                    <li>
+                        Choose a <a href="#attitudes">default attitude</a>, normally Neutral. Request a random city if
+                        you prefer to start away from the capital.
+                    </li>
+                    <li>
+                        Give the GM a public description and decide which contact details, if any, may appear in print.
+                    </li>
+                </ul>
+
+                <p>
+                    Your setup report assigns your number, location, purse, visible markets, routes and lore. Early
+                    characters received about 4,000 silver, sometimes twice that for a late entrant with no skill above
+                    8. Use the reported balance: Ingold Merion&#x2019;s setup shows 6,000 silver in Sudabuk, province 26.
+                </p>
+                <p>
+                    The Imperial year has thirteen 28-day months called <strong>lunes</strong>. YearTurn marks the
+                    boundary between years.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="imperial-calendar">
+                            Imperial Calendar
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">Lunes</th>
+                                <th scope="col">Imperial names</th>
+                                <th scope="col">Planning considerations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1&#x2013;3</td>
+                                <td>Seeds to the Soil (1&#x2013;2), Clouds of War (3)</td>
+                                <td>Planting and spring rains</td>
+                            </tr>
+                            <tr>
+                                <td>4&#x2013;6</td>
+                                <td>Clouds of War (4), Doom Thunder (5&#x2013;6)</td>
+                                <td>Planting ends and armies take the field</td>
+                            </tr>
+                            <tr>
+                                <td>7&#x2013;8</td>
+                                <td>Safe Harbor</td>
+                                <td>Storms can keep ships in port</td>
+                            </tr>
+                            <tr>
+                                <td>9&#x2013;11</td>
+                                <td>Sunstrike, Wanderer&#x2019;s Night, Harvest Nights</td>
+                                <td>Storms end and levies return for harvest</td>
+                            </tr>
+                            <tr>
+                                <td>12&#x2013;13</td>
+                                <td>Ice Death, Sunreturning</td>
+                                <td>Winter and the shortest day</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 id="write-a-turn">Write a turn</h2>
+
+                <p>
+                    Use the numbers on your latest report. An <strong>entity</strong> is a numbered person, troop,
+                    object, place or persistent event. A troop acts as one entity even when it contains many
+                    individuals, called <strong>figures</strong>. You cannot send half a troop down one road and half
+                    down another.
+                </p>
+                <p>
+                    This example assumes Mara is player 601, leads scout 614 in the same place, has at least 300 silver,
+                    and knows a route numbered 16. Replace the example codeword with the one on your last report.
+                </p>
+
+                <pre class="code-block">Player 601, 1, RIVER
+Entity 601, X
+PAY 614 100 200
+USE 38 4 0
+REPEAT 1 2
+WORK 22 0
+End Entity 601
+Entity 614, Reed Watch
+LEAVE 0
+MOVE 16 1
+EXPLORE
+End Entity 614
+Done Player 601</pre>
+
+                <p>
+                    Mara pays the scout while keeping at least 200 silver, spends 14 days sensing gates, then works at
+                    Trading for two seven-day shifts. <code>REPEAT 1 2</code> runs the next order twice, filling the
+                    remaining 14 days. The scout leaves the group without breaking fealty, searches along route 16, then
+                    explores wherever the move ends. If the move fails, the scout explores the starting province
+                    instead. If the move takes more than 21 days, the exploration carries into next month.
+                </p>
+
+                <h3 id="submission-rules">Submission rules</h3>
+
+                <ol class="prose-list">
+                    <li>
+                        Start every line in column one. Write keywords in capitals, lowercase or initial capitals and
+                        preserve the exact case of names. Start with <code>Player number, version, codeword</code> and
+                        end with <code>Done Player number</code> for the same player.
+                    </li>
+                    <li>
+                        Start at version 1 and increase it for each replacement, up to 100.
+                        <strong>Edition rule:</strong> the highest valid version received before the deadline replaces
+                        the entire submission for this deadline. Resend all blocks you want to keep.
+                    </li>
+                    <li>
+                        Put position instructions first, then a block for each entity, then any
+                        <a href="#organizations">organization blocks</a>. <code>Entity number</code> or
+                        <code>Entity number, X</code> keeps a name; a different name replaces it. Close with
+                        <code>End Entity</code> or <code>End Entity number</code>.
+                    </li>
+                    <li>
+                        New orders follow work already pending from earlier months. Put <code>CANCEL</code> first in an
+                        entity block to clear its carried queue before adding new orders. Omitting an entity leaves its
+                        queue alone.
+                    </li>
+                </ol>
+
+                <p>
+                    Write the command <strong>word</strong>, followed by its arguments in order. The numbers in the
+                    tables identify draft entries for reference. Brackets mark optional arguments; omit the brackets
+                    themselves and use zero to skip an optional argument before another one. Do not mix in the old
+                    <code>Orders:</code> counts or <code>Names:</code> footer.
+                </p>
+
+                <h2 id="resolve-a-month">Resolve a month</h2>
+
+                <p>
+                    The GM processes position instructions and assembles queues before advancing the clock. Read each
+                    entity&#x2019;s queue from the front.
+                </p>
+
+                <ol class="prose-list">
+                    <li>
+                        Each ready entity takes one fast action, then each gets a chance at a second, and so on. These
+                        nominal ten-minute actions establish sequence without using a week. <code>WAIT 0</code> spends
+                        one such opportunity.
+                    </li>
+                    <li>
+                        Start timed actions and advance to the next completion. Full-week orders take seven days unless
+                        a rule specifies otherwise. Resolve incompatible simultaneous actions by group initiative,
+                        breaking equal ties arbitrarily.
+                    </li>
+                    <li>
+                        A <strong>group</strong> order occupies the leader and companions together. Hold members&#x2019;
+                        conflicting actions until it ends; <code>WAIT</code> and <code>WAITFOR</code> continue to run. A
+                        blocked order stays pending, while a failed order leaves the queue and the next order can start.
+                    </li>
+                    <li>
+                        Check encounters at week&#x2019;s end and give prisoners their escape opportunity. At
+                        month&#x2019;s end resolve outstanding market bids and offers, income, maintenance and spell
+                        decay. Carry unfinished work forward and automatically survey each entity&#x2019;s surroundings.
+                    </li>
+                </ol>
+
+                <p>
+                    The leader commits the group when ordering <code>MOVE</code>, <code>FOLLOW</code>,
+                    <code>EXPLORE</code>, <code>BOARD</code>, <code>DISEMBARK</code>, <code>UNLOAD</code>,
+                    <code>ATTACK</code>, <code>SUPPRESS</code>, <code>PATROL</code>, <code>PILLAGE</code>,
+                    <code>TERRORIZE</code>, <code>OCCUPY</code> or <code>PRODUCE</code>. Some uses of <code>USE</code>,
+                    including theft, also involve everyone. <code>TAXRATE</code> cannot be blocked, while an
+                    individual&#x2019;s <code>STUDY</code>, <code>TRAIN</code> or <code>WORK</code> can be delayed by
+                    the leader&#x2019;s actions.
+                </p>
+                <p>
+                    Check the report for order echoes, dated outcomes, wounds, purse, loyalties, command links, pending
+                    work, sightings and changes to travel times before submitting again.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="timing-orders-table">
+                            Timing and Communication Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Timing and communication</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-wait" data-kind="Order" data-code="9" data-title="WAIT">
+                                <td>9</td>
+                                <td><code>WAIT days</code></td>
+                                <td>
+                                    Wait the stated interval; after a positive wait ending midweek, resume at
+                                    week&#x2019;s end
+                                </td>
+                            </tr>
+                            <tr id="order-waitfor" data-kind="Order" data-code="10" data-title="WAITFOR">
+                                <td>10</td>
+                                <td><code>WAITFOR day year</code></td>
+                                <td>Wait until the date has arrived or passed, with the same week boundary</td>
+                            </tr>
+                            <tr id="order-tell" data-kind="Order" data-code="11" data-title="TELL">
+                                <td>11</td>
+                                <td><code>TELL entity item1 item2</code></td>
+                                <td>
+                                    Give a local entity up to two numbers, conventionally 1 for yes and 2 for no;
+                                    normally fast, but an adventure can impose consequences
+                                </td>
+                            </tr>
+                            <tr id="order-repeat" data-kind="Order" data-code="20" data-title="REPEAT">
+                                <td>20</td>
+                                <td><code>REPEAT count times</code></td>
+                                <td>Run the following count of orders the specified total number of times</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    ID 0 records an unrecognized order as <code>TYPO</code>. IDs 12&#x2013;19, 49&#x2013;53 and 58 are
+                    reserved.
+                </p>
+
+                <h2 id="command-a-faction">Command a faction</h2>
+
+                <p>
+                    <strong>Fealty</strong> determines who gives orders, even at a distance.
+                    <strong>Grouping</strong> determines who travels and fights together. A lord can have five immediate
+                    followers, each with five of their own. A group or stack has no number of its own: use its
+                    leader&#x2019;s number. Your distant lieutenant remains your follower, while a visiting ally may
+                    join your stack without swearing to you.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="fast-orders-table">
+                            Fast Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Fast order</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-take" data-kind="Order" data-code="1" data-title="TAKE">
+                                <td>1</td>
+                                <td><code>TAKE thing [number]</code></td>
+                                <td>
+                                    Pick up a local loose or owned object; take the whole lot for zero or at least the
+                                    available quantity, otherwise split off that many items
+                                </td>
+                            </tr>
+                            <tr id="order-give" data-kind="Order" data-code="2" data-title="GIVE">
+                                <td>2</td>
+                                <td><code>GIVE thing recipient</code></td>
+                                <td>
+                                    Hand over a carried object; a Neutral recipient may refuse and a Distrustful one
+                                    will refuse
+                                </td>
+                            </tr>
+                            <tr id="order-join" data-kind="Order" data-code="3" data-title="JOIN">
+                                <td>3</td>
+                                <td><code>JOIN leader</code></td>
+                                <td>
+                                    Leave your group and join a willing Friendly or closer leader; a joining leader
+                                    merges groups
+                                </td>
+                            </tr>
+                            <tr id="order-leave" data-kind="Order" data-code="4" data-title="LEAVE">
+                                <td>4</td>
+                                <td><code>LEAVE [member]</code></td>
+                                <td>
+                                    Leave alone for zero, or expel the named member as leader; a departing leader leaves
+                                    a successor chosen from the group
+                                </td>
+                            </tr>
+                            <tr id="order-swear" data-kind="Order" data-code="5" data-title="SWEAR">
+                                <td>5</td>
+                                <td><code>SWEAR [lord]</code></td>
+                                <td>Transfer allegiance with your dependents or become independent for zero</td>
+                            </tr>
+                            <tr id="order-pay" data-kind="Order" data-code="6" data-title="PAY">
+                                <td>6</td>
+                                <td><code>PAY entity amount [reserve]</code></td>
+                                <td>
+                                    Pay a local recipient from your purse while retaining the reserve; zero amount
+                                    transfers all available above the reserve
+                                </td>
+                            </tr>
+                            <tr id="order-declare" data-kind="Order" data-code="7" data-title="DECLARE">
+                                <td>7</td>
+                                <td><code>DECLARE entity attitude</code></td>
+                                <td>
+                                    Set an exception, use entity zero for your default, or attitude zero to remove a
+                                    specific exception; never supply two zeros
+                                </td>
+                            </tr>
+                            <tr id="order-standing" data-kind="Order" data-code="8" data-title="STANDING">
+                                <td>8</td>
+                                <td><code>STANDING number [state]</code></td>
+                                <td>Set a standing order with 1 or remove it with 0 or omission</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Changing lords costs loyalty. Breaking fealty cancels later <code>SWEAR</code> orders; a nonplayer
+                    switching away from its controlling player loses subsequent orders. An unacceptable oath leaves the
+                    unit free in this edition, so check the receiving lord&#x2019;s capacity first. Demons, illusions
+                    and militia may have special release conditions.
+                </p>
+
+                <h3 id="attitudes">Attitudes</h3>
+
+                <p>
+                    Use higher numbers within a band to give an enemy higher attack priority. The GM can change
+                    attitudes following injuries, persuasion, skill use or events.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="attitudes-table">
+                            Attitude Values and Consequences
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">Value</th>
+                                <th scope="col" class="col-name">Attitude</th>
+                                <th scope="col">Consequences for the other party</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>10&#x2013;19</td>
+                                <td>Unswerving Allegiance</td>
+                                <td>Allied by a binding tie; cannot be set or changed by declaration</td>
+                            </tr>
+                            <tr>
+                                <td>20&#x2013;29</td>
+                                <td>Allied</td>
+                                <td>
+                                    May swear, join and draw group funds for salary and orders except <code>PAY</code>;
+                                    no voluntary first attack
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>30&#x2013;39</td>
+                                <td>Friendly</td>
+                                <td>
+                                    May join and give goods, but has no automatic funding or right to swear; protected
+                                    from incidental individual attack
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>40&#x2013;49</td>
+                                <td>Neutral</td>
+                                <td>Neither automatic combat nor close cooperation; default for independents</td>
+                            </tr>
+                            <tr>
+                                <td>50</td>
+                                <td>No Opinion</td>
+                                <td>Look to higher authorities; usual follower default</td>
+                            </tr>
+                            <tr>
+                                <td>51&#x2013;69</td>
+                                <td>Distrustful</td>
+                                <td>No direct exchange or automatic ransom; duels go at least to first blood</td>
+                            </tr>
+                            <tr>
+                                <td>70&#x2013;79</td>
+                                <td>Hostile</td>
+                                <td>Attack when odds are at least even</td>
+                            </tr>
+                            <tr>
+                                <td>80&#x2013;89</td>
+                                <td>Vendetta</td>
+                                <td>
+                                    May interrupt work to attack at unfavorable odds; execute captives at the first
+                                    lawful opportunity
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>90&#x2013;99</td>
+                                <td>Implacable Hatred</td>
+                                <td>Vendetta that cannot be bought off or changed by declaration</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    For automatic encounters compare <strong>leaders</strong>, so an enemy among a friendly
+                    leader&#x2019;s followers may pass safely. Self and same-faction encounters count as Friendly.
+                    Otherwise take the first specific opinion other than 50 in this sequence, using only the nearest
+                    faction membership:
+                </p>
+
+                <ol class="prose-list">
+                    <li>
+                        Check the leader and then their faction against the other leader, then both against the other
+                        faction.
+                    </li>
+                    <li>
+                        Check leader and faction against the other religion, then own religion against the other faction
+                        and religion.
+                    </li>
+                    <li>Check leader, faction, religion and species against the other species.</li>
+                    <li>
+                        Try default opinions of leader, faction and religion, then an adverse home-province opinion of
+                        the other leader, then the species default. Treat a remaining absence of opinion as Neutral.
+                    </li>
+                </ol>
+
+                <h3 id="standing-orders">Standing orders</h3>
+
+                <p>
+                    These persist alongside ordinary work. For example, <code>STANDING 1 1</code> sets a garrison and
+                    <code>STANDING 1 0</code> ends it.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="standing-orders-table">
+                            Standing Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">Number</th>
+                                <th scope="col">Behavior</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Garrison: respond to pillage or terror without giving up other work</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Border Patrol: challenge incoming land groups</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Port Watch: fight disembarking groups on land</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Harbor Patrol: challenge ships by total figures aboard, risking naval combat</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>No Quarter: execute when permitted; expect fiercer resistance and loyalty costs</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Free Prisoners: strip weapons and portable wealth, then release</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>Take Objects: pick up loose things on sight, even if they slow you down</td>
+                            </tr>
+                            <tr>
+                                <td>8, 9</td>
+                                <td>
+                                    Bargain when captured (8) or with prisoners (9): disclose your player contact for
+                                    ransom negotiations
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Never Attack: try to disengage even when attacked</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>Guard Prisoners: prioritize custody over attack, but defend yourself</td>
+                            </tr>
+                            <tr>
+                                <td>12&#x2013;15</td>
+                                <td>
+                                    Refuse voluntary flight (12), walking or riding (13), swimming (14) or teleportation
+                                    (15)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    For 2&#x2013;4, treat a spotted group <strong>over</strong> the threshold as Hostile. Allies are
+                    exempt and existing enemies keep their status. Use the patrol&#x2019;s default attitude to select
+                    the row.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <caption id="patrol-thresholds-table">
+                            Standing Patrol Thresholds
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Default</th>
+                                <th scope="col" class="num">Armed</th>
+                                <th scope="col" class="num">Unarmed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Friendly</td>
+                                <td class="num">25</td>
+                                <td class="num">30</td>
+                            </tr>
+                            <tr>
+                                <td>Neutral</td>
+                                <td class="num">15</td>
+                                <td class="num">20</td>
+                            </tr>
+                            <tr>
+                                <td>Distrustful</td>
+                                <td class="num">5</td>
+                                <td class="num">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    At Neutral, 15 armed travelers do not trigger the patrol; 16 do. The patrol can miscount. For other
+                    defaults use explicit <code>PATROL</code> limits where no row applies.
+                </p>
+
+                <h2 id="travel">Travel</h2>
+
+                <p>
+                    A province is a political territory or large city, often a week&#x2019;s ride across. Within it are
+                    places such as mines, city districts and castles. Track whether you are on the road or off it, and
+                    inside or outside a place. Connections have length, width and terrain; some are hidden, fortified at
+                    a narrow point or restricted by magic. <strong>Direction numbers are local exits</strong>, not
+                    destination numbers.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="travel-orders-table">
+                            Travel Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Order</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-move" data-kind="Order" data-code="21" data-title="MOVE">
+                                <td>21</td>
+                                <td><code>MOVE direction [mode]</code></td>
+                                <td>
+                                    Move the group; a nonleader first slips out alone, which can hurt morale
+                                </td>
+                            </tr>
+                            <tr id="order-explore" data-kind="Order" data-code="40" data-title="EXPLORE">
+                                <td>40</td>
+                                <td><code>EXPLORE [option]</code></td>
+                                <td>
+                                    Survey the location, inspect a place, pursue a known adventure or search using a
+                                    known skill number
+                                </td>
+                            </tr>
+                            <tr id="order-hide" data-kind="Order" data-code="46" data-title="HIDE">
+                                <td>46</td>
+                                <td><code>HIDE [days]</code></td>
+                                <td>Use local cover to reduce both detection and your own spotting</td>
+                            </tr>
+                            <tr id="order-load" data-kind="Order" data-code="54" data-title="LOAD">
+                                <td>54</td>
+                                <td><code>LOAD [entity]</code></td>
+                                <td>
+                                    A ship permits boarding for a week, by a named entity or by Friendly and closer
+                                    travelers
+                                </td>
+                            </tr>
+                            <tr id="order-board" data-kind="Order" data-code="55" data-title="BOARD">
+                                <td>55</td>
+                                <td><code>BOARD direction ship</code></td>
+                                <td>
+                                    Board here for zero or via a direct water exit with the ship&#x2019;s permission
+                                </td>
+                            </tr>
+                            <tr id="order-disembark" data-kind="Order" data-code="56" data-title="DISEMBARK">
+                                <td>56</td>
+                                <td><code>DISEMBARK [direction]</code></td>
+                                <td>
+                                    Enter port for zero or land across a coastal exit while the ship stays put for a
+                                    week
+                                </td>
+                            </tr>
+                            <tr id="order-unload" data-kind="Order" data-code="57" data-title="UNLOAD">
+                                <td>57</td>
+                                <td><code>UNLOAD entity</code></td>
+                                <td>A ship in port puts a group ashore, or everyone for zero</td>
+                            </tr>
+                            <tr id="order-follow" data-kind="Order" data-code="60" data-title="FOLLOW">
+                                <td>60</td>
+                                <td><code>FOLLOW entity</code></td>
+                                <td>Copy the target group&#x2019;s apparent moves while you can spot it</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    The slowest member limits the group, including carried goods. Typical times are seven days for a
+                    small ship, light cavalry or entering a local stronghold; 14 for heavier cavalry or light infantry;
+                    21 for medium infantry; 28 for heavy infantry or unaided freight. Use reported times over these
+                    estimates: terrain, supply train, group size, skills and mode can change them. Significant losses on
+                    entry can repel the move.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="movement-modes-table">
+                            Movement Modes
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-name">Mode</th>
+                                <th scope="col">Speed and visibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>0 Normal</td>
+                                <td>Keep casual watch and engage spotted enemies at week&#x2019;s end</td>
+                            </tr>
+                            <tr>
+                                <td>1 Searching</td>
+                                <td>Slow down to spot more and become easier to see</td>
+                            </tr>
+                            <tr>
+                                <td>2 Hiding</td>
+                                <td>Sacrifice speed, spotting and road bonuses for concealment</td>
+                            </tr>
+                            <tr>
+                                <td>3 Fast</td>
+                                <td>
+                                    Force the march at risk of injury, fatigue, lost animals and poorer spotting and
+                                    concealment
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    In port, members of the ship&#x2019;s faction and allies can board without <code>LOAD</code>. At sea
+                    coordinate the ship&#x2019;s and passengers&#x2019; orders explicitly. Deep-sea arrival depends on
+                    Sailing and Navigation; budget an extra turn to reach port or arrange a landing. An adventure
+                    requiring a decision can halt further orders until the next report, so explore late if other
+                    business must finish first.
+                </p>
+
+                <h2 id="fight">Fight</h2>
+
+                <p>
+                    A figure with at least one level of Archery, Cavalry or Melee counts as armed. Most attacks engage
+                    the whole defending group; personal challenges, assassination and magical duels can single someone
+                    out. Terrain, species, equipment, fatigue, the leader&#x2019;s tactics and the mix of weapons
+                    matter.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="combat-orders-table">
+                            Combat Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Order</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-attack" data-kind="Order" data-code="22" data-title="ATTACK">
+                                <td>22</td>
+                                <td><code>ATTACK entity [mode]</code></td>
+                                <td>Force combat with the spotted group containing the target during the week</td>
+                            </tr>
+                            <tr id="order-suppress" data-kind="Order" data-code="27" data-title="SUPPRESS">
+                                <td>27</td>
+                                <td><code>SUPPRESS [monster]</code></td>
+                                <td>
+                                    Hunt a monster or suppress bandits for zero; assist Neutral or closer victims of
+                                    crime and become more visible
+                                </td>
+                            </tr>
+                            <tr id="order-execute" data-kind="Order" data-code="38" data-title="EXECUTE">
+                                <td>38</td>
+                                <td><code>EXECUTE prisoner</code></td>
+                                <td>
+                                    Kill a captive held at the start of the turn; otherwise block until next turn to
+                                    allow ransom
+                                </td>
+                            </tr>
+                            <tr id="order-besiege" data-kind="Order" data-code="45" data-title="BESIEGE">
+                                <td>45</td>
+                                <td><code>BESIEGE target</code></td>
+                                <td>
+                                    Cut inbound supply to a local place or along a traversable exit; blockade water
+                                    routes instead
+                                </td>
+                            </tr>
+                            <tr id="order-patrol" data-kind="Order" data-code="47" data-title="PATROL">
+                                <td>47</td>
+                                <td><code>PATROL armed [unarmed]</code></td>
+                                <td>
+                                    Attack spotted Neutral or undecided entrants above the specified numbers; one limit
+                                    applies to both if the second is omitted
+                                </td>
+                            </tr>
+                            <tr id="order-rescue" data-kind="Order" data-code="48" data-title="RESCUE">
+                                <td>48</td>
+                                <td><code>RESCUE [prisoner]</code></td>
+                                <td>Attempt a local rescue using available skills; blocks other work</td>
+                            </tr>
+                            <tr id="order-armor" data-kind="Order" data-code="59" data-title="ARMOR">
+                                <td>59</td>
+                                <td><code>ARMOR rating</code></td>
+                                <td>
+                                    Retrain a unit for one week per rating changed, risking loyalty and extra expense;
+                                    the player character changes freely
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Suppression fails in a hostile province or after a significant setback. A siege consumes the
+                    defender&#x2019;s stores but does not itself stop escape or a sortie. Victors recover part of
+                    defeated wealth according to terrain and loyalty; locals take the remainder. Prisoners try to escape
+                    weekly. Honor the initial capture grace period even under No Quarter or Vendetta.
+                </p>
+                <p>
+                    <strong>Fatigue</strong> represents wounds, exertion and disorder. A battle adds one fifth of the
+                    opponent&#x2019;s relative combat value to the burden. It reduces spotting and attack strength and
+                    affects defense half as much. At about 20% remaining endurance, units normally avoid further
+                    fighting and delay strenuous work. Idle time, capable leadership and prosperous friendly territory
+                    speed recovery; deserts, forced marches, hostile ground and poor pay hinder it.
+                </p>
+
+                <h2 id="earn-and-govern">Earn and govern</h2>
+
+                <p>
+                    Separate the silver in a person&#x2019;s purse from the group treasury and provincial funds. Salary
+                    and upkeep can flow down the group, but permission to share expenses does not authorize gifts from
+                    the common purse. Use provincial funds only under your faction&#x2019;s control or that of an allied
+                    group leader whose faction holds the province.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="economy-orders-table">
+                            Economy and Government Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Order</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-work" data-kind="Order" data-code="26" data-title="WORK">
+                                <td>26</td>
+                                <td><code>WORK skill employer</code></td>
+                                <td>Earn income; gaming and arena work can also lose money or cause wounds</td>
+                            </tr>
+                            <tr id="order-buy-sell" data-kind="Order" data-code="28 29" data-title="BUY / SELL">
+                                <td>28, 29</td>
+                                <td><code>BUY thing seller offer</code> / <code>SELL thing buyer price</code></td>
+                                <td>
+                                    Trade one lot with the local market for partner zero or match another party&#x2019;s
+                                    offer
+                                </td>
+                            </tr>
+                            <tr id="order-taxrate" data-kind="Order" data-code="30" data-title="TAXRATE">
+                                <td>30</td>
+                                <td><code>TAXRATE rate excise</code></td>
+                                <td>
+                                    Set annual holdings tax collected monthly and transaction tax, normally 0&#x2013;9
+                                    percent each
+                                </td>
+                            </tr>
+                            <tr id="order-advertise" data-kind="Order" data-code="31" data-title="ADVERTISE">
+                                <td>31</td>
+                                <td><code>ADVERTISE skill pay</code></td>
+                                <td>
+                                    Seek employment at a monthly salary; publication only unless the campaign enables
+                                    contracts
+                                </td>
+                            </tr>
+                            <tr id="order-hire" data-kind="Order" data-code="32" data-title="HIRE">
+                                <td>32</td>
+                                <td><code>HIRE species pay skill</code></td>
+                                <td>
+                                    Engage one local individual, requesting a specialty or zero for no preference
+                                </td>
+                            </tr>
+                            <tr id="order-formunit" data-kind="Order" data-code="33" data-title="FORMUNIT">
+                                <td>33</td>
+                                <td><code>FORMUNIT species pay number</code></td>
+                                <td>Raise a new local troop of up to the specified size</td>
+                            </tr>
+                            <tr id="order-recruit" data-kind="Order" data-code="34" data-title="RECRUIT">
+                                <td>34</td>
+                                <td><code>RECRUIT number pay</code></td>
+                                <td>Add figures to the issuing troop, possibly diluting its skills</td>
+                            </tr>
+                            <tr
+                                id="order-pillage-terrorize"
+                                data-kind="Order"
+                                data-code="35 36"
+                                data-title="PILLAGE / TERRORIZE"
+                            >
+                                <td>35, 36</td>
+                                <td><code>PILLAGE entity rate</code> / <code>TERRORIZE entity rate</code></td>
+                                <td>
+                                    Extract wealth or coerce loyalty; zero targets the location, risk runs from 1 to 9
+                                </td>
+                            </tr>
+                            <tr id="order-persuade" data-kind="Order" data-code="37" data-title="PERSUADE">
+                                <td>37</td>
+                                <td><code>PERSUADE entity skill bribe</code></td>
+                                <td>
+                                    Reinforce loyalty within your faction or undermine it outside, emphasizing one skill
+                                    at double weight
+                                </td>
+                            </tr>
+                            <tr id="order-occupy" data-kind="Order" data-code="39" data-title="OCCUPY">
+                                <td>39</td>
+                                <td><code>OCCUPY rate excise</code></td>
+                                <td>Use uncontested military control to collect part of provincial income</td>
+                            </tr>
+                            <tr id="order-rule" data-kind="Order" data-code="41" data-title="RULE">
+                                <td>41</td>
+                                <td><code>RULE location [attributes]</code></td>
+                                <td>Hold court and improve loyalty; zero means here</td>
+                            </tr>
+                            <tr
+                                id="order-raise-release"
+                                data-kind="Order"
+                                data-code="42 43"
+                                data-title="RAISE / RELEASE"
+                            >
+                                <td>42, 43</td>
+                                <td><code>RAISE skill</code> / <code>RELEASE [entity]</code></td>
+                                <td>Call up a levy or return it to its home province</td>
+                            </tr>
+                            <tr id="order-produce" data-kind="Order" data-code="44" data-title="PRODUCE">
+                                <td>44</td>
+                                <td><code>PRODUCE commodity</code></td>
+                                <td>
+                                    Direct a suitable province to make a possible good at the cost of loyalty and
+                                    stability
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="trade-and-production">Trade and production</h3>
+
+                <p>
+                    Market quotes vary with regional conditions and bargaining skill. Trading can return a buyer&#x2019;s
+                    rebate or a seller&#x2019;s bonus. For a private sale the seller must carry the exact numbered item
+                    and both sides must name it. Allow a spread at least as large as the excise on the larger price: at
+                    5%, a bid of 100 against an ask of 95 just covers tax. The parties divide any surplus according to
+                    bargaining ability.
+                </p>
+                <p>
+                    Mines and towns have maximum, current and active output. Seasons, depletion, local resources and
+                    prerequisites limit production. Only a popular ruler or occupying force can redirect it; production
+                    alone gives no title to the goods. Seizing them by pillage must wait until a later turn.
+                </p>
+
+                <h3 id="followers-and-provinces">Followers and provinces</h3>
+
+                <p>
+                    For hiring and recruitment, zero pay removes the spending limit; zero size requests as many as
+                    affordable. Budget at least 1,000 silver plus a year&#x2019;s maintenance for a specialist, 1,000
+                    plus two months&#x2019; maintenance for a troop, and three months&#x2019; wages for recruits. New
+                    followers require room in the command tree and join their creator&#x2019;s group. Supply a name
+                    promptly if the report assigns a placeholder. Mercenary companies handle their own recruiting and
+                    depend on contract pay above upkeep.
+                </p>
+                <p>
+                    Persuasion affects one entity, never a whole stack. Loyal followers can take many months to win, and
+                    accepting a bribe does not guarantee defection. Players must consent to changing sides. If you win a
+                    follower without room to accept it, it becomes independent.
+                </p>
+                <p>
+                    Occupation requires military control without combat losses; 7% of the population is a rough force
+                    estimate, not a guarantee. For lasting control, cultivate loyalty. A ruler present in a loyal
+                    province can raise troops, reducing local defenses and loyalty until release. Keep service within
+                    ten weeks a year and avoid planting and harvest. Release a followerless levy at home in your group;
+                    releasing a regular unit can remove its whole command tree from your faction.
+                </p>
+
+                <h2 id="use-skills">Use skills</h2>
+
+                <div class="table-wrap">
+                    <table class="order-summary">
+                        <caption id="skill-orders-table">
+                            Skill Orders
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-code">ID</th>
+                                <th scope="col" class="col-name">Order</th>
+                                <th scope="col">Effect</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="order-use" data-kind="Order" data-code="23" data-title="USE">
+                                <td>23</td>
+                                <td><code>USE skill option [target] [modifier]</code></td>
+                                <td>Perform a numbered use; supply zero when no target is needed</td>
+                            </tr>
+                            <tr id="order-study" data-kind="Order" data-code="24" data-title="STUDY">
+                                <td>24</td>
+                                <td><code>STUDY skill [master] [maximum-fee]</code></td>
+                                <td>Practice for a week, optionally naming a teacher and a weekly fee ceiling</td>
+                            </tr>
+                            <tr id="order-train" data-kind="Order" data-code="25" data-title="TRAIN">
+                                <td>25</td>
+                                <td><code>TRAIN skill students minimum-fee</code></td>
+                                <td>
+                                    Offer weekly instruction; zero students means unlimited places and zero fee accepts
+                                    any offer
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    The teacher should be more skilled and both parties must be at least Neutral toward each other.
+                    Provide tuition, equipment and study costs for every figure; for Cavalry keep one horse per student
+                    in the group under friendly control. Study slows sharply above level 3 without a teacher. Using a
+                    skill against a worthy opponent can teach more than practice. Budget roughly 10&#x2013;100 silver
+                    per figure per month for ordinary study before tuition; magic can cost up to 1,000 just to acquire.
+                </p>
+
+                <h3 id="skill-register">Skill register</h3>
+
+                <p>
+                    Numbers before names are <strong>skill IDs</strong> inherited from v0.1.11. Numbers inside
+                    descriptions are <strong>options</strong>, normally requiring at least the same skill level unless
+                    another minimum is given. Passive effects apply without an order. Times below are days; an active
+                    use normally takes seven unless specified.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="skill-table">
+                        <caption id="skill-register-table">
+                            Skill Register
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-skill">Skill</th>
+                                <th scope="col">Uses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="skill-1" data-kind="Skill" data-code="1" data-title="Administration">
+                                <td>1 Administration</td>
+                                <td>1 improve a city (28)</td>
+                            </tr>
+                            <tr
+                                id="skill-2-3-13"
+                                data-kind="Skill"
+                                data-code="2 3 13"
+                                data-title="Archery, Cavalry, Melee"
+                            >
+                                <td>2 Archery, 3 Cavalry, 13 Melee</td>
+                                <td>
+                                    Passive combat; 2 contest for honor with a bow or to death in joust or duel, 3 first
+                                    blood, 4 stake, 5 silver, 6 opposing stakes, 7 assassination; Cavalry reverses 4 and
+                                    5
+                                </td>
+                            </tr>
+                            <tr id="skill-4" data-kind="Skill" data-code="4" data-title="Courtliness">
+                                <td>4 Courtliness</td>
+                                <td>Judge character and influence nobles; 3 befriend</td>
+                            </tr>
+                            <tr id="skill-5" data-kind="Skill" data-code="5" data-title="Entertainment">
+                                <td>5 Entertainment</td>
+                                <td>1 entertain an individual at chosen risk</td>
+                            </tr>
+                            <tr
+                                id="skill-6-8-20-23"
+                                data-kind="Skill"
+                                data-code="6 8 20 23"
+                                data-title="Farming, Herding, Stewardship, Forestry"
+                            >
+                                <td>6 Farming, 8 Herding, 20 Stewardship, 23 Forestry</td>
+                                <td>1 improve plains, hills or plains, fortifications, or forest respectively (28)</td>
+                            </tr>
+                            <tr id="skill-7" data-kind="Skill" data-code="7" data-title="Gaming">
+                                <td>7 Gaming</td>
+                                <td>Influence players and assess tactics; earn or lose silver at games</td>
+                            </tr>
+                            <tr id="skill-9" data-kind="Skill" data-code="9" data-title="Intrigue">
+                                <td>9 Intrigue</td>
+                                <td>
+                                    At level 3 assess skills (1), discover influences (2), investigate or create
+                                    conspiracies (3); 5 trace followers (14 each)
+                                </td>
+                            </tr>
+                            <tr id="skill-10" data-kind="Skill" data-code="10" data-title="Lore">
+                                <td>10 Lore</td>
+                                <td>1 gather local knowledge (7) or investigate a target (14)</td>
+                            </tr>
+                            <tr id="skill-11" data-kind="Skill" data-code="11" data-title="Oratory">
+                                <td>11 Oratory</td>
+                                <td>
+                                    1 oppose ruler, 2 support ruler, 3 survey, 4 promote faith, 5 promote self, 6
+                                    denounce faith, 7 rally peasants, 8 worsen or 9 improve opinions, 10 denounce or 11
+                                    praise a skill (14 each)
+                                </td>
+                            </tr>
+                            <tr id="skill-12" data-kind="Skill" data-code="12" data-title="Medicine">
+                                <td>12 Medicine</td>
+                                <td>Aid own recovery; 1 treat another&#x2019;s wounds (duration disputed)</td>
+                            </tr>
+                            <tr id="skill-14" data-kind="Skill" data-code="14" data-title="Military Leadership">
+                                <td>14 Military Leadership</td>
+                                <td>
+                                    Improve marches, morale and recovery; 1 assess province or unit, 6 rate combat
+                                    effectiveness
+                                </td>
+                            </tr>
+                            <tr
+                                id="skill-15-16"
+                                data-kind="Skill"
+                                data-code="15 16"
+                                data-title="Military Tactics, Naval Tactics"
+                            >
+                                <td>15 Military Tactics, 16 Naval Tactics</td>
+                                <td>
+                                    Combat bonuses; 1 assess ground (7) or waters (14); land 5 assess troop mix, 9 rate
+                                    effectiveness
+                                </td>
+                            </tr>
+                            <tr
+                                id="skill-17-18"
+                                data-kind="Skill"
+                                data-code="17 18"
+                                data-title="Sailing, Shipbuilding"
+                            >
+                                <td>17 Sailing, 18 Shipbuilding</td>
+                                <td>
+                                    Sailing helps in storms and maneuvers; Shipbuilding lists all four uses at level 1:
+                                    1 repair, 2 raft, 3 boat, 4 ship (tentative 320)
+                                </td>
+                            </tr>
+                            <tr id="skill-19" data-kind="Skill" data-code="19" data-title="Stealth">
+                                <td>19 Stealth</td>
+                                <td>
+                                    1 theft, 2 find in city, 3 assassinate, 4 free prisoner, 5 scout route, 6 take
+                                    prisoner (14 each)
+                                </td>
+                            </tr>
+                            <tr id="skill-21-22" data-kind="Skill" data-code="21 22" data-title="Tracking, Trading">
+                                <td>21 Tracking, 22 Trading</td>
+                                <td>
+                                    Tracking counters concealment and supports hunting and forest or hill improvement;
+                                    Trading assesses markets and improves prices
+                                </td>
+                            </tr>
+                            <tr id="skill-24-25" data-kind="Skill" data-code="24 25" data-title="Mining, Fishing">
+                                <td>24 Mining, 25 Fishing</td>
+                                <td>
+                                    1 improve mountain or cave, or coastal economy (28); 3 prospect or catch fish;
+                                    Fishing 5 locate schools
+                                </td>
+                            </tr>
+                            <tr id="skill-50" data-kind="Skill" data-code="50" data-title="Scribe">
+                                <td>50 Scribe</td>
+                                <td>
+                                    3 recognize magic, 4 read ancient texts, 5 identify spell, 6 write or 8 add spell
+                                    (28), 7 copy book (56), 9 copy scroll (84), 10 imbue text (tentative)
+                                </td>
+                            </tr>
+                            <tr id="skill-51-52" data-kind="Skill" data-code="51 52" data-title="Pottery, Herbalist">
+                                <td>51 Pottery, 52 Herbalist</td>
+                                <td>
+                                    Judge markets and produce goods; Herbalist 3 judge plants, 6 seek healing herbs
+                                </td>
+                            </tr>
+                            <tr id="skill-65" data-kind="Skill" data-code="65" data-title="Swimming">
+                                <td>65 Swimming</td>
+                                <td>Cross rivers, then larger bodies of water at level 6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    For theft, the leader acts for the stack. <code>USE 19 1 740 0</code> attempts quiet theft of entity
+                    740 if it is a thing, or silver if it is a person. Positive risk means robbery; every companion can
+                    expose the attempt. Tracking of comparable level counters Stealth, while Scrying works at half
+                    effectiveness over greater distances.
+                </p>
+
+                <h3 id="magic">Magic</h3>
+
+                <p>
+                    Level 3 marks the end of apprenticeship and levels 6&#x2013;7 mark mastery. Magic Resistance (32)
+                    protects passively. For the four elemental arts, 1 detects magic, 2 challenges a wizard and 9
+                    dispels locally or on a target.
+                </p>
+
+                <div class="table-wrap">
+                    <table class="skill-table">
+                        <caption id="magic-schools-table">
+                            Magic Schools
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col-skill">School</th>
+                                <th scope="col">Further options and effects</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr id="skill-33" data-kind="Skill" data-code="33" data-title="Fire">
+                                <td>33 Fire</td>
+                                <td>
+                                    4 flame blast, 5 drought on land, 6 counter drought, storms or earthfires, 8
+                                    sunstrike across an exit
+                                </td>
+                            </tr>
+                            <tr id="skill-34" data-kind="Skill" data-code="34" data-title="Earth">
+                                <td>34 Earth</td>
+                                <td>4 immobilize, 5 earthquake, 6 heal disaster, 7 quake across an exit</td>
+                            </tr>
+                            <tr id="skill-35" data-kind="Skill" data-code="35" data-title="Air">
+                                <td>35 Air</td>
+                                <td>
+                                    Passive flight at 3 and group flight at 7; 4 attack, 5 storm, 6 counter disaster, 8
+                                    distant storm
+                                </td>
+                            </tr>
+                            <tr id="skill-36" data-kind="Skill" data-code="36" data-title="Water">
+                                <td>36 Water</td>
+                                <td>
+                                    Walk on water at 3; 4 desiccate, 5 flood or whirlpool, 6 calm water or storm or
+                                    summon springs, 8 strike across an exit
+                                </td>
+                            </tr>
+                            <tr id="skill-37" data-kind="Skill" data-code="37" data-title="Scrying">
+                                <td>37 Scrying</td>
+                                <td>
+                                    See concealed things; 1 duel, 3 detect terrain, 4 check commodity, 5 inspect exit, 6
+                                    check entity, 7 see two exits away, 9 dispel invisibility, 10 locate entity
+                                </td>
+                            </tr>
+                            <tr id="skill-38" data-kind="Skill" data-code="38" data-title="Gatecraft">
+                                <td>38 Gatecraft</td>
+                                <td>
+                                    1 detect magic, 3 cross alone (7), 4 sense, 5 locate, 6 seal (14 each), 7 cross with
+                                    companions, 9 unseal (21 each), 10 create half-gate (48)
+                                </td>
+                            </tr>
+                            <tr id="skill-39" data-kind="Skill" data-code="39" data-title="Illusions">
+                                <td>39 Illusions</td>
+                                <td>
+                                    1 detect, 2 duel, 3 adopt species form, 4 mimic target species, 5 dispel illusion, 6
+                                    hide self or target, 7 disguise unit, 8 create likeness, 9 block scrying, 10 mass
+                                    invisibility
+                                </td>
+                            </tr>
+                            <tr id="skill-40" data-kind="Skill" data-code="40" data-title="Summoning">
+                                <td>40 Summoning</td>
+                                <td>
+                                    3 servant, 5 dismissal, 6 skilled demon, 7 renew binding, 8 demon army, 9 demon
+                                    mounts, 10 demon lord
+                                </td>
+                            </tr>
+                            <tr id="skill-41" data-kind="Skill" data-code="41" data-title="Necromancy">
+                                <td>41 Necromancy</td>
+                                <td>
+                                    1 detect, 2 duel, 3 skeletons, 4 zombies, 5 destroy undead, 6 mounted dead, 7 clear a
+                                    place, 8 Hel Warriors, 9 undead monster, 10 undead character (14 each)
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    <code>USE 38 4 0</code> tells you whether gates exist here, not where they lead. Use option 5 for
+                    directions; a gate&#x2019;s apparent direction in the Void need not match its destination. For
+                    option 7 the caster travels too, and companions must be stacked and fit through the gate.
+                    Chapin&#x2019;s lore suggests up to five other entities are safe; larger parties risk wounds.
+                </p>
+                <p>
+                    Summoning rituals for options 3, 6, 8, 9 and 10 cost 1,000 silver apiece in the player lore. A
+                    skilled demon normally stays loyal about one month per level of the summoner&#x2019;s skill. Renew
+                    before the binding weakens; dismissal must overcome the binding&#x2019;s power.
+                </p>
+
+                <h3 id="skills-without-published-numbers">Skills without published numbers</h3>
+
+                <p>
+                    Ask the GM for local IDs before ordering these. Engineering assesses defenses, builds siege
+                    equipment and makes roads at option 5. Beastmastery can befriend animals (1), entertain
+                    (2&#x2013;3, both require level 3), spot a target (4), find friendly animals (6), humiliate a target
+                    (7, tentative), attack indirectly (8), rouse animals (9) or befriend monsters (10). The drafts also
+                    name Flying, Navigation, Glassblower, Lumberjack, Weaver and riding specializations for horses,
+                    dragons, griffins, pegasi, rocs and sea serpents. They list bardic, heroic, military and trading
+                    reputations and twelve paired character traits, without a complete scoring procedure.
+                </p>
+
+                <h2 id="manage-a-position">Manage a position</h2>
+
+                <p>
+                    Use <code>Name text</code> for future individual hires and <code>Unit text</code> for troop names.
+                    <code>Option option state</code> controls campaign-defined report and privacy options, including
+                    order echoes, timestamps, subordinate reports, summaries and next-turn forms.
+                    <code>Designate heir</code> names an eligible single figure in your faction to succeed you. The heir
+                    receives your votes and immediate followers, subject to rearrangement for command limits, but does
+                    not automatically chair your organizations. Without succession, a dead lord&#x2019;s immediate
+                    followers become free at turn&#x2019;s end; ask the GM about reentry elsewhere.
+                </p>
+
+                <h3 id="organizations">Organizations</h3>
+
+                <ol class="prose-list">
+                    <li>
+                        <code>Found representative name</code> requires a free representative with 5,000 silver and at
+                        least two other players using <code>Support representative name</code> with the identical name
+                        in the same place that turn. Each supporter must be free and have 1,000 silver. Each founding
+                        participant pays the corresponding amount and receives one vote. Supply lore at levels 0, 1 and
+                        10.
+                    </li>
+                    <li>
+                        <code>Propose organization player</code> nominates a new member who must also support admission
+                        and qualify for the 1,000-silver vote. A majority must propose admission, and an eligible voter
+                        submitting a turn without proposing it defeats the proposal. Do not both propose and support the
+                        same organization in one turn.
+                    </li>
+                    <li>
+                        <code>Give organization votes player</code> transfers votes at 100 silver each, up to the votes
+                        held. Specify a positive number.
+                    </li>
+                    <li>
+                        After founding, support and proposals, <code>Vote organization chairman</code> assigns your
+                        votes. Only a majority of <strong>all outstanding votes</strong> gives control. Without one,
+                        nobody can issue new orders; a vote for zero in that case also clears pending organization
+                        orders.
+                    </li>
+                    <li>
+                        After personal entity blocks, write <code>Organization number</code> followed by its entity
+                        blocks. The GM ignores these blocks if you do not win the chair.
+                    </li>
+                </ol>
+
+                <h3 id="lore-messages-and-the-times">Lore, messages and the Times</h3>
+
+                <p>
+                    Submit <code>Lore entity level</code>, then text, then <code>EOL</code> on its own line for an
+                    entity you controlled at turn start. Level 0 gives a visible description and typical quotation;
+                    supply it before higher levels. Level 1 adds first impressions and rumors, available through Lore in
+                    the same province or a major city. Higher levels reveal increasingly reliable skills, history and
+                    motives; level 10 must be complete and accurate. Use <code>Copy item level</code> to reprint
+                    previously learned lore.
+                </p>
+                <p>
+                    Use <code>Message recipient [sender]</code> followed by text and a separate <code>EOM</code> line.
+                    Without a sender the message comes from your faction, yourself or the current organization as
+                    applicable. Avoid lines resembling orders inside either text block. The GM can also forward a note
+                    by box or entity number to the first player overlord, so allow a turn each way. Signed material for
+                    the <em>T&#x27;Nyc Times</em> can earn up to 1,000 silver per player for the entity submitting the
+                    best item.
+                </p>
+
+                <h2 id="read-old-turns">Read old turns</h2>
+
+                <p>
+                    The original format used <code>Player number</code>, counted <code>Orders: N</code> blocks and a
+                    final <code>Names:</code> list keyed by creator. <code>CANCEL</code> counted as an order and the
+                    colon had to touch <code>Orders</code>. Preserve those conventions when reading archived
+                    submissions, but translate them before writing a v2 turn.
+                </p>
+
+                <div class="table-wrap">
+                    <table>
+                        <caption id="migration-table">
+                            Earlier Play vs. This Edition
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Earlier play</th>
+                                <th scope="col">This edition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Friendly 1, Neutral 2, Hostile 3</td>
+                                <td>Use 30, 40, 70 respectively as representative values</td>
+                            </tr>
+                            <tr>
+                                <td><code>HOLD</code>, <code>DROP</code>, <code>GARRISON</code></td>
+                                <td>
+                                    <code>WAIT 7</code>, <code>LEAVE</code> for group separation,
+                                    <code>STANDING 1 1</code> for garrison duty
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>ATTACK direction</code></td>
+                                <td>Move through the exit and attack a spotted entity by number</td>
+                            </tr>
+                            <tr>
+                                <td><code>FORM armor species silver count</code> with embedded orders</td>
+                                <td>
+                                    Use <code>HIRE</code> or <code>FORMUNIT</code>, then address the reported new number
+                                    for funding, armor and training
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>STUDY skill days</code></td>
+                                <td>Repeat weekly <code>STUDY</code>; the second argument now names a teacher</td>
+                            </tr>
+                            <tr>
+                                <td><code>USE skill target option</code></td>
+                                <td>
+                                    <code>USE skill option target</code>; verify what the option does before transposing
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>TAX</code> as a form of pillage</td>
+                                <td>
+                                    <code>TAXRATE</code> for continuing levies, <code>PILLAGE</code> for a single
+                                    extraction
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    In turn T14, Ingold issued <code>USE 38 0 4</code> and learned on day 42 that Sudabuk had no gates.
+                    The same inquiry here is <code>USE 38 4 0</code>. The report also shows why old numbers are unsafe:
+                    <code>RECRUIT</code> was 20, now the number for <code>REPEAT</code>. Some effects changed outright:
+                    Earth 5 prevented combat in the collected lore but causes an earthquake in the draft.
+                </p>
+
+                <h2 id="referee-notes">Referee notes</h2>
+
+                <p>
+                    <strong>Edition choices.</strong> Use the revised player blocks, highest valid full submission, and
+                    a leading <code>CANCEL</code> for carried orders. Use draft option order and day costs, converting
+                    compatible older lore from weeks at seven days each. Use weekly automatic encounters in place of the
+                    older monthly encounter limit, with daily progress for variable work. The draft allows up to twelve
+                    fights per pair per week but does not explain their scheduling. This edition keeps the older
+                    free-agent outcome for failed oaths, treats fatigue as a rising burden against remaining endurance,
+                    and makes the last enabled prisoner policy (5 or 6) replace the other. Contact disclosure defaults
+                    off.
+                </p>
+                <p>
+                    <strong>Set before play.</strong> Publish the deadline, starting resources, available species, local
+                    IDs, initiative and combat procedures, fatigue recovery, study progression, prices, upkeep and any
+                    special adventure or contract rules. The drafts leave Medicine at 7 or 28 days, Oratory 11 beyond
+                    the usual training ceiling, and several skill, attack and government options unfinished. Use only
+                    options the GM has defined.
+                </p>
+                <p>
+                    The province notes in the Times describe Humans and Vorlacks as generalists, Wood Elves as forest
+                    archers, Dwarrows as miners and resistant melee fighters, Hllisians as armored jungle fighters,
+                    Slleshack as stealthy swamp dwellers and Ogrun as suited to harsh country. These are population and
+                    aptitude descriptions, not a promise that every species is available at creation.
+                </p>
+                <p>
+                    The army combat discussion records the earlier damage equation, including armor, tactics, luck and
+                    superiority. It awards cavalry and magic superiority at 2:1 or better when that strength also
+                    reaches 10% of the enemy total, and lists overrun at 5:1 and surrender at 10:1. It proposes separate
+                    flying cavalry and a general&#x2019;s personal combat contribution for PBM II. Do not treat the
+                    tentative triple weight for flying cavalry or the incomplete equation as a final v2 algorithm.
+                </p>
+
+                <h3 id="source-key">Source key</h3>
+
+                <ul class="prose-list">
+                    <li>
+                        Archive provenance (<code>TNYC_SOURCES.md</code>), design history
+                        (<code>tnyc-sffs0501.md</code>) and playtester recollections
+                        (<code>tnyc-rec.games.pbm-19901213.txt</code>) establish the relationship between the games.
+                    </li>
+                    <li>
+                        <a href="/rulebook.html">v0.1.11</a> (<code>tnyc-rules.v0.1.11.txt</code>), supplement
+                        (<code>tnyc-rules-b.txt</code>) and Chapin&#x2019;s skill sheets
+                        (<code>tnyc-skill-lore.txt</code>) supply the setting, original play procedures and examples.
+                    </li>
+                    <li>
+                        Player instructions (<code>tnyc-draft.player.txt</code>), orders
+                        (<code>tnyc-draft.orders.txt</code>), standing orders (<code>tnyc-draft.standing.txt</code>) and
+                        attitudes (<code>tnyc-draft.attitudes.txt</code>) supply the revised command system.
+                    </li>
+                    <li>
+                        Movement (<code>tnyc-draft.moves.txt</code>), navigation
+                        (<code>tnyc-draft.navigation.txt</code>), fatigue (<code>tnyc-draft.fatigue.txt</code>), lore
+                        (<code>tnyc-draft.lore.txt</code>) and skills (<code>tnyc-draft.skills.txt</code>) supply the
+                        specialized rules.
+                    </li>
+                </ul>
+            </main>
+        </div>
+
+        <footer class="doc-footer">
+            <span>T&#x27;Nyc — Rulebook v2 (Draft)</span>
+            <a href="#">Back to top</a>
+        </footer>
+
+        <script>
+            (() => {
+                const links = Array.from(document.querySelectorAll('.section-rail a[href^="#"]'));
+                if (links.length && 'IntersectionObserver' in window) {
+                    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+                    const targets = Array.from(byId.keys())
+                        .map((id) => document.getElementById(id))
+                        .filter(Boolean);
+                    if (targets.length) {
+                        let activeId = targets[0].id;
+                        const setActive = (id) => {
+                            if (!id || !byId.has(id)) return;
+                            activeId = id;
+                            links.forEach((a) => {
+                                if (a.getAttribute('href').slice(1) === id) {
+                                    a.setAttribute('aria-current', 'location');
+                                } else {
+                                    a.removeAttribute('aria-current');
+                                }
+                            });
+                        };
+
+                        const observer = new IntersectionObserver(
+                            (entries) => {
+                                const visible = entries
+                                    .filter((e) => e.isIntersecting)
+                                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                                if (visible.length) {
+                                    setActive(visible[0].target.id);
+                                }
+                            },
+                            { rootMargin: '-80px 0px -70% 0px', threshold: 0 },
+                        );
+
+                        targets.forEach((el) => observer.observe(el));
+                        setActive(activeId);
+                    }
+                }
+
+                // Client-side search filter for chapters, sections, orders, skills, and tables
+                const input = document.getElementById('rulebook-search');
+                const clearBtn = document.getElementById('rulebook-search-clear');
+                const kbdHint = document.getElementById('rulebook-search-kbd');
+                const statusEl = document.getElementById('rulebook-search-status');
+                const resultsEl = document.getElementById('rulebook-search-results');
+                const tocGrid = document.querySelector('.toc-grid');
+
+                if (!input || !resultsEl || !tocGrid) return;
+
+                const cleanText = (s) => (s || '').replace(/\s+/g, ' ').trim();
+
+                const entries = [];
+                let currentChapter = '';
+                document
+                    .querySelectorAll('main > h2[id], main > h3[id], table caption[id], tbody tr[data-kind]')
+                    .forEach((el) => {
+                        const tag = el.tagName.toLowerCase();
+                        if (tag === 'h2') {
+                            currentChapter = cleanText(el.textContent);
+                            entries.push({
+                                id: el.id,
+                                kind: 'Chapter',
+                                code: '',
+                                title: currentChapter,
+                                meta: 'Chapter',
+                                syntax: '',
+                                codeTokens: '',
+                                haystack: `${currentChapter} ${el.id}`.toLowerCase(),
+                            });
+                        } else if (tag === 'h3') {
+                            const title = cleanText(el.textContent);
+                            entries.push({
+                                id: el.id,
+                                kind: 'Section',
+                                code: '',
+                                title,
+                                meta: currentChapter,
+                                syntax: '',
+                                codeTokens: '',
+                                haystack: `${title} ${currentChapter} ${el.id}`.toLowerCase(),
+                            });
+                        } else if (tag === 'caption') {
+                            const title = cleanText(el.textContent);
+                            entries.push({
+                                id: el.id,
+                                kind: 'Table',
+                                code: '',
+                                title,
+                                meta: 'Reference Table',
+                                syntax: '',
+                                codeTokens: '',
+                                haystack: `${title} table ${el.id}`.toLowerCase(),
+                            });
+                        } else if (tag === 'tr') {
+                            const kind = el.dataset.kind || 'Entry';
+                            const code = el.dataset.code || '';
+                            const title = el.dataset.title || cleanText(el.cells[0]?.textContent);
+                            const syntax =
+                                kind === 'Order'
+                                    ? cleanText(el.cells[1]?.textContent)
+                                    : cleanText(el.cells[1]?.textContent);
+                            const rowText = cleanText(el.textContent);
+                            entries.push({
+                                id: el.id,
+                                kind,
+                                code: code ? (kind === 'Skill' ? `#${code.replace(/\s+/g, ', #')}` : code.replace(/\s+/g, ', ')) : '',
+                                title,
+                                meta: kind === 'Order' ? currentChapter : kind,
+                                syntax: kind === 'Order' ? syntax : '',
+                                codeTokens: code.toLowerCase(),
+                                haystack: `${code} ${title} ${rowText} ${kind} ${currentChapter}`.toLowerCase(),
+                            });
+                        }
+                    });
+
+                const scoreEntry = (entry, terms, raw) => {
+                    if (!terms.every((t) => entry.haystack.includes(t))) return -1;
+                    let score = 0;
+                    if (entry.codeTokens) {
+                        const codes = entry.codeTokens.split(/\s+/);
+                        if (codes.includes(raw)) score += 100;
+                        else if (codes.some((c) => c.startsWith(raw))) score += 60;
+                    }
+                    const lowerTitle = entry.title.toLowerCase();
+                    if (lowerTitle === raw) score += 80;
+                    else if (lowerTitle.startsWith(raw)) score += 40;
+                    else if (lowerTitle.includes(raw)) score += 20;
+                    if (entry.kind === 'Order' || entry.kind === 'Skill') score += 5;
+                    return score;
+                };
+
+                const renderResults = (query) => {
+                    const raw = query.trim().toLowerCase();
+                    const active = raw.length > 0;
+                    clearBtn.hidden = !active;
+                    if (kbdHint) kbdHint.hidden = active;
+
+                    if (!active) {
+                        resultsEl.hidden = true;
+                        resultsEl.innerHTML = '';
+                        tocGrid.hidden = false;
+                        statusEl.textContent = '';
+                        return;
+                    }
+
+                    const terms = raw.split(/\s+/).filter(Boolean);
+                    const matches = entries
+                        .map((e) => ({ entry: e, score: scoreEntry(e, terms, raw) }))
+                        .filter((x) => x.score >= 0)
+                        .sort((a, b) => b.score - a.score);
+
+                    tocGrid.hidden = true;
+                    resultsEl.hidden = false;
+                    resultsEl.innerHTML = '';
+
+                    if (matches.length === 0) {
+                        statusEl.textContent = `No matches for "${query.trim()}".`;
+                        const p = document.createElement('p');
+                        p.className = 'search-empty';
+                        p.textContent = 'No matching sections, orders, skills, or reference tables found.';
+                        resultsEl.appendChild(p);
+                        return;
+                    }
+
+                    statusEl.textContent = `${matches.length} ${matches.length === 1 ? 'match' : 'matches'} — press Enter to jump to the top result.`;
+                    const ul = document.createElement('ul');
+                    matches.slice(0, 30).forEach(({ entry }) => {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.className = 'search-result-link';
+                        a.href = `#${entry.id}`;
+
+                        if (entry.code) {
+                            const badge = document.createElement('span');
+                            badge.className = 'search-badge';
+                            badge.textContent = entry.code;
+                            a.appendChild(badge);
+                        }
+
+                        const titleSpan = document.createElement('span');
+                        titleSpan.className = 'search-result-title';
+                        titleSpan.textContent = entry.title;
+                        a.appendChild(titleSpan);
+
+                        const metaSpan = document.createElement('span');
+                        metaSpan.className = 'search-result-meta';
+                        metaSpan.textContent = entry.meta;
+                        a.appendChild(metaSpan);
+
+                        if (entry.syntax) {
+                            const syn = document.createElement('span');
+                            syn.className = 'search-result-syntax';
+                            syn.textContent = entry.syntax;
+                            a.appendChild(syn);
+                        }
+
+                        li.appendChild(a);
+                        ul.appendChild(li);
+                    });
+                    resultsEl.appendChild(ul);
+                };
+
+                input.addEventListener('input', () => renderResults(input.value));
+
+                clearBtn.addEventListener('click', () => {
+                    input.value = '';
+                    renderResults('');
+                    input.focus();
+                });
+
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        input.value = '';
+                        renderResults('');
+                    } else if (e.key === 'Enter') {
+                        const first = resultsEl.querySelector('a.search-result-link');
+                        if (first) {
+                            e.preventDefault();
+                            first.click();
+                        }
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+                    const activeTag = document.activeElement?.tagName;
+                    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable)
+                        return;
+                    e.preventDefault();
+                    document.getElementById('contents')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    input.focus();
+                });
+            })();
+        </script>
+    </body>
+</html>
